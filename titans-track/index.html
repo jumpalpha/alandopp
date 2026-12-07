@@ -1,0 +1,1217 @@
+<!doctype html><html data-skin="classic"><head><meta charset=utf8><script>try{var k=localStorage.getItem("trSkin");if(k&&/^[a-z-]+$/.test(k))document.documentElement.dataset.skin=k}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Thunder Ridge Titans Track and Field</title>
+<meta name="claude:search" content="Team website for a high school track and field team: news, roster, practice schedules, training plans, school records, state and district rankings, photos and games. Athletes sign up for meets with a team code; coaches log in with a PIN to approve sign-ups, take roll, enter athletes in meets and request rankings refreshes. Three switchable looks: the original black, blue and silver, a fantasy night-sky theme, and a clean modern white theme.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Cinzel:wght@600;700;900&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday team hub, loud school colors
+   IDEA a meet heat sheet and a track straightaway: the season is a race from first practice to State
+   PICTURE season straightaway: lanes, start line Feb 26, finish State May 21-22, meets as hurdles
+   COLOUR near-black ground, Titan blue #3a5bb5, silver, white, black header, green-amber-red entry status
+   TYPE Bricolage Grotesque 800 + Geist, matching doppsclass.com
+   LAYOUT black nav band, red hero with title + next meet beside the track graphic; content bands below; phone stacks title, track, content */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#121212,#f1f1f1);--mute:light-dark(#5d5d62,#a4a4aa);--line:light-dark(#e3e3e6,#2b2b2f);--panel:light-dark(#f5f5f6,#18181b);--red:#3a5bb5;--redk:light-dark(#2c4790,#8aa3e6);--ok:light-dark(#127a3a,#3fcf78);--full:light-dark(#3a5bb5,#8aa3e6);--bad:light-dark(#3a5bb5,#8aa3e6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",Geist,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#111;z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:#111;color:#fff;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:10px}
+.brand{font:800 22px "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;white-space:nowrap}
+.brand i{width:30px;height:30px;border-radius:6px;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.tabs a{text-decoration:none;color:#d8d8d8;padding:8px 12px;border-radius:6px;font-weight:600;font-size:15px}
+.tabs a:hover{background:#2a2a2a;color:#fff}
+.tabs a[aria-current]{background:var(--red);color:#fff}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:stretch}
+.hero h1{font-size:clamp(40px,5.4vw,64px);font-weight:800}
+.hero p{margin:10px 0 0;color:#e6ebf9}
+.next{margin-top:20px;background:#111;border-radius:10px;padding:14px 16px;display:flex;gap:16px;align-items:center}
+.next b{font:800 44px/1 "Bricolage Grotesque",sans-serif;color:#fff;white-space:nowrap}
+.next span{color:#cfcfcf;font-size:15px}
+.next strong{display:block;color:#fff;font-size:17px}
+.fig{position:relative;min-height:250px;border-radius:10px;overflow:hidden;background:#24397a}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--redk)}
+.tag.hl{background:#111;color:#fff}
+.meta{color:var(--mute);font-size:14px}
+.post h3{margin:8px 0 6px}
+.post p{margin:0}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 14px;font:600 15px Geist,sans-serif;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:600 15px Geist,sans-serif;cursor:pointer;min-height:42px}
+button.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--full);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,textarea{font:16px Geist,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:7px;padding:9px 10px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;align-items:end}
+.form .full{grid-column:1/-1}
+details.add{margin-top:16px}
+details.add summary{cursor:pointer;font-weight:600;color:var(--redk)}
+details.add .card{margin-top:10px}
+.roster h3{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:6px}
+.lvl{font:700 15px "Bricolage Grotesque",sans-serif;color:var(--redk);margin:14px 0 4px;text-transform:none}
+.ath{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.ath small{color:var(--mute)}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:18px;width:32px;height:32px;border-radius:6px}
+.x:hover{background:var(--panel);color:var(--bad)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.ent{border-collapse:collapse;font-size:14px;width:100%}
+.ent th,.ent td{border-bottom:1px solid var(--line);padding:0;text-align:center;white-space:nowrap}
+.ent thead th{font:700 15px "Bricolage Grotesque",sans-serif;padding:8px 6px;background:var(--panel)}
+.ent th.grp{font-size:13px;color:var(--mute);font-weight:600}
+.ent td.nm,.ent th.nm{position:sticky;left:0;background:var(--bg);text-align:left;padding:6px 10px;z-index:1;border-right:1px solid var(--line)}
+.ent thead th.nm{background:var(--panel)}
+.ent td button{width:42px;height:38px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:17px}
+.ent td button:hover{background:var(--panel)}
+.ent td button[aria-pressed=true]{background:var(--red);color:#fff}
+.ent tfoot td{font-size:13px;color:var(--mute);padding:6px 2px;background:var(--panel)}
+.cnt{display:inline-grid;place-items:center;min-width:46px;padding:3px 8px;border-radius:99px;font-weight:700;font-size:13px;color:#fff}
+.cnt.ok{background:var(--ok)}.cnt.full{background:var(--full)}.cnt.over{background:var(--bad)}.cnt.none{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 16px;align-items:center}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.day .when b{display:block;font:800 30px/1 "Bricolage Grotesque",sans-serif}
+.day .when span{color:var(--mute);font-size:14px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.blk{border-left:4px solid var(--c,var(--red));background:var(--panel);border-radius:0 8px 8px 0;padding:8px 12px}
+.blk b{font:700 17px "Bricolage Grotesque",sans-serif;display:block}
+.blk p{margin:2px 0 0;font-size:15px}
+.team{grid-column:1/-1;font-weight:600}
+.coach .pic{width:64px;height:64px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:800 26px "Bricolage Grotesque",sans-serif;flex:none}
+.coach header{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.quote{background:#111;color:#fff;border-radius:10px;padding:22px 24px}
+.quote p{font:600 clamp(22px,2.6vw,30px)/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 10px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+.steps{margin:0;padding-left:20px}
+.steps li{margin-bottom:6px}
+.ok-msg{color:var(--ok);font-weight:600}
+body:not(.coach) .co,body:not(.coach) details.add,body:not(.coach) [data-edit],body:not(.coach) [data-newwo],body:not(.coach) [data-copywk],body:not(.coach) [data-undo],body:not(.coach) .x{display:none!important}
+#sync{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));background:#111;color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;z-index:40}
+#sync:empty{display:none}
+#coachBox form{display:inline-flex;gap:6px;align-items:center}
+#coachBox input{width:130px;padding:6px 8px}
+.gamecard{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1a1a1d,#3a5bb5);border-radius:14px;padding:20px 24px}
+.gamecard b{display:block;font:800 36px/1 "Bricolage Grotesque",sans-serif;margin-bottom:6px}
+.gamecard span{display:block;color:#f3e6ff}.gamecard em{display:inline-block;margin-top:12px;font-style:normal;font-weight:700;background:#fff;color:#3a5bb5;border-radius:99px;padding:6px 16px}
+@media(max-width:600px){.gamecard{grid-template-columns:minmax(0,1fr)}}
+.funband{background:#111;padding-block:22px}
+.funrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.fun{display:block;text-decoration:none;color:#fff;background:linear-gradient(160deg,#3a5bb5,#24397a);border-radius:12px;padding:12px 14px 14px;transition:transform .15s}
+.fun:hover{transform:translateY(-4px) rotate(-1deg)}
+.fun svg{width:100%;height:96px;display:block}
+.fun b{display:block;font:800 24px/1 "Bricolage Grotesque",sans-serif;margin:6px 0 4px}
+.fun span{font-size:14px;color:#e2e8f8}.fun strong{color:#fff;font-size:16px}
+@media(prefers-reduced-motion:no-preference){.fun:hover svg{animation:hop .5s ease}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+.wks{display:grid;grid-template-columns:repeat(13,minmax(64px,1fr));gap:4px;overflow-x:auto;padding-bottom:6px}
+.wk{border:0;border-radius:6px;padding:8px 4px;cursor:pointer;font:600 13px Geist,sans-serif;color:#fff;background:var(--p);opacity:.55;text-align:center;line-height:1.2}
+.wk b{display:block;font:800 18px "Bricolage Grotesque",sans-serif}
+.wk[aria-pressed=true]{opacity:1;outline:3px solid var(--ink);outline-offset:1px}
+.phases{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0 18px}
+.phases i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wo{position:relative}
+.wo header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.wo header b{font:700 20px "Bricolage Grotesque",sans-serif}
+.drills{width:100%;border-collapse:collapse;font-size:15px}
+.drills td{padding:5px 0;border-bottom:1px solid var(--line)}
+.drills td:nth-child(2),.drills td:nth-child(3){text-align:right;white-space:nowrap;padding-left:10px}
+.drills td:nth-child(3){color:var(--mute);font-size:14px}
+.tot{margin-top:8px;font-weight:600}
+.drow{display:grid;grid-template-columns:minmax(0,3fr) repeat(3,minmax(0,1fr)) minmax(0,1.3fr) 36px;gap:6px;align-items:end;margin-bottom:6px}
+.drow input,.drow select{padding:7px 6px}
+.drow label{font-size:12px}
+.mini{background:none;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:6px 12px;font:600 14px Geist,sans-serif;cursor:pointer;min-height:36px}
+.recs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.rec{border-top:4px solid var(--red);background:var(--panel);border-radius:0 0 10px 10px;padding:12px 16px}
+.rec h3{font-size:18px;color:var(--mute)}
+.rec .mk{font:800 40px/1 "Bricolage Grotesque",sans-serif;margin:6px 0 2px;white-space:nowrap}
+.rec .who{font-weight:600}
+.rec ol{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mute)}
+.rec ol b{color:var(--ink)}
+.flag{color:var(--bad);font-size:13px;font-weight:600}
+.drow .nt{grid-column:1/-2}
+.drills td small{display:block;color:var(--mute);font-size:13px}
+.tbadge{display:inline-block;font:700 13px Geist,sans-serif;color:#fff;background:var(--c);border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:2px;white-space:nowrap}
+.ftc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ftc .meta{flex-basis:100%;font-size:14px}
+.ico{vertical-align:-4px;margin-right:4px;flex:none}
+.chip .ico{margin-right:6px;vertical-align:-3px}
+table.lb,table.pp{border-collapse:collapse;width:100%;font-size:15px}
+.lb th,.lb td,.pp th,.pp td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.lb th,.pp th{background:var(--panel);font:700 15px "Bricolage Grotesque",sans-serif}
+.lb td:first-child{width:44px;font-weight:700;color:var(--mute)}
+.lb tr.pod td:first-child{color:#fff}
+.lb tr.p1 td:first-child{background:#c9a227}.lb tr.p2 td:first-child{background:#8a8f96}.lb tr.p3 td:first-child{background:#a0673a}
+.rsum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.rsum span{border-left:4px solid var(--c);background:var(--panel);border-radius:0 8px 8px 0;padding:6px 12px;font-size:14px;color:var(--mute)}
+.rsum span b{display:block;font:800 26px/1 "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.rollwrap{align-items:start}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rrow small{display:block;color:var(--mute);font-size:13px}
+.seg{display:flex;gap:4px}
+.seg button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:700 16px Geist,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.seg button[aria-pressed=true][data-roll$='|P']{color:#111}
+ul.plain{list-style:none;margin:8px 0 0;padding:0}
+ul.plain li{padding:6px 0;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad);font-size:13px;font-weight:700;border-radius:99px;padding:1px 8px}
+.pp td{text-align:center}.pp td:first-child,.pp th:first-child{text-align:left}
+.ck{width:40px;height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:#fff;font-size:20px;cursor:pointer}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.pend{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pend img{width:96px;height:72px;object-fit:cover;border-radius:6px}
+.pend small{display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.gallery figure{margin:0;background:var(--panel);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.gallery figcaption{padding:8px 10px;font-weight:600}
+.gallery figcaption small{display:block;color:var(--mute);font-weight:400}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:12px;color:var(--mute)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{top:105vh;transform:rotate(720deg)}}
+.paws{display:flex;gap:10px;margin-top:14px;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.paws svg{animation:step 1.6s ease-in-out infinite}.paws svg:nth-child(2){animation-delay:.2s}.paws svg:nth-child(3){animation-delay:.4s}.paws svg:nth-child(4){animation-delay:.6s}}
+@keyframes step{0%,100%{opacity:.35}40%{opacity:1}}
+@media(max-width:600px){.drow{grid-template-columns:repeat(4,minmax(0,1fr))}.drow .nm,.drow .nt{grid-column:1/-1}.seg button{width:40px;height:40px}}
+
+/* ===== doppsclass.com look: deep navy, glow, glass, gradient type ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0c;--ink:#f3f4f6;--mute:#a9adb5;--line:rgba(255,255,255,.1);--panel:rgba(255,255,255,.045);--red:#3a5bb5;--redk:#8aa3e6;--gold:#d7dbe1;--silver:#c9ced6;--ok:#e6e8ec;--full:#9ca3af;--bad:#5577cc}
+body{font-family:Geist,system-ui,sans-serif;background:#0b0b0c;background-image:radial-gradient(900px 520px at 8% -6%,rgba(58,91,181,.26),transparent 60%),radial-gradient(800px 600px at 100% 10%,rgba(201,206,214,.09),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px;background-attachment:fixed}
+h1,h2,h3,.next b,.rec .mk,.day .when b,.wk b,.fun b,.gamecard b,.rsum span b,.lvl,.wo header b,.blk b,.brand,.quote p,.ent thead th,.lb th,.pp th{font-family:"Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.025em}
+h2{font-weight:800;font-size:clamp(32px,4.2vw,48px)}
+h3{font-weight:700}
+body::before{background:rgba(11,11,12,.85)}
+nav{background:rgba(11,11,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-size:19px;font-weight:800;color:var(--ink)}
+.brand i{background:linear-gradient(135deg,#5577cc,#2c4790);color:#fff;border-radius:10px;width:34px;height:34px;box-shadow:0 6px 18px rgba(58,91,181,.45),inset 0 0 0 1px rgba(255,255,255,.25)}
+.tabs a{color:var(--mute);font-weight:500;background:none!important;border-radius:0;padding:8px 9px;font-size:15px;position:relative}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink)}
+.tabs a[aria-current]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,#c9ced6,#3a5bb5)}
+.hero{background:none;color:var(--ink)}
+.hero .wrap{align-items:center}
+.hero .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.hero h1{font-size:clamp(44px,5.4vw,78px);font-weight:800;line-height:.98;letter-spacing:-.035em;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.grad{background:linear-gradient(90deg,#a9bbf0,#6f8fd9 45%,#3a5bb5);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-bottom:.08em;background-size:100%;position:relative}
+.swoosh{display:block;width:min(100%,520px);height:5px;border-radius:5px;margin-top:6px;background:linear-gradient(90deg,#e6e8ec,#9ca3af 35%,#3a5bb5);transform:rotate(-1deg);box-shadow:0 0 18px rgba(58,91,181,.5)}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 14px 5px 6px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.live b{font:500 12px "Geist Mono",monospace;letter-spacing:.08em;color:#8aa3e6;background:rgba(58,91,181,.15);border-radius:99px;padding:3px 10px}
+.live i{width:8px;height:8px;border-radius:50%;background:#5577cc;box-shadow:0 0 10px #5577cc;margin-left:6px}
+.hero .sub{font:700 clamp(22px,2.4vw,28px)/1.2 Geist,sans-serif;color:var(--ink);margin:16px 0 0}
+.hero .sub span{color:var(--silver)}
+.hero p{color:var(--mute)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.stats span{border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:12px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+.stats b{color:var(--c);font-weight:800;margin-right:4px;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.big{min-height:52px;padding:14px 26px;font-size:17px;border-radius:14px}
+button.btn,a.btn{background:linear-gradient(135deg,#5577cc,#3a5bb5 55%,#24397a);color:#fff;font:700 15px Geist,sans-serif;border:0;border-radius:12px;box-shadow:0 8px 24px rgba(58,91,181,.35)}
+button.btn.ghost,a.btn.ghost{background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.next{background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px}
+.next b{color:var(--gold)}
+.fig{border-radius:20px;border:1px solid rgba(201,206,214,.25);box-shadow:0 30px 80px rgba(58,91,181,.28),0 0 0 6px rgba(201,206,214,.05)}
+.card,.rec,.ftc,.rsum span,.quote,.blk,.gallery figure{background:linear-gradient(rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px}
+.rec{border-top:3px solid var(--red)}
+.blk{border-left:4px solid var(--c,var(--red))}
+.rsum span{border-left:4px solid var(--c)}
+.quote{background:linear-gradient(135deg,rgba(58,91,181,.22),rgba(201,206,214,.06));}
+.chip,.mini{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--mute);font-family:Geist,sans-serif;font-weight:600;border-radius:12px}
+.chip:hover,.mini:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+.chip[aria-pressed=true]{background:rgba(58,91,181,.18);border-color:rgba(138,163,230,.7);color:#fff}
+.tag{background:rgba(58,91,181,.18);color:#b3c3ef}
+.tag.hl{background:rgba(201,206,214,.14);color:#e6e8ec}
+input,select,textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--ink);border-radius:10px;font-family:Geist,sans-serif}
+select option{background:#18181b}
+.ent thead th,.lb th,.pp th,.ent tfoot td{background:rgba(255,255,255,.04)}
+.ent td.nm,.ent th.nm{background:#111113}
+.ent thead th.nm{background:#18181b}
+.ent td button[aria-pressed=true]{background:linear-gradient(135deg,#5577cc,#2c4790)}
+.scroll{border-radius:16px}
+.seg button,.ck{background:rgba(255,255,255,.04)}
+.wk{opacity:.55}.wk[aria-pressed=true]{outline-color:#e6e8ec}
+.funband{background:transparent}
+.fun{border:1px solid rgba(201,206,214,.2);box-shadow:0 18px 40px rgba(58,91,181,.22);border-radius:18px}
+.gamecard{border:1px solid rgba(201,206,214,.2);border-radius:20px;box-shadow:0 20px 50px rgba(58,91,181,.25)}
+.coach .pic{background:linear-gradient(135deg,#e6e8ec,#8b9098);color:#111}
+footer{background:rgba(0,0,0,.25)}
+#sync{background:rgba(24,24,27,.96);border:1px solid var(--line)}
+.paws{margin-top:16px}
+.paws b{color:var(--gold)!important}
+.hero .paws svg{fill:#c9ced6}
+@media(max-width:820px){.hero h1{font-size:clamp(40px,11vw,60px)}}
+.cnt.ok,.cnt.full{color:#111}
+.ck[aria-pressed=true]{background:#3a5bb5;border-color:#3a5bb5}
+.ok-msg{color:#e6e8ec}
+[hidden]{display:none!important}
+@media(max-width:700px){nav .wrap{flex-wrap:nowrap;flex-direction:column;align-items:stretch;gap:6px}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap;flex:none}}
+
+@media(max-width:820px){.hero .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.tabs{margin-left:0}}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr);gap:8px}.day .when b{display:inline;font-size:26px;margin-right:8px}.tabs a{padding:6px 9px;font-size:14px}.next b{font-size:36px}}
+.pick{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:14px;font-size:16px}.pick input{width:20px;height:20px;accent-color:var(--red)}
+.evs{border:1px solid var(--line);border-radius:8px;padding:6px 12px 8px}.evs legend{font-weight:700;padding:0 6px}
+
+/* ===== THEMES (skins). Each skin is one block keyed by :root[data-skin=...].
+   Tokens first, then the few components that need a different composition.
+   "classic" adds nothing: it is the original Titans look above.
+   Add a skin: copy one block, change the tokens, add it to THEMES in the script. See THEMES.md. ===== */
+:root{--trk:#24397a;--trk-ink:#e6ebf9;--dur:.45s;--ease:cubic-bezier(.2,.7,.2,1);--lift:translateY(-3px)}
+
+/* ---------- Titan Legend: fantasy / adventure, night sky, silver lightning, Titan blue glow ---------- */
+:root[data-skin=legend]{--bg:#05070f;--ink:#f4efe1;--mute:#b8b3a6;--line:rgba(200,210,222,.22);--panel:rgba(16,24,56,.55);--red:#3a5bb5;--redk:#cfd6de;--gold:#cfd6de;--silver:#d8dbe4;--full:#cfd6de;--bad:#ff8a5b;--trk:#0f1a3a;--trk-ink:#eef2f6;--dur:.7s;--lift:translateY(-4px) rotateX(3deg)}
+:root[data-skin=legend] body{background-color:#05070f;background-image:radial-gradient(1200px 700px at 15% -10%,rgba(58,91,181,.38),transparent 60%),radial-gradient(900px 600px at 95% 5%,rgba(200,210,222,.16),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(30,45,110,.35),transparent 65%);background-size:auto;background-attachment:fixed}
+:root[data-skin=legend] body::after{content:"";position:fixed;inset:-20vh 0 0;z-index:-1;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 34% 62%,#fff7,transparent),radial-gradient(1.6px 1.6px at 58% 24%,#eef2f6cc,transparent),radial-gradient(1px 1px at 76% 70%,#fff6,transparent),radial-gradient(1.2px 1.2px at 88% 36%,#fff9,transparent),radial-gradient(1px 1px at 22% 84%,#fff5,transparent),radial-gradient(1.3px 1.3px at 66% 88%,#eef2f6aa,transparent);background-size:420px 420px;transform:translateY(calc(var(--sy,0) * -0.08px))}
+:root[data-skin=legend] h1,:root[data-skin=legend] h2,:root[data-skin=legend] h3,:root[data-skin=legend] .brand,:root[data-skin=legend] .lb th,:root[data-skin=legend] .ent thead th,:root[data-skin=legend] .rec .mk,:root[data-skin=legend] .next b,:root[data-skin=legend] .rsum span b,:root[data-skin=legend] .day .when b{font-family:Cinzel,"Bricolage Grotesque",serif;letter-spacing:.01em}
+:root[data-skin=legend] h2{font-weight:700;background:linear-gradient(180deg,#ffffff,#cfd6de 70%,#8a929c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(200,210,222,.25))}
+:root[data-skin=legend] .hero h1{font-weight:900;text-shadow:0 0 40px rgba(58,91,181,.55)}
+:root[data-skin=legend] .grad{background:linear-gradient(100deg,#eef2f6,#cfd6de 30%,#ffffff 50%,#cfd6de 70%,#8a929c);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 6s linear infinite}
+:root[data-skin=legend] .swoosh{background:linear-gradient(90deg,transparent,#cfd6de 20%,#ffffff 50%,#3a5bb5);box-shadow:0 0 22px rgba(200,210,222,.6)}
+:root[data-skin=legend] body::before,:root[data-skin=legend] nav{background:rgba(6,9,24,.82)}
+:root[data-skin=legend] nav{border-bottom:1px solid rgba(200,210,222,.3);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+:root[data-skin=legend] .brand i{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd6de 45%,#6b737d);color:#05070f;border-radius:50%;box-shadow:0 0 18px rgba(200,210,222,.7)}
+:root[data-skin=legend] .tabs a{font-family:Cinzel,serif;font-weight:700;font-size:13.5px;letter-spacing:.02em;padding:8px 7px}
+:root[data-skin=legend] .tabs a[aria-current]{color:#eef2f6}
+:root[data-skin=legend] .tabs a[aria-current]::after{height:3px;background:linear-gradient(90deg,transparent,#cfd6de,transparent);box-shadow:0 0 10px #cfd6de}
+:root[data-skin=legend] .tabs a[aria-current]::before{content:"◆";position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:7px;color:#cfd6de}
+:root[data-skin=legend] button.btn,:root[data-skin=legend] a.btn{background:linear-gradient(180deg,#4a6cc4,#2c4790);border:1px solid #cfd6de;box-shadow:0 0 0 1px rgba(6,9,24,.8) inset,0 0 22px rgba(58,91,181,.55),0 0 2px #cfd6de;font-family:Cinzel,serif;letter-spacing:.03em;transition:box-shadow .3s,transform .2s}
+:root[data-skin=legend] button.btn:hover,:root[data-skin=legend] a.btn:hover{box-shadow:0 0 0 1px rgba(6,9,24,.8) inset,0 0 34px rgba(200,210,222,.55),0 0 4px #cfd6de;transform:translateY(-1px)}
+:root[data-skin=legend] button.btn.ghost,:root[data-skin=legend] a.btn.ghost{background:rgba(6,9,24,.5);border:1px solid rgba(200,210,222,.5);color:#eef2f6;box-shadow:none}
+:root[data-skin=legend] .card,:root[data-skin=legend] .rec,:root[data-skin=legend] .ftc,:root[data-skin=legend] .rsum span,:root[data-skin=legend] .blk,:root[data-skin=legend] .gallery figure,:root[data-skin=legend] .next{background:linear-gradient(160deg,rgba(22,34,80,.72),rgba(8,12,32,.78));border:1px solid rgba(200,210,222,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.45)}
+:root[data-skin=legend] .rec{border-top:3px solid #cfd6de}
+:root[data-skin=legend] .quote{background:radial-gradient(600px 220px at 0 0,rgba(200,210,222,.2),transparent),linear-gradient(135deg,#162452,#070b22);border:1px solid rgba(200,210,222,.35)}
+:root[data-skin=legend] .chip,:root[data-skin=legend] .mini{background:rgba(6,9,24,.55);border-color:rgba(200,210,222,.25)}
+:root[data-skin=legend] .chip[aria-pressed=true]{background:linear-gradient(180deg,rgba(200,210,222,.28),rgba(200,210,222,.1));border-color:#cfd6de;color:#ffffff;box-shadow:0 0 14px rgba(200,210,222,.3)}
+:root[data-skin=legend] .tag{background:rgba(200,210,222,.15);color:#eef2f6}
+:root[data-skin=legend] .live b{color:#eef2f6;background:rgba(200,210,222,.15);font-family:Cinzel,serif}
+:root[data-skin=legend] .live i{background:#cfd6de;box-shadow:0 0 12px #cfd6de}
+:root[data-skin=legend] input,:root[data-skin=legend] select,:root[data-skin=legend] textarea{background:rgba(6,9,24,.6);border-color:rgba(200,210,222,.25)}
+:root[data-skin=legend] select option{background:#0c1530}
+:root[data-skin=legend] .ent td.nm,:root[data-skin=legend] .ent th.nm{background:#0a1230}
+:root[data-skin=legend] .ent thead th.nm{background:#111f44}
+:root[data-skin=legend] .fig{border:1px solid rgba(200,210,222,.45);box-shadow:0 0 0 6px rgba(200,210,222,.06),0 30px 90px rgba(58,91,181,.4)}
+:root[data-skin=legend] .stats span{border-color:rgba(200,210,222,.35);background:rgba(200,210,222,.07)}
+:root[data-skin=legend] .stats b{color:#eef2f6}
+:root[data-skin=legend] .lb tr.p1 td:first-child{background:linear-gradient(180deg,#eef2f6,#9aa3ad);color:#05070f}
+:root[data-skin=legend] .coach .pic{background:radial-gradient(circle at 35% 30%,#ffffff,#cfd6de 50%,#6b737d);color:#05070f}
+:root[data-skin=legend] .ok-msg{color:#eef2f6}
+:root[data-skin=legend] .cnt.ok,:root[data-skin=legend] .cnt.full{color:#05070f}
+:root[data-skin=legend] .ck[aria-pressed=true]{background:#cfd6de;border-color:#cfd6de;color:#05070f}
+:root[data-skin=legend] .hero .paws svg{fill:#cfd6de}
+@keyframes shimmer{to{background-position:-220% 0}}
+
+/* ---------- Titans Pro: modern / premium, white, quiet, precise ---------- */
+:root[data-skin=modern]{color-scheme:light;--bg:#f7f7f5;--ink:#111318;--mute:#5f6470;--line:#e4e4e7;--panel:#ffffff;--red:#3a5bb5;--redk:#3a5bb5;--gold:#3a5bb5;--silver:#6b7280;--ok:#15803d;--full:#3a5bb5;--bad:#c2410c;--trk:#24397a;--trk-ink:#e6ebf9;--dur:.35s;--lift:translateY(-2px)}
+:root[data-skin=modern] body{background:#f7f7f5;background-image:none;font-family:Inter,Geist,system-ui,sans-serif;letter-spacing:-.005em}
+:root[data-skin=modern] h1,:root[data-skin=modern] h2,:root[data-skin=modern] h3,:root[data-skin=modern] .brand,:root[data-skin=modern] .lb th,:root[data-skin=modern] .ent thead th,:root[data-skin=modern] .rec .mk,:root[data-skin=modern] .next b,:root[data-skin=modern] .rsum span b,:root[data-skin=modern] .day .when b,:root[data-skin=modern] .blk b,:root[data-skin=modern] .wo header b,:root[data-skin=modern] .quote p,:root[data-skin=modern] .fun b,:root[data-skin=modern] .gamecard b{font-family:Manrope,Inter,sans-serif;letter-spacing:-.03em}
+:root[data-skin=modern] h2{font-weight:800;font-size:clamp(28px,3.4vw,40px)}
+:root[data-skin=modern] .band{padding-block:clamp(32px,5vw,72px)}
+:root[data-skin=modern] body::before{background:#fff}
+:root[data-skin=modern] nav{background:rgba(255,255,255,.86);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(17,19,24,.02)}
+:root[data-skin=modern] .brand{color:var(--ink)}
+:root[data-skin=modern] .brand i{background:#111318;box-shadow:none;border-radius:9px}
+:root[data-skin=modern] .tabs a{color:var(--mute);font-weight:500}
+:root[data-skin=modern] .tabs a:hover{color:var(--ink)}
+:root[data-skin=modern] .tabs a[aria-current]{color:var(--ink)}
+:root[data-skin=modern] .tabs a[aria-current]::after{background:#111318;height:2px}
+:root[data-skin=modern] .hero{background:linear-gradient(180deg,#fff,#f7f7f5)}
+:root[data-skin=modern] .hero h1{text-shadow:none;font-weight:800;letter-spacing:-.045em}
+:root[data-skin=modern] .grad{background:linear-gradient(90deg,#3a5bb5,#5577cc);-webkit-background-clip:text;background-clip:text}
+:root[data-skin=modern] .swoosh{background:#111318;height:3px;box-shadow:none;transform:none;width:72px}
+:root[data-skin=modern] .live{background:#fff;color:var(--mute)}
+:root[data-skin=modern] .live b{color:#3a5bb5;background:#ebeffb;font-family:Inter,sans-serif;letter-spacing:.02em}
+:root[data-skin=modern] .live i{background:#22c55e;box-shadow:0 0 0 3px #dcfce7}
+:root[data-skin=modern] .hero .sub span{color:var(--mute)}
+:root[data-skin=modern] .stats span{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,19,24,.04)}
+:root[data-skin=modern] .stats b{color:var(--ink)}
+:root[data-skin=modern] button.btn,:root[data-skin=modern] a.btn{background:#111318;box-shadow:0 1px 2px rgba(17,19,24,.2),0 8px 20px rgba(17,19,24,.12);border-radius:10px;font-family:Inter,sans-serif;font-weight:600;transition:transform .2s,box-shadow .2s}
+:root[data-skin=modern] button.btn:hover,:root[data-skin=modern] a.btn:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(17,19,24,.2),0 14px 28px rgba(17,19,24,.16)}
+:root[data-skin=modern] button.btn.ghost,:root[data-skin=modern] a.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,19,24,.05)}
+:root[data-skin=modern] .next{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(17,19,24,.04),0 12px 32px rgba(17,19,24,.06)}
+:root[data-skin=modern] .next b{color:#3a5bb5}
+:root[data-skin=modern] .next span{color:var(--mute)}
+:root[data-skin=modern] .next strong{color:var(--ink)}
+:root[data-skin=modern] .fig{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(17,19,24,.06),0 24px 60px rgba(30,58,138,.18)}
+:root[data-skin=modern] .card,:root[data-skin=modern] .rec,:root[data-skin=modern] .ftc,:root[data-skin=modern] .rsum span,:root[data-skin=modern] .blk,:root[data-skin=modern] .gallery figure{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(17,19,24,.04),0 8px 24px rgba(17,19,24,.04)}
+:root[data-skin=modern] .rec{border-top:1px solid var(--line);position:relative}
+:root[data-skin=modern] .rec::before{content:"";position:absolute;left:16px;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:#3a5bb5}
+:root[data-skin=modern] .quote{background:#111318;color:#fff;border:0}
+:root[data-skin=modern] .chip,:root[data-skin=modern] .mini{background:#fff;border:1px solid var(--line);color:var(--mute);border-radius:10px}
+:root[data-skin=modern] .chip:hover,:root[data-skin=modern] .mini:hover{color:var(--ink);border-color:#d4d4d8}
+:root[data-skin=modern] .chip[aria-pressed=true]{background:#111318;border-color:#111318;color:#fff}
+:root[data-skin=modern] .tag{background:#ebeffb;color:#3a5bb5}
+:root[data-skin=modern] .tag.hl{background:#111318;color:#fff}
+:root[data-skin=modern] input,:root[data-skin=modern] select,:root[data-skin=modern] textarea{background:#fff;border:1px solid #d4d4d8;color:var(--ink);font-family:Inter,sans-serif}
+:root[data-skin=modern] select option{background:#fff}
+:root[data-skin=modern] .ent thead th,:root[data-skin=modern] .lb th,:root[data-skin=modern] .pp th,:root[data-skin=modern] .ent tfoot td{background:#fafafa}
+:root[data-skin=modern] .ent td.nm,:root[data-skin=modern] .ent th.nm{background:#fff}
+:root[data-skin=modern] .ent thead th.nm{background:#fafafa}
+:root[data-skin=modern] .ent td button[aria-pressed=true]{background:#3a5bb5}
+:root[data-skin=modern] .scroll{background:#fff}
+:root[data-skin=modern] .seg button,:root[data-skin=modern] .ck{background:#fff}
+:root[data-skin=modern] .lb tr.p1 td:first-child{background:#3a5bb5}
+:root[data-skin=modern] .fun{box-shadow:0 12px 30px rgba(17,19,24,.12);border:0}
+:root[data-skin=modern] .gamecard{box-shadow:0 12px 30px rgba(17,19,24,.12);border:0}
+:root[data-skin=modern] .coach .pic{background:#111318;color:#fff}
+:root[data-skin=modern] footer{background:#fff}
+:root[data-skin=modern] #sync{background:#111318;color:#fff}
+:root[data-skin=modern] .ok-msg{color:#15803d}
+:root[data-skin=modern] .cnt.ok,:root[data-skin=modern] .cnt.full{color:#fff}
+:root[data-skin=modern] .ck[aria-pressed=true]{background:#3a5bb5;border-color:#3a5bb5;color:#fff}
+:root[data-skin=modern] .hero .paws svg{fill:#3a5bb5}
+:root[data-skin=modern] .paws b{color:var(--ink)!important}
+:root[data-skin=modern] .wk[aria-pressed=true]{outline-color:#111318}
+
+/* ---------- shared motion: entrance, hover lift; timing comes from the skin ---------- */
+@media (prefers-reduced-motion:no-preference){
+  #view>section{animation:viewIn var(--dur) var(--ease) both}
+  #view .card,#view .rec,#view .gallery figure,#view .blk,#view .rsum span{animation:rise var(--dur) var(--ease) both;transition:transform .25s var(--ease),box-shadow .25s}
+  #view .recs>.rec:nth-child(2),#view .grid3>*:nth-child(2){animation-delay:.05s}#view .recs>.rec:nth-child(3),#view .grid3>*:nth-child(3){animation-delay:.1s}#view .recs>.rec:nth-child(n+4){animation-delay:.15s}
+  #view .rec:hover,#view .gallery figure:hover,#view .grid3>.card:hover{transform:var(--lift)}
+  .hero h1,.hero .sub,.hero .stats,.hero .cta{animation:rise calc(var(--dur) * 1.4) var(--ease) both}.hero .sub{animation-delay:.08s}.hero .stats{animation-delay:.16s}.hero .cta{animation-delay:.24s}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+}
+@keyframes viewIn{from{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#view{perspective:1200px}
+
+/* ---------- theme picker ---------- */
+.skinbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:600 14px Geist,Inter,sans-serif;cursor:pointer;flex:none}
+.skinbtn .lbl{display:none}@media(min-width:1440px){.skinbtn .lbl{display:inline}}
+@media(max-width:700px){nav .wrap{position:relative}.skinbtn{position:absolute;right:0;top:8px}.skinbtn .lbl{display:inline}}
+.skinbtn i{width:18px;height:18px;border-radius:50%;background:conic-gradient(#3a5bb5 0 33%,#0b0b0c 0 66%,#c0c4c9 0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#skinPanel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#skinPanel .box{width:min(880px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#skinPanel h2{font-size:28px;margin:0 0 4px;background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink);filter:none}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:14px}
+.skin{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:16px;border:2px solid var(--line);overflow:hidden;background:var(--panel)}
+.skin:focus-visible{outline:3px solid var(--full);outline-offset:2px}
+.skin[aria-checked=true]{border-color:var(--redk);box-shadow:0 0 0 4px color-mix(in srgb,var(--redk) 25%,transparent)}
+.skin .pv{height:150px;padding:14px;display:grid;gap:8px;align-content:start;position:relative}
+.skin .pv b{font-size:22px;line-height:1}
+.skin .pv .bar{height:8px;border-radius:4px;width:70%}
+.skin .pv .row{display:flex;gap:6px}.skin .pv .row span{flex:1;height:34px;border-radius:8px}
+.skin .pv .bt{width:84px;height:26px;border-radius:8px}
+.skin .tx{padding:10px 14px 14px}
+.skin .tx strong{display:block;font-size:17px}.skin .tx small{color:var(--mute);font-size:14px}
+</style>
+
+<nav><div class="wrap">
+  <a class="brand" href="#news" aria-label="Thunder Ridge Titans Track and Field home"><i>TR</i>Titan Track</a>
+  <div class="tabs" id="tabs">
+    <a href="#news">News</a><a href="#roster">Roster</a><a href="#roll" class="co">Roll</a><a href="#signup">Sign up</a><a href="#entries" class="co">Entries</a><a href="#practice">Practice</a><a href="#training">Training</a><a href="#records">Records</a><a href="#rankings">Rankings</a><a href="#photos">Photos</a><a href="#games">Games</a><a href="#coaches">Coaches</a><a href="#data" class="co">Import / Export</a>
+  </div>
+  <button class="skinbtn" id="skinBtn" aria-haspopup="dialog" aria-label="Change the site theme" title="Change the look"><i></i><span class="lbl">Theme</span></button>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <span class="live"><i></i><b>PRESEASON</b> Thunder Ridge Titans</span>
+    <h1>Titan <span class="grad">Track&nbsp;&amp;&nbsp;Field</span></h1><i class="swoosh" aria-hidden="true"></i>
+    <p class="sub">Run fast. <span>Jump far. Throw farther.</span></p>
+    <div class="stats"><span style="--c:#5577cc"><b>13</b> Weeks</span><span style="--c:#c9ced6"><b>16</b> Events</span><span style="--c:#8b9098"><b>7</b> Event groups</span><span style="--c:#5577cc"><b>May 21</b> State</span></div>
+    <p>Announcements, rosters, training and records for Thunder Ridge athletes, parents and coaches.</p>
+    <div class="cta"><a class="btn big" href="#training">⚡ Training plan</a><a class="btn ghost big" href="#records">🏆 Records</a></div>
+    <div class="next" id="next"></div>
+    <div class="paws" aria-hidden="true"></div>
+  </div>
+  <div class="fig" id="track" role="img" aria-label="2027 season drawn as a track straightaway, from first practice to the State meet"></div>
+</div></header>
+
+<main id="view"></main>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap meta">
+  <span id="foot">Thunder Ridge High School, Idaho Falls, Idaho. Records and rankings from athletic.net. Season dates and events follow the IHSAA 2027 track packet.</span>
+  <span id="demoNote"> Draft: roster, assistant coaches, posts and meet names are sample data, and changes save only in this browser.</span>
+  <button class="btn ghost" id="reset" style="margin-left:8px;min-height:34px;padding:4px 12px">Reset sample data</button>
+  <span id="coachBox" style="display:inline-block;margin-left:8px"></span>
+</div></footer>
+<div id="sync" role="status" aria-live="polite"></div>
+
+<script src="config.js" onerror="window.TR_CONFIG={}"></script>
+<script>
+{
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const TODAY=ds(new Date());
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const fmt=(s,o)=>pd(s).toLocaleDateString('en-US',o||{month:'short',day:'numeric'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=s=>document.querySelector(s);
+
+const GROUPS={Sprints:'#5577cc','400m':'#b5122f',Hurdles:'#b3c3ef',Distance:'#c9ced6',Jumps:'#8b9098',Throws:'#6b7280','Pole Vault':'#e6e8ec'};
+const LEVELS={V:'Varsity',JV:'JV',FS:'Frosh-Soph'};
+const SEASON={start:'2027-02-26',first:'2027-03-10',district:'2027-05-15',state:'2027-05-21',stateEnd:'2027-05-22'};
+const run=[['100','100 m'],['200','200 m'],['400','400 m'],['800','800 m'],['1600','1600 m'],['3200','3200 m']].map(e=>[...e,'Running']);
+const relay=m=>[['4x100','4x100 relay'],['4x200','4x200 relay'],['4x400','4x400 relay'],['4x800',m]].map(e=>[...e,'Relays']);
+const field=[['SP','Shot put'],['DT','Discus'],['JT','Javelin'],['HJ','High jump'],['LJ','Long jump'],['TJ','Triple jump'],['PV','Pole vault']].map(e=>[...e,'Field']);
+const EVENTS={M:[['110H','110 m hurdles','Running'],['300H','300 m hurdles','Running'],...run,...relay('4x800 relay'),...field],F:[['100H','100 m hurdles','Running'],['300H','300 m hurdles','Running'],...run,...relay('4x800 relay'),...field]};
+const LIMIT=4;
+
+function sample(){
+  const bf=['Tanner','Brigham','Kaden','Easton','Jace','Ammon','Colton','Rhett','Tyson','Bridger','Ryker','Hayden','Landon','Gage'];
+  const gf=['Kenzie','Brielle','Addy','Hallie','Jocelyn','Sadie','Reese','Maci','Kyla','Avery','Lainey','Brynn','Tessa','Emery'];
+  const ln=['Larsen','Hansen','Bowman','Jensen','Taylor','Reed','Walker','Nielsen','Porter','Fisher','Morgan','Carter','Brooks','Lund'];
+  const gk=Object.keys(GROUPS),gr=[12,11,12,10,9,11,10,9,12,11,10,9,9,10];
+  const lv=g=>g>=11?'V':g==10?'JV':'FS';
+  const athletes=[];
+  bf.forEach((f,i)=>athletes.push({id:'b'+i,first:f,last:ln[i],g:'M',grade:gr[i],level:lv(gr[i]),group:gk[i%gk.length]}));
+  gf.forEach((f,i)=>athletes.push({id:'g'+i,first:f,last:ln[(i+5)%14],g:'F',grade:gr[(i+3)%14],level:lv(gr[(i+3)%14]),group:gk[(i+2)%gk.length]}));
+  const meets=[{id:'m1',name:'Season opener (sample)',date:'2027-03-10',loc:'Idaho Falls'},{id:'m2',name:'Spring invitational (sample)',date:'2027-03-24',loc:'Rexburg'},{id:'m3',name:'Titan invitational (sample)',date:'2027-04-09',loc:'Idaho Falls'},{id:'m4',name:'Rivals dual (sample)',date:'2027-04-23',loc:'Away'},{id:'m5',name:'District championship',date:'2027-05-13',loc:'TBA'},{id:'m6',name:'IHSAA State championship',date:'2027-05-21',loc:'TBA (6A/5A)'}];
+  const entries={m1:{b0:['100','200','4x100','4x400'],b1:['SP','DT','JT'],b2:['1600','3200','4x400'],b3:['110H','300H','HJ','4x100','LJ'],b4:['PV','4x100'],b5:['800','4x400'],g0:['100H','300H','4x100'],g1:['JT','SP'],g2:['3200','1600','800','4x400'],g3:['LJ','TJ','4x100'],g4:['100','200','4x100','4x200']}};
+  const p=(n,tag,title,body)=>({id:uid(),date:add(TODAY,-n),tag,title,body});
+  const posts=[
+    p(1,'Announcement','Preseason meeting for athletes and parents','All athletes planning to compete this spring and a parent should come to the commons at 7:00 pm. Bring a current physical and the signed athletic code.'),
+    p(3,'Highlight','Winter lifting: 31 athletes logged every session','Strong turnout in the weight room this week. Throwers and sprinters each set new team lifting marks.'),
+    p(8,'Article','What first-year athletes should know','How meets work, how events are chosen, and why everyone gets a chance to try hurdles, jumps and throws before the first meet.'),
+    p(10,'Highlight','Distance crew finishes winter base miles','The distance group hit its 6-week mileage goal ahead of schedule.')];
+  const pr=(date,time,team,b)=>({id:uid(),date,time,place:'SFHS track and gym',team,b});
+  const practices=[
+    pr('2027-02-26','3:30 pm','First day. Physicals checked, event tryouts for all new athletes.',{Sprints:'Form drills, 6×60 m build-ups',Hurdles:'Hurdle walkovers, trail-leg drills',Distance:'Easy 3–5 mi, strides',Jumps:'Approach marks, pop-ups',Throws:'Standing throws, rotation drills','Pole Vault':'Plant drills on the runway'}),
+    pr('2027-03-01','3:30 pm','Team warm-up together, then split by group.',{Sprints:'Block starts, 4×150 m',Hurdles:'3-step rhythm over 5 hurdles',Distance:'Tempo 3 mi',Jumps:'Short-approach long jump',Throws:'Shot: glide drills · Javelin: crossover steps',
+    'Pole Vault':'Pole carry and short runs'}),
+    pr('2027-03-02','3:30 pm','Lift day after group work.',{Sprints:'Acceleration 6×30 m',Hurdles:'Hurdle mobility, 300H spacing',Distance:'Intervals 6×800 m',Jumps:'High jump curve runs',Throws:'Discus: full turns',
+    'Pole Vault':'Gymnastics and core'}),
+    pr('2027-03-03','3:30 pm','Relay exchange zones for 4x100 and 4x200.',{Sprints:'Handoffs, flying 30s',Hurdles:'Full flight ×4',Distance:'Recovery run',Jumps:'Triple jump bounding',Throws:'Javelin: full approach, 8 throws','Pole Vault':'Full approach, low bar'}),
+    pr('2027-03-04','3:30 pm','Light day before the time trial.',{Sprints:'Strides, starts',Hurdles:'Starts to H2',Distance:'Easy 3 mi',Jumps:'Run-throughs',Throws:'Light technique only','Pole Vault':'Short runs'}),
+    pr('2027-03-05','3:30 pm','Intrasquad time trial. Results posted under News.',{})];
+  const coaches=[
+    {id:uid(),name:'Head coach (to be named)',role:'Head coach',groups:'Whole team',bio:'Thunder Ridge Titans Track and Field.'},
+    {id:uid(),name:'Casey Moore (sample)',role:'Throws coach',groups:'Shot, discus, javelin',bio:'Sample assistant. Replace with your real staff.'},
+    {id:uid(),name:'Riley Grant (sample)',role:'Distance coach',groups:'800 through 3200',bio:'Sample assistant. Replace with your real staff.'},
+    {id:uid(),name:'Morgan Price (sample)',role:'Jumps and vault coach',groups:'HJ, LJ, TJ, pole vault',bio:'Sample assistant. Replace with your real staff.'}];
+  const spotlight={quote:'Show up, do the small things right, and cheer louder for your teammates than you do for yourself.',by:'Coaching staff (sample message)',week:'This week'};
+  meets[0].signupOpen=true;meets[1].signupOpen=true;const signups={m1:{b2:{ev:['100','200','LJ'],relay:true,note:'',at:'2027-03-01',st:'new'},b5:{ev:['SP','DT'],relay:false,note:'Sore wrist, will throw anyway',at:'2027-03-01',st:'new'}}};
+  return {signups,athletes,meets,entries,posts,practices,coaches,spotlight,training:genTraining(meets),records:JSON.parse(JSON.stringify(RECORDS)),roll:sampleRoll(athletes),papers:samplePapers(athletes),photos:[]};
+}
+
+/* ---------- season training plan: Feed the Cats style (S speed, X X-factor, L lactate, M meet, R recovery) ---------- */
+const WK0='2027-02-22',NWK=13;
+const PHASES=[[1,3,'Build','#4b4f57'],[4,7,'Develop','#8b9098'],[8,11,'Compete','#3a5bb5'],[12,13,'Peak','#1a2a5c']];
+const phaseOf=n=>PHASES.find(p=>n>=p[0]&&n<=p[1]);
+const wkStart=n=>add(WK0,7*(n-1));
+const UNITS=['m','throws','jumps','reps','min'];
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat'];
+const TYPES={S:['Speed','#3a5bb5','⚡'],X:['X-Factor','#6b7280','✦'],L:['Lactate','#8a0f22','🔥'],M:['Meet','#2a2a2e','🏁'],R:['Recovery','#4b4f57','☁']};
+const D=(name,sets,reps,dist,unit,note='')=>({name,sets,reps,dist,unit,note});
+const WU=()=>D('Warm-up + speed drills',1,1,12,'min','Fast march, A-skips, high knees, 5-box jumps, bounds, starts');
+const FLY=(n='100% · full rest · record, rank, publish')=>D('Timed 10 m fly',1,3,10,'m',n);
+function dayTypes(w,meets){
+  if(w==1)return {Fri:'S'};
+  const t={Mon:'S',Tue:'X',Wed:'S',Thu:'X',Fri:'L'};
+  meets.filter(m=>m.date>=wkStart(w)&&m.date<add(wkStart(w),5)).forEach(m=>{const i=(pd(m.date).getDay()+6)%7;if(i>4)return;t[DAYS[i]]='M';if(i>0&&t[DAYS[i-1]]!='M')t[DAYS[i-1]]='X'});
+  if(w<=3&&t.Fri=='L')delete t.Fri;
+  if(w>=12)Object.keys(t).forEach(d=>{if(t[d]=='L')t[d]='R'});
+  return t;
+}
+/* distance progressions from Coach Dopp's 800-1600 and 3200 workout sheets, mapped onto the 2027 weeks */
+const MAP=[0,0,1,2,3,4,5,6,1,2,6,7,8];
+const D8={S0:[[2,3,150],[4,2,100],[2,3,150],[2,3,150,'evaluation'],['fartlek'],[2,3,150],[2,3,150],[2,2,200],[2,2,200]],
+ S1:[[1,4,600],[1,3,800],[1,2,1000],['kosmin',800],['vvo2'],[1,3,800],['vvo2'],['coach'],['coach']],
+ L:[[1,4,200],[1,3,300],[1,2,400],['6min'],[1,8,100],[1,4,200],[1,3,300],[1,2,200],[1,2,200]]};
+const D32={S0:[[4,2,200],[4,2,200],[2,3,300],[2,3,300,'evaluation'],['fartlek'],[2,3,300],[2,3,300],[2,2,400],[2,2,400]],
+ S1:[[1,4,1200],[1,3,1600],[1,2,2000],['kosmin',1500],['vvo2'],[1,3,1600],['vvo2'],['coach'],['coach']],
+ L:[[1,4,400],[1,3,600],[1,2,800],['6min'],[1,8,200],[1,4,400],[1,3,600],[1,2,400],[1,2,400]]};
+function distDrill(sp,lab,eff,rest){
+  if(sp[0]=='fartlek')return D(lab+' fartlek',1,1,60,'min','Steady with surges by feel');
+  if(sp[0]=='kosmin')return D(lab+' Kosmin test',1,1,sp[1],'m','100% test effort');
+  if(sp[0]=='6min')return D(lab+' 6-minute run (vVO2max test)',1,1,6,'min','100%, record the distance');
+  if(sp[0]=='vvo2')return D(lab+' vVO2max session',1,1,20,'min','Reps at test pace, 3 min rest');
+  if(sp[0]=='coach')return D(lab+' race sharpening, see coach',1,1,'','reps','');
+  return D(lab+' '+sp[2]+'s',sp[0],sp[1],sp[2],'m',eff+(sp[3]?' · '+sp[3]:'')+' · '+rest);
+}
+const SX=()=>[WU(),D('Mobility + hurdle walkovers',1,1,10,'min'),D('Plyos: pogos, bounds, skips',3,1,20,'m','Low dose, high quality'),D('Weight room: complex training',1,1,25,'min')];
+function session(g,ty,w,k){
+  const rot=w%3,alt=w%2,i=MAP[w-1],rest=i>=4?'90 s rest, 5 min between sets':'3 min rest, 5 min between sets';
+  if(ty=='M')return ['Meet day',[D('Meet warm-up',1,1,20,'min','Same routine every meet')],'Compete. Record every mark so it can go on the board.'];
+  if(ty=='R')return ['Recovery',[WU(),D('Strides',1,4,80,'m','Relaxed, about 75%'),D('Mobility',1,1,10,'min')],'Peak week: stay fresh.'];
+  const G={
+   Sprints:{S:k?['Speed: max velocity',[WU(),[D('Timed 20 m fly',1,3,20,'m','100% · full rest · record, rank, publish'),D('Timed 10 m fly',1,3,10,'m','100% · full rest · record, rank, publish'),D('Timed 40 yd dash',1,3,37,'m','100% · full rest · record, rank, publish')][rot],D('Relay handoffs',1,6,'','reps','4x100 / 4x200 zones')]]
+              :['Speed: acceleration',[WU(),[D('Timed 30 m drive from blocks',1,3,30,'m','100% · 3-5 min rest · record, rank, publish'),D('Timed 25 yd start into 10 yd fly',1,3,32,'m','100% · full rest'),D('Timed wickets',1,3,40,'m','100% · full rest')][rot],D('Relay handoffs',1,6,'','reps','Full speed in the zone')]],
+            X:['X-Factor',SX()],
+            L:['Lactate',[WU(),[D('4x4 predictor 150s',1,3,150,'m','Goal 400 pace or faster · never allow failure'),D('Critical zone 200s',1,2,200,'m','200/100 option · enough rest to repeat'),D('23-second drill',1,2,'','reps','23 s run / 23 s rest · log distance')][rot]]]},
+   '400m':{S:k?['Speed: max velocity',[WU(),D('Timed 20 m fly',1,3,20,'m','100% · full rest · record, rank, publish'),D('4x400 handoffs',1,4,'','reps')]]
+              :['Speed: 400 pace',[WU(),FLY(),D('50s',2,2,50,'m','TRP −5% · full rest (Coach Dopp 400 sheet, trimmed for Feed the Cats)')]],
+          X:['X-Factor',SX()],
+          L:['Lactate',[WU(),alt?D('4x4 predictor 200s',1,3,200,'m','Goal 400 pace or faster · 400–800 m total'):D('Critical zone 200 + 100',2,1,300,'m','Incomplete rest · never allow failure')]]},
+   Hurdles:{S:k?['Speed: hurdle rhythm',[WU(),D('Hurdle warm-up routine',1,1,10,'min'),D('Starts over 3 hurdles',1,6,'','reps','Race rhythm'),D('Flying 20s',1,3,20,'m','Timed')]]
+              :['Speed: hurdle starts',[WU(),D('Hurdle warm-up routine',1,1,10,'min'),D('Starts over 2 hurdles, 1-foot jam',1,5,'','reps','100%'),FLY()]],
+            X:['X-Factor: hurdle drills',[WU(),D('Low-impact hurdle drills',1,1,10,'min','Daily, after practice'),D('Walking trail / lead leg',1,2,50,'m'),D('Jogging trail / lead leg',1,2,50,'m'),D('9-5-3 step drill',1,3,'','reps','100H / 110H'),D('Weight room: complex training',1,1,25,'min')]],
+            L:['Lactate',[WU(),D('300H stride counting between hurdles',1,3,'','reps','Goal pace'),D('Low-impact hurdle drills',1,1,10,'min','Daily, after practice')]]},
+   Distance:{S:k?['Endurance: TRP +5%',[WU(),distDrill(D8.S1[i],'800/1600:','TRP +5%','3 min rest'),distDrill(D32.S1[i],'3200:','TRP +5%','3 min rest')]]
+              :['Speed: TRP −5%',[WU(),distDrill(D8.S0[i],'800/1600:','TRP −5%',rest),distDrill(D32.S0[i],'3200:','TRP −5%',rest)]],
+             X:['Easy + strength',[D('Easy run',1,1,30,'min','Conversational'),D('Strides',1,6,100,'m'),D('Core + hips',1,1,20,'min')]],
+             L:['Race pace',[WU(),distDrill(D8.L[i],'800/1600:','TRP',i>=4?'90 s rest':'3 min rest'),distDrill(D32.L[i],'3200:','TRP',i>=4?'90 s rest':'3 min rest')]]},
+   Jumps:{S:k?['Speed + high jump',[WU(),D('Timed 20 m fly',1,3,20,'m','100% · record, rank, publish'),D('High jump: curve run-throughs',1,4,'','reps'),D('High jump: short-approach jumps',1,6,'','jumps')]]
+              :['Speed + long jump',[WU(),FLY(),D('Long jump: approach jumps from a 3-step',1,5,'','jumps','Full effort, measure')]],
+          X:k?['X-Factor: plyos',[WU(),D('Measured bounds',3,3,30,'m'),D('Pogo + depth jumps',3,5,'','jumps','Low dose'),D('Weight room: complex training',1,1,25,'min')]]
+             :['X-Factor + triple jump',[WU(),D('Triple jump: short-approach jumps',1,6,'','jumps'),D('Box jumps',3,5,'','jumps')]],
+          L:['Lactate',[WU(),D('4x4 predictor 150s',1,3,150,'m','Goal 400 pace · never allow failure')]]},
+   Throws:{S:['Speed: throwers sprint too',[WU(),FLY('Throwers sprint too · record, rank, publish'),D('Standing throws',1,10,'','throws','Technique, all implements')]],
+           X:k?['Discus + javelin',[WU(),D('Discus full throws for distance',1,10,'','throws'),D('Javelin approach from a 3-step',1,5,'','reps'),D('Javelin full throws for distance',1,10,'','throws')]]
+              :['Shot put',[WU(),D('Overhead throws',1,3,'','throws'),D('Reverse throws',1,5,'','throws'),D('Back throws',1,12,'','throws')]],
+           L:['Power (no lactate for throwers)',[WU(),D('Med ball throws',3,8,'','throws'),D('Mobility',1,1,15,'min')]]},
+   'Pole Vault':{S:['Speed + vault',[WU(),FLY(),D('Pole runs',1,4,40,'m'),D('Short-run vaults',1,6,'','jumps')]],
+           X:['X-Factor: gymnastics',[WU(),D('Plant drills',1,10,'','reps'),D('Bar inversions',3,5,'','reps'),D('Weight room: complex training',1,1,25,'min')]],
+           L:['Full approach',[WU(),D('Full-approach vaults',1,6,'','jumps'),D('150s',1,3,150,'m','3 min rest')]]}};
+  const r=G[g][ty];return [r[0],r[1],''];
+}
+function genTraining(meets){
+  const out=[];
+  for(let w=1;w<=NWK;w++){
+    const t=dayTypes(w,meets),c={S:0,X:0};
+    DAYS.forEach(day=>{const ty=t[day];if(!ty)return;const k=c[ty]||0;if(ty in c)c[ty]++;
+      Object.keys(GROUPS).forEach(g=>{let [title,drills,note]=session(g,ty,w,k%2);
+        if(w==1){title='First practice + event tryouts';note='Physicals checked. Everyone tries sprints, hurdles, jumps and throws.'}
+        out.push({id:uid(),wk:w,g,day,type:ty,title,note,drills})})});
+  }
+  return out;
+}
+const dtxt=d=>{const s=+d.sets||1,r=+d.reps||1,a=+d.dist||0,p=[];if(s>1)p.push(s);if(r>1||!a)p.push(r);let t=p.join(' × ');return a?(t?t+' × ':'')+a+' '+d.unit:t+' '+d.unit};
+const dtot=d=>(+d.sets||1)*(+d.reps||1)*((+d.dist)||1);
+const totals=dr=>{const m={};dr.forEach(d=>{m[d.unit]=(m[d.unit]||0)+dtot(d)});return Object.entries(m).filter(([u])=>u!='reps').map(([u,v])=>v.toLocaleString()+' '+u).join(' · ')};
+
+/* ---------- roll + paperwork sample ---------- */
+function sampleRoll(athletes){
+  const roll={};let d=TODAY,n=0,s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  while(n<10){d=add(d,-1);const wd=pd(d).getDay();if(wd==0||wd==6)continue;n++;const day={};
+    athletes.forEach(a=>{let v='P';const x=rnd();if(x<.06)v='A';else if(x<.09)v='E';else if(x<.13)v='L';
+      if(a.id=='b4'&&n<=4)v='A';if(a.id=='g5'&&(n==1||n==3))v='A';if(a.id=='b9'&&n<=2)v='A';day[a.id]=v});roll[d]=day}
+  return roll;
+}
+function samplePapers(athletes){const p={};athletes.forEach((a,i)=>{p[a.id]={fee:i%5!=1,quest:i%4!=2,waiver:i%6!=3,physical:i%7!=4}});return p}
+
+/* ---------- school records + grade lists: loaded from athletic.net through the backend ---------- */
+const R=(mark,name,year,meet)=>({mark,name,year,meet});
+const RECORDS={M:{},F:{}};
+/* All-time top 20 by grade: filled from athletic.net through the backend (S.gr). */
+
+const KEY='trTrack.v1';
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const API=((window.TR_CONFIG||{}).API_URL||'').trim();
+const SYNC=['athletes','meets','posts','practices','coaches','spotlight','training','records','entries','roll','papers','signups'];
+let PIN='';try{PIN=localStorage.getItem('trCoachPin')||''}catch(e){}
+let COACH=!API,synced={};
+function blank(){return {athletes:[],meets:[],entries:{},posts:[],practices:[],coaches:[{id:uid(),name:'Head coach (to be named)',role:'Head coach',groups:'Whole team',bio:'Thunder Ridge Titans Track and Field.'}],spotlight:{quote:'Welcome to the season. Show up, work hard, cheer loud.',by:'Titans coaching staff',week:'This week'},training:genTraining([]),records:JSON.parse(JSON.stringify(RECORDS)),roll:{},papers:{},signups:{},photos:[],gr:{},rankings:null,athnet:{}}}
+if(API){const c=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'.live'))}catch(e){return null}})();S=c||blank()}
+else if(!S||!S.athletes)S=sample();
+const setSync=t=>{const el=$('#sync');if(el){el.textContent=t;if(/✓/.test(t))setTimeout(()=>{if(el.textContent==t)el.textContent=''},2000)}};
+const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json());
+function applyLive(j){const b=blank();SYNC.forEach(k=>{S[k]=k in j?j[k]:(S[k]||b[k])});if(!j.training&&!S.training.length)S.training=genTraining(S.meets);S.photos=j.photos||[];S.athnet=j.athnet||{};if((S.athnet.pulledAt||'')!=(S.anetAt||'')){S.gr=j.gr||{};S.rankings=j.rankings||null;S.anetAt=''}S.teamCode=j.teamCode||'';SYNC.forEach(k=>synced[k]=JSON.stringify(S[k]))}
+async function pull(){if(!API)return;setSync('Loading…');
+  try{const j=PIN?await post({action:'load',pin:PIN}):await fetch(API).then(r=>r.json());
+    if(PIN&&!j.ok){PIN='';try{localStorage.removeItem('trCoachPin')}catch(e){};return pull()}
+    COACH=!!j.coach;applyLive(j);try{localStorage.setItem(KEY+'.live',JSON.stringify(S))}catch(e){}setSync('');roleUI();render();drawTrack()}
+  catch(e){setSync('Offline: showing the last saved copy')}}
+let pushT;
+function push(){if(!API||!COACH)return;clearTimeout(pushT);pushT=setTimeout(async()=>{const data={};SYNC.forEach(k=>{if(JSON.stringify(S[k])!==synced[k])data[k]=S[k]});
+  if(!Object.keys(data).length)return;setSync('Saving…');
+  try{const r=await post({action:'save',pin:PIN,data});if(!r.ok)throw Error(r.error);Object.keys(data).forEach(k=>synced[k]=JSON.stringify(S[k]));setSync('Saved ✓')}
+  catch(e){setSync('Not saved: '+e.message+'. Try again.')}},700)}
+const save=()=>{try{localStorage.setItem(API?KEY+'.live':KEY,JSON.stringify(S))}catch(e){}push()};
+/* rankings + grade lists are large, so they load separately, only when a page needs them, and are cached by pull time */
+let anetBusy=false;
+async function loadAthnet(){const at=(S.athnet||{}).pulledAt;if(!API||!at||S.anetAt==at||anetBusy)return;
+  try{const c=JSON.parse(localStorage.getItem('trAthnet')||'null');if(c&&c.pulledAt==at){S.rankings=c.rankings;S.gr=c.gr;S.anetAt=at;render();return}}catch(e){}
+  anetBusy=true;setSync('Loading rankings…');
+  try{const j=await fetch(API+'?part=athnet').then(r=>r.json());S.rankings=j.rankings;S.gr=j.gr||{};S.anetAt=j.pulledAt||at;try{localStorage.setItem('trAthnet',JSON.stringify({pulledAt:S.anetAt,rankings:S.rankings,gr:S.gr}))}catch(e){}setSync('');render()}
+  catch(e){setSync('Rankings did not load. Try again.')}finally{anetBusy=false}}
+function roleUI(){document.body.classList.toggle('coach',COACH);const d=$('#demoNote'),r=$('#reset');if(d)d.hidden=!!API;if(r)r.hidden=!!API;
+  const box=$('#coachBox');if(!box||!API)return;
+  box.innerHTML=COACH?'<button class="mini" id="coachOut">Coach log out</button>':'<form id="coachForm"><input id="coachPin" type="password" inputmode="numeric" placeholder="Coach PIN" aria-label="Coach PIN" autocomplete="off"><button class="mini">Coach login</button><span id="coachMsg" class="meta"></span></form>'}
+let ui={su:{code:(()=>{try{return localStorage.getItem('trTeamCode')||''}catch(e){return ''}})()},g:'M',meet:'m1',rg:'all',pg:'All',tg:'Sprints',wk:Math.min(NWK,Math.max(1,Math.floor((pd(TODAY)-pd(WK0))/6048e5)+1)),rec:'M',rmode:'school',rev:'100',rgr:12,rd:TODAY,rf:'All',pf:'missing',edit:null,draft:null,undo:null};
+
+/* ---------- season straightaway ---------- */
+const trackEl=$('#track');
+function drawTrack(){
+  const W=trackEl.clientWidth,H=trackEl.clientHeight,L=8,top=34,bot=30,lh=(H-top-bot)/L;
+  const x0=48,x1=W-48,t0=pd(SEASON.start),t1=pd(SEASON.stateEnd);
+  const X=s=>x0+(x1-x0)*Math.max(0,Math.min(1,(pd(s)-t0)/(t1-t0)));
+  let o=`<rect width="${W}" height="${H}" style="fill:var(--trk)"/>`;
+  for(let i=0;i<=L;i++)o+=`<line x1="0" x2="${W}" y1="${top+i*lh}" y2="${top+i*lh}" stroke="#fff" stroke-opacity=".55" stroke-width="${i==0||i==L?3:1.5}"/>`;
+  for(let i=0;i<L;i++)o+=`<text x="${x0-24}" y="${top+i*lh+lh/2+5}" fill="#fff" fill-opacity=".5" font-size="14" font-weight="700" text-anchor="middle">${i+1}</text>`;
+  o+=`<rect x="${x0-4}" y="${top}" width="6" height="${H-top-bot}" fill="#fff"/>`;
+  for(let r=0;r<L;r++)for(let c=0;c<2;c++)o+=`<rect x="${x1+c*7}" y="${top+r*lh}" width="7" height="${lh/2}" fill="${(r+c)%2?'#111':'#fff'}"/><rect x="${x1+c*7}" y="${top+r*lh+lh/2}" width="7" height="${lh/2}" fill="${(r+c)%2?'#fff':'#111'}"/>`;
+  const narrow=W<520;
+  S.meets.slice().sort((a,b)=>a.date<b.date?-1:1).forEach((m,i)=>{
+    const x=X(m.date),lane=1+(i%3)*2,y=top+lane*lh;
+    o+=`<g><rect x="${x-9}" y="${y-2}" width="18" height="4" fill="#fff"/><rect x="${x-9}" y="${y}" width="3" height="${lh*.7}" fill="#fff"/><rect x="${x+6}" y="${y}" width="3" height="${lh*.7}" fill="#fff"/></g>`;
+    const lab=narrow?fmt(m.date):fmt(m.date)+' · '+m.name.replace(' (sample)','').replace('IHSAA ','');
+    const anc=x>W*.72?'end':x<W*.25?'start':'middle';
+    o+=`<text x="${anc=='end'?x+9:anc=='start'?x-9:x}" y="${y-8}" fill="#fff" font-size="13" font-weight="600" text-anchor="${anc}" style="paint-order:stroke;stroke:var(--trk);stroke-width:4px">${esc(lab)}</text>`;
+  });
+  o+=`<text x="${x0-4}" y="22" fill="#fff" font-size="14" font-weight="700">${narrow?'Start':'Start · first practice'} ${fmt(SEASON.start)}</text>`;
+  o+=`<text x="${x1+14}" y="22" fill="#fff" font-size="14" font-weight="700" text-anchor="end">State ${fmt(SEASON.state)}–22</text>`;
+  const tx=pd(TODAY)<t0?null:X(TODAY);
+  if(tx!==null&&pd(TODAY)<=t1)o+=`<line x1="${tx}" x2="${tx}" y1="${top}" y2="${H-bot}" stroke="#e6e8ec" stroke-width="3"/><text x="${tx}" y="${H-10}" fill="#e6e8ec" font-size="13" font-weight="700" text-anchor="middle">Today</text>`;
+  else o+=`<text x="${x0-4}" y="${H-10}" style="fill:var(--trk-ink)" font-size="13">Preseason · ${Math.max(0,Math.round((t0-pd(TODAY))/864e5))} days to the start line</text>`;
+  trackEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`;
+}
+const ro=new ResizeObserver(drawTrack);ro.observe(trackEl);
+
+function drawNext(){
+  const n=S.meets.filter(m=>m.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1)[0];
+  const days=n?Math.round((pd(n.date)-pd(TODAY))/864e5):0;
+  $('#next').innerHTML=n?`<b>${days}</b><div><span>days to the next meet</span><strong>${esc(n.name)}</strong><span>${fmt(n.date,{weekday:'short',month:'short',day:'numeric'})} · ${esc(n.loc)}</span></div>`:`<div><strong>${S.meets.length?'Season complete':'Meet schedule coming soon'}</strong></div>`;
+}
+
+/* ---------- views ---------- */
+const V={};
+const head=(t,right='')=>`<div class="sec"><h2>${t}</h2>${right}</div>`;
+
+V.news=()=>{
+  const d=pd(TODAY),wk=add(TODAY,-((d.getDay()+6)%7)),lw=add(wk,-7);
+  const ps=S.posts.slice().sort((a,b)=>a.date<b.date?1:-1);
+  const card=p=>`<article class="card post"><span class="tag ${p.tag=='Highlight'?'hl':''}">${esc(p.tag)}</span> <span class="meta">${fmt(p.date,{weekday:'short',month:'short',day:'numeric'})}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><button class="x" data-delpost="${esc(p.id)}" title="Delete post" aria-label="Delete post">×</button></article>`;
+  const list=a=>a.length?`<div class="grid3">${a.map(card).join('')}</div>`:'<p class="meta">Nothing posted yet.</p>';
+  const ART={
+   HJ:'<path d="M8 70h104" stroke-width="3"/><path d="M70 34h40M72 34v36M108 34v36" stroke="#fff" stroke-width="3"/><g transform="translate(42,-4)"><circle cx="52" cy="14" r="6" fill="#fff" stroke="none"/><path d="M48 20c-6 4-14 6-22 4M48 20c8 6 16 8 26 6M46 21l-10 14M58 24l12 10"/></g>',
+   '110H':'<path d="M8 70h104" stroke-width="3"/><path d="M64 46h22M66 46v24M84 46v24" stroke="#fff" stroke-width="3"/><circle cx="50" cy="18" r="6" fill="#fff" stroke="none"/><path d="M48 25l-4 18M46 33l16-2M46 33l-14 6M44 43l30-2M44 43l-12 14 -8 2"/>',
+   JT:'<path d="M8 70h104" stroke-width="3"/><path d="M14 52L104 10" stroke="#fff" stroke-width="2.5"/><circle cx="46" cy="22" r="6" fill="#fff" stroke="none"/><path d="M44 29l2 18M45 35l-16 8M45 35l20-14M46 47l-10 22M46 47l14 22"/>',
+   '1600':'<path d="M8 70h104" stroke-width="3"/><path d="M8 62h104" stroke-width="1.5" stroke-dasharray="6 6"/><circle cx="60" cy="16" r="6" fill="#fff" stroke="none"/><path d="M58 23l-4 20M57 30l12 8M57 30l-12 6M54 43l14 10 2 14M54 43l-12 10-10-4"/>'};
+  const FUN=[['M','HJ','Clear the bar'],['M','110H','Fly over hurdles'],['M','JT','Launch it'],['F','1600','Go the distance']].map(([g,k,t])=>{const r=(S.records[g][k]||[])[0];const e=EVENTS[g].find(x=>x[0]==k);
+    return r?`<a class="fun" href="#records"><svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${ART[k]}</svg><b>${t}</b><span>${g=='M'?'Boys':'Girls'} ${esc(e[1])} record: <strong>${esc(r.mark)}</strong><br>${esc(r.name)}, ${esc(r.year)}</span></a>`:''}).join('');
+  return `<section class="band funband"><div class="wrap"><div class="funrow">${FUN}</div></div></section><section class="band"><div class="wrap">
+    ${head('This week',`<span class="meta">Week of ${fmt(wk)}</span>`)}${list(ps.filter(p=>p.date>=wk))}
+    <div style="height:28px"></div>${head('Last week')}${list(ps.filter(p=>p.date>=lw&&p.date<wk))}
+    ${ps.some(p=>p.date<lw)?`<div style="height:28px"></div>${head('Earlier')}${list(ps.filter(p=>p.date<lw))}`:''}
+    <details class="add"><summary>Coaches: post an announcement, highlight or article</summary><div class="card"><form class="form" id="postForm">
+      <div><label for="pTag">Type</label><select id="pTag"><option>Announcement</option><option>Highlight</option><option>Article</option></select></div>
+      <div><label for="pDate">Date</label><input id="pDate" type="date" value="${TODAY}" required></div>
+      <div class="full"><label for="pTitle">Headline</label><input id="pTitle" required></div>
+      <div class="full"><label for="pBody">Text</label><textarea id="pBody" required></textarea></div>
+      <div><button class="btn">Post it</button></div></form></div></details>
+  </div></section>`;
+};
+
+V.roster=()=>{
+  const f=ui.rg;
+  const col=g=>{
+    const a=S.athletes.filter(x=>x.g==g&&(f=='all'||x.level==f));
+    const lv=Object.keys(LEVELS).map(k=>{const r=a.filter(x=>x.level==k).sort((p,q)=>q.grade-p.grade||p.last.localeCompare(q.last));
+      return r.length?`<div class="lvl">${LEVELS[k]} · ${r.length}</div>`+r.map(x=>`<div class="ath"><div>${esc(x.first)} ${esc(x.last)}<br><small>${esc(x.group)}</small></div><small>Grade ${esc(x.grade)}</small><button class="x" data-delath="${esc(x.id)}" aria-label="Remove ${esc(x.first)} ${esc(x.last)}" title="Remove">×</button></div>`).join(''):''}).join('');
+    return `<div class="roster"><h3>${g=='M'?'Boys':'Girls'}<span class="meta">${a.length} athletes</span></h3>${lv||'<p class="meta">No athletes in this division.</p>'}</div>`;
+  };
+  const chips=[['all','All divisions'],...Object.entries(LEVELS)].map(([k,n])=>`<button class="chip" data-rg="${k}" aria-pressed="${f==k}">${n}</button>`).join('');
+  return `<section class="band"><div class="wrap">${head('Roster',`<div class="chips">${chips}</div>`)}
+    <div class="grid2">${col('M')}${col('F')}</div>
+    <details class="add"><summary>Add an athlete</summary><div class="card"><form class="form" id="athForm">
+      <div><label for="aF">First name</label><input id="aF" required></div><div><label for="aL">Last name</label><input id="aL" required></div>
+      <div><label for="aG">Team</label><select id="aG"><option value="M">Boys</option><option value="F">Girls</option></select></div>
+      <div><label for="aGr">Grade</label><select id="aGr"><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+      <div><label for="aLv">Division</label><select id="aLv">${Object.entries(LEVELS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></div>
+      <div><label for="aGp">Event group</label><select id="aGp">${Object.keys(GROUPS).map(g=>`<option>${g}</option>`).join('')}</select></div>
+      <div><button class="btn">Add athlete</button></div></form></div></details>
+  </div></section>`;
+};
+
+const status=n=>n==0?['none','0']:n<LIMIT?['ok',n+' of 4']:n==LIMIT?['full','4 of 4']:['over',n+' · over'];
+V.entries=()=>{
+  const ev=EVENTS[ui.g],m=S.meets.find(x=>x.id==ui.meet)||S.meets[0];
+  if(!m)return `<section class="band"><div class="wrap">${head('Meet entries')}<p class="meta">No meets yet. Add the first one.</p><details class="add" open><summary>Add a meet</summary><div class="card"><form class="form" id="meetForm"><div><label for="mN">Meet name</label><input id="mN" required></div><div><label for="mD">Date</label><input id="mD" type="date" required></div><div><label for="mL">Location</label><input id="mL"></div><div><button class="btn">Add meet</button></div></form></div></details></div></section>`;
+  ui.meet=m.id;
+  const E=S.entries[m.id]||(S.entries[m.id]={});
+  const ath=S.athletes.filter(a=>a.g==ui.g).sort((p,q)=>Object.keys(LEVELS).indexOf(p.level)-Object.keys(LEVELS).indexOf(q.level)||p.last.localeCompare(q.last));
+  const groups=['Running','Relays','Field'].map(g=>[g,ev.filter(e=>e[2]==g).length]);
+  const over=ath.filter(a=>(E[a.id]||[]).length>LIMIT).length;
+  const rows=ath.map(a=>{const mine=E[a.id]||[],[c,t]=status(mine.length);
+    return `<tr><td class="nm">${esc(a.first)} ${esc(a.last)} <small class="meta">${a.level} · ${a.grade}</small></td><td><span class="cnt ${c}">${t}</span></td>${ev.map(e=>`<td><button data-ent="${esc(a.id)}|${e[0]}" aria-pressed="${mine.includes(e[0])}" title="${esc(a.first)}: ${e[1]}" aria-label="${esc(a.first)} ${esc(a.last)}, ${e[1]}">${mine.includes(e[0])?'✓':''}</button></td>`).join('')}</tr>`}).join('');
+  const foot=ev.map(e=>{const n=ath.filter(a=>(E[a.id]||[]).includes(e[0])).length;return `<td title="${e[1]}">${e[2]=='Relays'?`<span style="color:${n<4&&n>0?'var(--bad)':'inherit'}">${n}/4</span>`:n}</td>`}).join('');
+  return `<section class="band"><div class="wrap">
+    ${head('Meet entries',`<div class="chips"><button class="chip" data-eg="M" aria-pressed="${ui.g=='M'}">Boys</button><button class="chip" data-eg="F" aria-pressed="${ui.g=='F'}">Girls</button></div>`)}
+    <div class="form" style="max-width:560px"><div><label for="meetSel">Meet</label><select id="meetSel">${S.meets.map(x=>`<option value="${x.id}" ${x.id==m.id?'selected':''}>${fmt(x.date)} · ${esc(x.name)}</option>`).join('')}</select></div></div>
+    <div class="legend"><span><span class="cnt ok">1–3</span> room left</span><span><span class="cnt full">4</span> full</span><span><span class="cnt over">5+</span> over the Idaho limit</span>${over?`<strong style="color:var(--bad)">${over} athlete${over>1?'s are':' is'} over the limit</strong>`:'<span class="ok-msg">All entries legal</span>'}</div>
+    <div class="scroll"><table class="ent"><thead>
+      <tr><th class="nm"></th><th></th>${groups.map(([g,n])=>`<th class="grp" colspan="${n}">${g}</th>`).join('')}</tr>
+      <tr><th class="nm">Athlete</th><th>Events</th>${ev.map(e=>`<th title="${e[1]}">${e[0]}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody><tfoot><tr><td class="nm">Entered</td><td></td>${foot}</tr></tfoot></table></div>
+    <details class="add"><summary>Add a meet</summary><div class="card"><form class="form" id="meetForm">
+      <div><label for="mN">Meet name</label><input id="mN" required></div><div><label for="mD">Date</label><input id="mD" type="date" required></div><div><label for="mL">Location</label><input id="mL"></div>
+      <div><button class="btn">Add meet</button></div></form></div></details>
+    ${signupPanel(m)}
+    <p class="note">Idaho rule: an athlete may compete in no more than four events in a meet, relays included, so four relays only if they enter nothing else. Relay columns turn red until four runners are entered. Medley relay is for 5A and below; 4x800 is 6A only.</p>
+  </div></section>`;
+};
+
+V.practice=()=>{
+  const g=ui.pg,ps=S.practices.slice().sort((a,b)=>a.date<b.date?-1:1);
+  const up=ps.filter(p=>p.date>=TODAY),list=up.length?up:ps;
+  const chips=['All',...Object.keys(GROUPS)].map(k=>`<button class="chip" data-pg="${k}" aria-pressed="${g==k}">${k}</button>`).join('');
+  const day=p=>{const b=Object.entries(p.b||{}).filter(([k,v])=>v&&(g=='All'||k==g));
+    return `<div class="day"><div class="when"><b>${fmt(p.date,{weekday:'short'})} ${fmt(p.date)}</b><span>${esc(p.time)} · ${esc(p.place)}</span></div><div class="blocks"><div class="team">${esc(p.team)}</div>${b.map(([k,v])=>`<div class="blk" style="--c:${GROUPS[k]||'var(--red)'}"><b>${esc(k)}</b><p>${esc(v)}</p></div>`).join('')}${!b.length&&g!='All'?`<p class="meta">No separate ${esc(g)} work. Full team plan above.</p>`:''}</div></div>`};
+  return `<section class="band"><div class="wrap">
+    ${head('Upcoming practice',`<div class="chips">${chips}</div>`)}
+    <p class="meta" style="margin-top:-6px">First practice ${fmt(SEASON.start,{weekday:'long',month:'long',day:'numeric'})}. Pick your event group to see only your work.</p>
+    ${list.map(day).join('')}
+    <details class="add"><summary>Coaches: add a practice day</summary><div class="card"><form class="form" id="prForm">
+      <div><label for="rD">Date</label><input id="rD" type="date" value="${TODAY}" required></div>
+      <div><label for="rT">Start time</label><input id="rT" value="3:30 pm"></div>
+      <div><label for="rP">Place</label><input id="rP" value="SFHS track and gym"></div>
+      <div class="full"><label for="rTeam">Whole-team plan</label><input id="rTeam" required></div>
+      ${Object.keys(GROUPS).map((k,i)=>`<div><label for="rg${i}">${k}</label><input id="rg${i}" data-g="${k}"></div>`).join('')}
+      <div><button class="btn">Add practice</button></div></form></div></details>
+  </div></section>`;
+};
+
+V.coaches=()=>{
+  const s=S.spotlight;
+  return `<section class="band"><div class="wrap">${head('Coaches')}
+    <div class="quote"><span class="tag" style="background:var(--red);color:#fff">Coach highlight · ${esc(s.week)}</span><p style="margin-top:12px">“${esc(s.quote)}”</p><span style="color:#cfcfcf">${esc(s.by)}</span></div>
+    <div style="height:22px"></div>
+    <div class="grid3">${S.coaches.map(c=>`<article class="card coach"><header><div class="pic">${esc(c.name.split(' ').map(w=>w[0]).join(''))}</div><div><h3>${esc(c.name)}</h3><span class="meta">${esc(c.role)} · ${esc(c.groups)}</span></div></header><p style="margin:0">${esc(c.bio)}</p></article>`).join('')}</div>
+    <details class="add"><summary>Change the coach highlight</summary><div class="card"><form class="form" id="spForm">
+      <div class="full"><label for="sQ">Highlight or message</label><textarea id="sQ" required>${esc(s.quote)}</textarea></div>
+      <div><label for="sB">From</label><input id="sB" value="${esc(s.by)}"></div><div><label for="sW">Label</label><input id="sW" value="${esc(s.week)}"></div>
+      <div><button class="btn">Save highlight</button></div></form></div></details>
+    <p class="note">Coach names and bios are samples. A private coaches-only planning area comes with coach logins in the next build.</p>
+  </div></section>`;
+};
+
+const ICON={
+ run:'<path d="M14 4a2 2 0 1 1 0 .01M9 21l3-6 3 2v5M7 11l3-3 4 1 3 4M12 15l-2-4"/>',
+ hurdle:'<path d="M4 20V9h16v11M4 13h16M2 20h4M18 20h4"/>',
+ jump:'<path d="M3 20h18M5 20c3-9 9-13 15-13M17 4a2 2 0 1 1 0 .01"/>',
+ throw:'<circle cx="8" cy="15" r="4"/><path d="M12 11l8-7M16 4h4v4"/>',
+ jav:'<path d="M3 21L21 3M17 3h4v4M3 21l3-1-2-2z"/>',
+ pole:'<path d="M4 21L18 3M10 9h11M21 7v4"/>',
+ dist:'<path d="M3 12c0-5 4-8 9-8s9 3 9 8-4 8-9 8-9-3-9-8zM7 12c0-3 2-4 5-4s5 1 5 4-2 4-5 4-5-1-5-4z"/>'};
+const GICON={Sprints:'run','400m':'run',Hurdles:'hurdle',Distance:'dist',Jumps:'jump',Throws:'throw','Pole Vault':'pole'};
+const EVICON=k=>/H$/.test(k)?'hurdle':['SP','DT'].includes(k)?'throw':k=='JT'?'jav':k=='PV'?'pole':['HJ','LJ','TJ'].includes(k)?'jump':['800','1600','3200'].includes(k)?'dist':'run';
+const ico=(n,c='currentColor',s=22)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+
+V.training=()=>{
+  const w=ui.wk,g=ui.tg,ph=phaseOf(w),gs=g=='All'?Object.keys(GROUPS):[g];
+  const strip=Array.from({length:NWK},(_,i)=>{const n=i+1,p=phaseOf(n);return `<button class="wk" style="--p:${p[3]}" data-wk="${n}" aria-pressed="${n==w}" title="${p[2]}"><b>W${n}</b>${fmt(wkStart(n))}</button>`}).join('');
+  const meets=S.meets.filter(m=>m.date>=wkStart(w)&&m.date<add(wkStart(w),7));
+  const dayIx=d=>DAYS.indexOf(d);
+  const badge=t=>{const x=TYPES[t]||TYPES.X;return `<span class="tbadge" style="--c:${x[1]}">${x[2]} ${x[0]}</span>`};
+  const card=o=>{
+    if(ui.edit==o.id){const d=ui.draft;return `<form class="card wo" id="woForm">
+      <div class="form"><div><label for="wDay">Day</label><select id="wDay">${DAYS.map(x=>`<option ${x==d.day?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div><label for="wType">Day type</label><select id="wType">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k==d.type?'selected':''}>${v[0]}</option>`).join('')}</select></div>
+      <div><label for="wG">Group</label><select id="wG">${Object.keys(GROUPS).map(x=>`<option ${x==d.g?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="full"><label for="wTitle">Workout name</label><input id="wTitle" value="${esc(d.title)}" required></div></div>
+      <div style="margin-top:12px">${d.drills.map((r,i)=>`<div class="drow"><div class="nm"><label>Drill</label><input data-f="name" value="${esc(r.name)}" placeholder="e.g. 50 m sprints"></div>
+        <div><label>Sets</label><input data-f="sets" type="number" min="1" value="${esc(r.sets)}"></div><div><label>Reps</label><input data-f="reps" type="number" min="1" value="${esc(r.reps)}"></div>
+        <div><label>Distance</label><input data-f="dist" type="number" min="0" value="${esc(r.dist)}" placeholder="—"></div>
+        <div><label>Unit</label><select data-f="unit">${UNITS.map(u=>`<option ${u==r.unit?'selected':''}>${u}</option>`).join('')}</select></div>
+        <button type="button" class="x" data-rmrow="${i}" aria-label="Remove drill">×</button>
+        <div class="nt"><label>Effort / rest</label><input data-f="note" value="${esc(r.note)}" placeholder="e.g. 100% · 3 min / 5 min"></div></div>`).join('')}
+      <button type="button" class="mini" data-addrow>+ Add drill</button></div>
+      <div style="margin-top:10px"><label for="wNote">Coach note</label><input id="wNote" value="${esc(d.note)}"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn">Save</button><button type="button" class="btn ghost" data-cancel>Cancel</button><button type="button" class="btn ghost" data-delwo="${esc(o.id)}" style="margin-left:auto;color:var(--bad)">Delete workout</button></div></form>`}
+    return `<article class="card wo"><header><div>${badge(o.type)}<b>${esc(o.day)} · ${esc(o.title)}</b></div><button class="mini" data-edit="${esc(o.id)}">Edit</button></header>
+      ${g=='All'?`<span class="tag">${esc(o.g)}</span>`:''}
+      <table class="drills">${o.drills.map(d=>`<tr><td>${esc(d.name)}${d.note?`<small>${esc(d.note)}</small>`:''}</td><td>${esc(dtxt(d))}</td><td>${d.unit=='reps'||!dtxt(d).includes('×')?'':esc('= '+dtot(d).toLocaleString()+' '+d.unit)}</td></tr>`).join('')}</table>
+      ${o.note?`<p class="meta" style="margin:6px 0 0">${esc(o.note)}</p>`:''}<div class="tot">${esc(totals(o.drills))}</div></article>`};
+  const list=S.training.filter(o=>o.wk==w&&gs.includes(o.g)).sort((a,b)=>dayIx(a.day)-dayIx(b.day)||a.g.localeCompare(b.g));
+  const chips=[...Object.keys(GROUPS),'All'].map(k=>`<button class="chip" data-tg="${k}" aria-pressed="${g==k}">${k!='All'?ico(GICON[k],'currentColor',16):''}${k}</button>`).join('');
+  return `<section class="band"><div class="wrap">
+    ${head('Season training plan',`<div class="chips">${chips}</div>`)}
+    <div class="ftc"><b>Feed the Cats.</b> Sprint fast, rest fully, time it, post it. ${Object.entries(TYPES).map(([k,v])=>`<span class="tbadge" style="--c:${v[1]}">${v[2]} ${v[0]}</span>`).join(' ')}
+      <span class="meta">Speed = drills + three timed sprints, with relay exchanges. X-Factor = low-dose mobility, plyos, strength, with field event work. Lactate = 20–25 s efforts, incomplete rest.</span></div>
+    <div class="wks">${strip}</div>
+    <div class="phases">${PHASES.map(p=>`<span><i style="background:${p[3]}"></i>${p[2]} · weeks ${p[0]}–${p[1]}</span>`).join('')}</div>
+    <div class="sec"><h3 style="font-size:28px">Week ${w} · ${fmt(wkStart(w))}–${fmt(add(wkStart(w),5))} · ${ph[2]}</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${ui.undo?`<button class="mini" data-undo>Undo copy</button>`:''}${w<NWK?`<button class="mini" data-copywk>Copy ${g=='All'?'all groups':esc(g)} to week ${w+1}</button>`:''}<button class="btn" data-newwo>+ New workout</button></div></div>
+    ${meets.length?`<p class="tag hl" style="margin:0 0 12px">🏁 Meet this week: ${meets.map(m=>esc(m.name)+' · '+fmt(m.date,{weekday:'short',month:'short',day:'numeric'})).join(', ')}</p>`:''}
+    <div class="grid3">${list.map(card).join('')||'<p class="meta">No workouts this week yet. Add one.</p>'}</div>
+    <p class="note">Drills read sets × reps × distance: “10 × 3 × 50 m” is ten sets of three 50 m sprints. TRP is target race pace: for a 60-second 400, TRP −5% is 57 s, or about 7.1 s per 50 m. Built from the Feed the Cats PDF and 2024 workload calendar plus the 100, 400, 800–1600 and 3200 workout sheets. Feed the Cats rules kept: three timed sprints on Speed days, lactate only 400–800 m at goal 400 pace or faster and never to failure, no lactate in preseason, each jump once a week, hurdlers do low-impact drills daily, distance and throwers run their own plans. Edit anything to fit this year's team.</p>
+  </div></section>`;
+};
+
+const SLUG={'100':'100m','200':'200m','400':'400m','800':'800m','1600':'1600m','3200':'3200m','110H':'110mh','100H':'100mh','300H':'300mh','SP':'shot','DT':'discus','JT':'javelin','HJ':'hj','PV':'pv','LJ':'lj','TJ':'tj'};
+const GRN={9:'Freshmen',10:'Sophomores',11:'Juniors',12:'Seniors'};
+V.records=()=>{
+  const g=ui.rec,ev=EVENTS[g],src='https://www.athletic.net/team/75762/track-and-field-outdoor/2026/team-records/'+(g=='M'?'m':'f');
+  const top=`${head('Records',`<div class="chips"><button class="chip" data-rec="M" aria-pressed="${g=='M'}">Boys</button><button class="chip" data-rec="F" aria-pressed="${g=='F'}">Girls</button></div>`)}
+    <div class="chips" style="margin:-4px 0 14px"><button class="chip" data-rmode="school" aria-pressed="${ui.rmode!='grade'}">School records</button><button class="chip" data-rmode="grade" aria-pressed="${ui.rmode=='grade'}">All-time top 20 by grade</button></div>`;
+  if(ui.rmode=='grade'){
+    const ind=ev.filter(e=>SLUG[e[0]]);if(!SLUG[ui.rev]||!ind.find(e=>e[0]==ui.rev))ui.rev='100';
+    const rows=(((S.gr||{})[g=='M'?'m':'f']||{})[SLUG[ui.rev]]||{})[ui.rgr]||[];
+    return `<section class="band"><div class="wrap">${top}
+      <div class="form" style="max-width:720px"><div><label for="revSel">Event</label><select id="revSel">${ind.map(e=>`<option value="${e[0]}" ${e[0]==ui.rev?'selected':''}>${e[1]}</option>`).join('')}</select></div>
+      <div><label>Grade</label><div class="chips">${[12,11,10,9].map(n=>`<button class="chip" data-rgr="${n}" aria-pressed="${ui.rgr==n}">${GRN[n]}</button>`).join('')}</div></div></div>
+      <h3 style="margin:18px 0 8px;font-size:26px">${ico(EVICON(ui.rev),'var(--redk)',26)} Top ${rows.length} ${GRN[ui.rgr].toLowerCase()} all time · ${ev.find(e=>e[0]==ui.rev)[1]}</h3>
+      <div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Mark</th><th>Athlete</th><th>Year</th></tr></thead><tbody>
+      ${rows.map((r,i)=>`<tr class="${i<3?'pod p'+(i+1):''}"><td>${i+1}</td><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')||'<tr><td colspan="4" class="meta">No marks listed.</td></tr>'}</tbody></table></div>
+      <p class="note">Each athlete's best mark while in that grade, as listed on <a href="${src}">athletic.net</a>${pulledTxt()}. Marks athletic.net has without a grade can't appear here, so some school records only show on the School records view. “h” = hand-timed.</p>
+    </div></section>`;
+  }
+  const cards=ev.map(e=>{const r=S.records[g][e[0]]||[];if(!r.length)return '';const[a,...rest]=r;
+    return `<div class="rec"><h3>${ico(EVICON(e[0]),'var(--redk)',18)} ${e[1]}</h3><div class="mk">${esc(a.mark)}</div><div class="who">${esc(a.name)}</div><div class="meta">${esc(a.year)} · ${esc(a.meet)}</div>${a.flag?`<div class="flag">Check: ${esc(a.flag)}</div>`:''}
+      <ol start="2">${rest.slice(0,2).map(x=>`<li><b>${esc(x.mark)}</b> ${esc(x.name)}, ${esc(x.year)}</li>`).join('')}</ol></div>`}).join('');
+  return `<section class="band"><div class="wrap">${top}
+    <p class="meta" style="margin-top:-6px">Outdoor, every Idaho event, top three as listed on <a href="${src}">athletic.net</a>${pulledTxt()}. “h” means hand-timed; “w” means wind-aided.</p>${Object.keys(S.records[g]||{}).length?'':'<p class="note">Records load from athletic.net the first time a coach refreshes the data (see Rankings).</p>'}
+    <div class="recs">${cards}</div>
+    <details class="add"><summary>Coaches: enter a new school record</summary><div class="card"><form class="form" id="recForm">
+      <div><label for="nrE">Event</label><select id="nrE">${ev.map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('')}</select></div>
+      <div><label for="nrM">Mark</label><input id="nrM" required placeholder="e.g. 11.02 or 45' 3&quot;"></div>
+      <div><label for="nrN">Athlete or relay</label><input id="nrN" required></div>
+      <div><label for="nrY">Year</label><input id="nrY" type="number" value="${pd(TODAY).getFullYear()}"></div>
+      <div class="full"><label for="nrMt">Meet</label><input id="nrMt"></div>
+      <div><button class="btn">Set as new record 🎉</button></div></form>
+      <p class="meta" style="margin:8px 0 0">Puts the mark at number 1 and moves the others down. It does not change athletic.net.</p></div></details>
+  </div></section>`;
+};
+
+/* ---------- meet sign-ups (athletes) + push to athletic.net (coaches) ---------- */
+const evName=(g,k)=>((EVENTS[g]||[]).find(e=>e[0]==k)||[k,k])[1];
+const ANET_EV={'100':'100 Meters','200':'200 Meters','400':'400 Meters','800':'800 Meters','1600':'1600 Meters','3200':'3200 Meters','110H':'110m Hurdles','100H':'100m Hurdles','300H':'300m Hurdles','4x100':'4x100 Relay','4x200':'4x200 Relay','4x400':'4x400 Relay','4x800':'4x800 Relay','SP':'Shot Put','DT':'Discus','JT':'Javelin','HJ':'High Jump','PV':'Pole Vault','LJ':'Long Jump','TJ':'Triple Jump'};
+const PUSH={queued:'Queued for athletic.net',filled:'Filled in on athletic.net, waiting for a coach OK',sent:'Saved on athletic.net'};
+const openMeets=()=>S.meets.filter(m=>m.signupOpen&&m.date>=TODAY).sort((a,b)=>a.date<b.date?-1:1);
+V.signup=()=>{
+  const ms=openMeets(),su=ui.su||{};
+  if(!ms.length)return `<section class="band"><div class="wrap">${head('Meet sign-ups')}<div class="card"><p style="margin:0"><b>No meets are open for sign-ups right now.</b> Your coaches open each meet when they're ready. Check back here or on the team announcements.</p></div></div></section>`;
+  const m=ms.find(x=>x.id==su.meet)||ms[0],g=su.g||'M',ath=S.athletes.filter(a=>a.g==g).sort((p,q)=>p.last.localeCompare(q.last));
+  const picked=su.ev||[],n=picked.length;
+  const box=e=>`<label class="pick"><input type="checkbox" name="suEv" value="${e[0]}" ${picked.includes(e[0])?'checked':''} ${!picked.includes(e[0])&&n>=LIMIT?'disabled':''}> ${e[1]}</label>`;
+  const grp=k=>EVENTS[g].filter(e=>e[2]==k);
+  return `<section class="band"><div class="wrap">${head('Meet sign-ups',`<span class="meta">${ms.length} meet${ms.length>1?'s':''} open</span>`)}
+    <p class="meta" style="margin-top:-6px;max-width:68ch">Pick the meet, find your name and choose up to <b>4 events</b>, relays included (Idaho rule). Your coaches make the final entries; this tells them what you want to run.</p>
+    <form class="form card" id="suForm" style="max-width:760px">
+      <div class="full"><label for="suMeet">Meet</label><select id="suMeet">${ms.map(x=>`<option value="${esc(x.id)}" ${x.id==m.id?'selected':''}>${fmt(x.date,{weekday:'short',month:'short',day:'numeric'})} · ${esc(x.name)}</option>`).join('')}</select></div>
+      <div><label>Team</label><div class="chips"><button type="button" class="chip" data-sug="M" aria-pressed="${g=='M'}">Boys</button><button type="button" class="chip" data-sug="F" aria-pressed="${g=='F'}">Girls</button></div></div>
+      <div><label for="suAth">Your name</label><select id="suAth" required><option value="">Choose your name</option>${ath.map(a=>`<option value="${esc(a.id)}" ${a.id==su.ath?'selected':''}>${esc(a.last)}, ${esc(a.first)}</option>`).join('')}</select></div>
+      ${['Running','Relays','Field'].map(k=>`<fieldset class="full evs"><legend>${k}${k=='Relays'?' (counts toward your 4)':''}</legend>${grp(k).map(box).join('')}</fieldset>`).join('')}
+      <div class="full"><label class="pick"><input type="checkbox" id="suRelay" ${su.relay?'checked':''}> I can also run on a relay if a coach needs me</label></div>
+      <div class="full"><label for="suNote">Note for coaches (optional)</label><input id="suNote" maxlength="140" value="${esc(su.note||'')}" placeholder="e.g. leaving early, sore hamstring"></div>
+      <div><label for="suCode">Team code</label><input id="suCode" required autocomplete="off" value="${esc(su.code||'')}" placeholder="From your coach"></div>
+      <div><button class="btn">Send my sign-up (${n} of 4)</button></div>
+      <p class="meta full" id="suMsg" style="margin:0">${API?'':'Demo mode: sign-ups save in this browser only.'}</p>
+    </form></div></section>`;
+};
+function signupPanel(m){
+  const L=(S.signups||{})[m.id]||{},rows=Object.entries(L).map(([aid,x])=>({a:S.athletes.find(a=>a.id==aid),x,aid})).filter(r=>r.a&&r.a.g==ui.g).sort((p,q)=>p.a.last.localeCompare(q.a.last));
+  const nNew=Object.values(L).filter(x=>x.st=='new').length,E=S.entries[m.id]||{};
+  const pr=m.push||null,anet=m.anetId?`https://www.athletic.net/TrackAndField/meet/${m.anetId}/register`:'';
+  const sheet=EVENTS[ui.g].map(e=>{const who=S.athletes.filter(a=>a.g==ui.g&&(E[a.id]||[]).includes(e[0]));return who.length?`<tr><td><b>${esc(ANET_EV[e[0]]||e[1])}</b></td><td>${who.map(a=>esc(a.first+' '+a.last)+(a.anetId?'':' <small class="meta">(not matched on athletic.net)</small>')).join(', ')}</td></tr>`:''}).join('');
+  return `<div class="card" style="margin-top:22px"><div class="sec" style="margin:0"><h3 style="margin:0">Athlete sign-ups · ${esc(m.name)}</h3>
+      <label class="pick"><input type="checkbox" id="suOpen" ${m.signupOpen?'checked':''}> Sign-ups open</label></div>
+    <p class="meta" style="margin:6px 0 10px">${m.signupOpen?'Athletes can sign up on the Sign up page now.':'Closed: athletes can\'t sign up for this meet.'} Team code: <b>${esc(S.teamCode||(API?'see Apps Script settings':'demo'))}</b>. ${nNew?`<b>${nNew} new</b> to review.`:''}</p>
+    ${rows.length?`<div class="scroll"><table class="lb"><thead><tr><th>Athlete</th><th>Wants</th><th>Relay pool</th><th>Note</th><th></th></tr></thead><tbody>
+      ${rows.map(({a,x,aid})=>`<tr><td><b>${esc(a.first)} ${esc(a.last)}</b> <small class="meta">${esc(a.grade||'')}</small></td><td>${x.ev.map(k=>esc(evName(a.g,k))).join(', ')||'—'}</td><td>${x.relay?'Yes':''}</td><td class="meta">${esc(x.note||'')}</td>
+      <td>${x.st=='new'?`<button class="mini" data-suok="${esc(aid)}">Approve</button> <button class="mini" data-suno="${esc(aid)}">Decline</button>`:`<span class="meta">${x.st=='ok'?'Approved':'Declined'}</span>`}</td></tr>`).join('')}</tbody></table></div>
+      ${nNew?`<button class="btn" data-suall="1" style="margin-top:10px">Approve all new (${ui.g=='M'?'boys':'girls'})</button>`:''}`:'<p class="meta">No sign-ups for this meet yet.</p>'}
+    <p class="meta" style="margin:8px 0 0">Approving copies their events into the grid above, up to 4. You can still change anything in the grid.</p>
+    <h3 style="margin:22px 0 6px">Send entries to athletic.net</h3>
+    ${pr?`<p style="margin:0 0 8px"><b>${esc(PUSH[pr.status]||pr.status)}</b> · ${esc(pr.by||'')} · ${esc(new Date(pr.at).toLocaleString())}</p>`:''}
+    <p class="meta" style="margin:0 0 10px">Sends this meet's grid (boys and girls) to the meet's <b>Manage Athlete Entries</b> page${m.regEnd?`, deadline <b>${esc(new Date(m.regEnd).toLocaleString())}</b>`:''}. Claude fills it in from a Chrome signed in to athletic.net, then a coach checks it and gives the OK before anything is saved, since meets can charge entry fees.</p>
+    <form class="form" id="pushForm" style="max-width:560px"><div><label for="pushBy">Your name</label><input id="pushBy" required placeholder="Coach name"></div><div><button class="btn" ${m.anetId?'':'disabled'}>${pr&&pr.status!='sent'?'Send again':'Send to athletic.net'}</button></div></form>
+    <p class="meta" id="pushMsg" style="margin:8px 0 0">${m.anetId?`Linked to <a href="${anet}" target="_blank" rel="noopener">this meet on athletic.net</a>.`:'This meet isn\'t linked to athletic.net yet. Meets come in with each athletic.net refresh (Rankings page).'}</p>
+    <details style="margin-top:12px"><summary>Entry sheet (${ui.g=='M'?'boys':'girls'}), as it will go to athletic.net</summary>
+      ${sheet?`<table class="lb" style="margin-top:8px"><tbody>${sheet}</tbody></table>`:'<p class="meta">Nothing entered yet.</p>'}</details>
+  </div>`;
+}
+function approveSignup(mid,aid){const x=((S.signups||{})[mid]||{})[aid];if(!x)return;x.st='ok';const E=S.entries[mid]||(S.entries[mid]={}),l=E[aid]||(E[aid]=[]);x.ev.forEach(k=>{if(!l.includes(k)&&l.length<LIMIT)l.push(k)})}
+
+/* ---------- rankings: athletic.net state, 6A and district top 25 ---------- */
+const TEAM_ID=75762,PTS=[10,8,6,5,4,3,2,1];
+const LVL=[['state','Idaho'],['6A','6A'],['district','District IV-V-VI · High Country']];
+const pulledTxt=()=>{const p=(S.athnet||{}).pulledAt;return p?` (pulled ${fmt(p.slice(0,10),{month:'short',day:'numeric',year:'numeric'})})`:''};
+const isTR=r=>r[4]==TEAM_ID||r[3]=='Thunder Ridge';
+function teamTable(evs){const t={};evs.forEach(e=>{e.rows.slice(0,8).forEach((r,i)=>{const k=r[3];(t[k]=t[k]||{n:k,tr:isTR(r),pts:0,firsts:0,top25:0}).pts+=PTS[i];if(i==0)t[k].firsts++})});
+  evs.forEach(e=>e.rows.forEach(r=>{const k=r[3];(t[k]=t[k]||{n:k,tr:isTR(r),pts:0,firsts:0,top25:0}).top25++}));
+  return Object.values(t).sort((a,b)=>b.pts-a.pts||b.top25-a.top25)}
+V.rankings=()=>{
+  const RK=S.rankings,a=S.athnet||{},lv=ui.rk||'state',g=ui.rkg||'m',mode=ui.rkv||'events';
+  const req=a.request&&a.request.status=='pending'?a.request:null;
+  const coachBox=`<div class="card co" style="margin-top:22px"><h3 style="margin:0 0 6px">Coaches: athletic.net data</h3>
+    <p class="meta" style="margin:0 0 10px">Last pulled: <b>${a.pulledAt?esc(new Date(a.pulledAt).toLocaleString()):'not yet'}</b>${a.season?' · '+esc(a.season)+' outdoor season':''}.
+    ${req?`<br><b>Refresh requested</b> by ${esc(req.by||'a coach')} at ${esc(new Date(req.at).toLocaleString())}. It runs in the next Chrome that's open and signed in to athletic.net.`:''}</p>
+    <form class="form" id="rkReq" style="max-width:560px"><div><label for="rkBy">Your name</label><input id="rkBy" required placeholder="Coach name"></div><div><button class="btn" ${API?'':'disabled'}>${req?'Request again':'Request a refresh'}</button></div></form>
+    <p class="meta" id="rkMsg" style="margin:8px 0 0">${API?'Updates rankings, school records and grade lists from athletic.net.':'Works once the site is connected to its Google Sheet.'}</p>
+    <h4 style="margin:16px 0 6px">Coach-only on athletic.net (opens with your coach login)</h4>
+    <ul class="meta" style="margin:0;padding-left:18px">
+      <li><a href="https://www.athletic.net/team/75762/track-and-field-outdoor/custom-list/teams/31876" target="_blank" rel="noopener">Top Ten List (2022)</a></li>
+      <li><a href="https://www.athletic.net/team/75762/track-and-field-outdoor/custom-list/teams/31978" target="_blank" rel="noopener">Hypothetical Meet 1</a> · <a href="https://www.athletic.net/team/75762/track-and-field-outdoor/custom-list/meets/31979" target="_blank" rel="noopener">Hypothetical 2</a></li>
+      <li>Reports: Event Progress, Summary Points and Meet Points are under <a href="https://www.athletic.net/team/75762/track-and-field-outdoor" target="_blank" rel="noopener">Reports on the team page</a></li>
+    </ul></div>`;
+  const chips=`<div class="chips">${LVL.map(([k,n])=>`<button class="chip" data-rk="${k}" aria-pressed="${lv==k}">${n}</button>`).join('')}</div>
+    <div class="chips" style="margin:8px 0 14px"><button class="chip" data-rkg="m" aria-pressed="${g=='m'}">Boys</button><button class="chip" data-rkg="f" aria-pressed="${g=='f'}">Girls</button>
+    <span style="width:12px"></span><button class="chip" data-rkv="events" aria-pressed="${mode=='events'}">By event</button><button class="chip" data-rkv="titans" aria-pressed="${mode=='titans'}">Titans only</button><button class="chip" data-rkv="team" aria-pressed="${mode=='team'}">Team rankings</button></div>`;
+  if(!RK)return `<section class="band"><div class="wrap">${head('Rankings')}<div class="card"><p style="margin:0">${a.pulledAt?'<b>Loading the latest rankings…</b>':'<b>No rankings loaded yet.</b>'} A coach can request a refresh below; it pulls the Idaho, 6A and district top 25 from athletic.net.</p></div>${coachBox}</div></section>`;
+  const evs=((RK[lv]||{})[g])||[];
+  const all=evs.reduce((n,e)=>n+e.rows.filter(isTR).length,0);
+  const sumCards=`<div class="rsum" style="display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px">${LVL.map(([k,n])=>{const c=(((RK[k]||{})[g])||[]).reduce((s,e)=>s+e.rows.filter(isTR).length,0);return `<span style="--c:${k==lv?'var(--red)':'#8b9098'};padding:6px 12px;background:var(--panel)"><b style="font-size:22px">${c}</b> Titans in ${n.split(' ·')[0]} top 25</span>`}).join('')}</div>`;
+  let body='';
+  if(mode=='team'){const tt=teamTable(evs);
+    body=`<p class="meta" style="margin-top:-4px">Projected team score if everyone ran their best mark: top 8 per event score 10-8-6-5-4-3-2-1. Calculated here from the top 25 lists, not an official athletic.net score.</p>
+    <div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Team</th><th>Points</th><th>Event wins</th><th>In top 25</th></tr></thead><tbody>
+    ${tt.map((t,i)=>`<tr class="${t.tr?'pod p1':''}"><td>${i+1}</td><td><b>${esc(t.n)}</b></td><td>${t.pts}</td><td>${t.firsts}</td><td>${t.top25}</td></tr>`).join('')}</tbody></table></div>`}
+  else{const list=evs.map(e=>({e:e.e,rows:mode=='titans'?e.rows.filter(isTR):e.rows})).filter(e=>e.rows.length);
+    if(!ui.rke||!list.find(e=>e.e==ui.rke))ui.rke=(list[0]||{}).e;
+    const one=mode=='titans'?list:list.filter(e=>e.e==ui.rke);
+    body=(mode=='events'?`<div class="form" style="max-width:420px;margin-bottom:12px"><div><label for="rkEv">Event</label><select id="rkEv">${list.map(e=>`<option ${e.e==ui.rke?'selected':''}>${esc(e.e)}</option>`).join('')}</select></div></div>`:'')+
+    (one.map(e=>`<h3 style="margin:14px 0 8px;font-size:22px">${esc(e.e)}</h3><div class="scroll"><table class="lb"><thead><tr><th>#</th><th>Mark</th><th>Athlete</th><th>Gr</th><th>Team</th><th>Meet</th></tr></thead><tbody>
+      ${e.rows.map(r=>`<tr class="${isTR(r)?'pod p1':''}"><td>${r[0]}</td><td><b>${esc(r[5])}</b></td><td>${esc(r[1])}</td><td>${r[2]&&r[2]<20?r[2]:''}</td><td>${esc(r[3])}</td><td class="meta">${esc(r[7]||'')}${r[6]?' · '+fmt(r[6]):''}</td></tr>`).join('')}</tbody></table></div>`).join('')||'<p class="meta">No Titans in this top 25 yet.</p>');}
+  return `<section class="band"><div class="wrap">${head('Rankings',`<span class="meta">${all} Titan marks in this list</span>`)}
+    ${chips}${sumCards}${body}
+    <p class="note">Top 25 per event from <a href="https://www.athletic.net/team/75762/track-and-field-outdoor" target="_blank" rel="noopener">athletic.net</a>${pulledTxt()}, ${esc(a.season||'')} outdoor season. Titans rows are highlighted. High Country and District IV-V-VI are the same list on athletic.net, so they show once.</p>
+    ${coachBox}</div></section>`;
+};
+
+/* ---------- roll + paperwork ---------- */
+const RC={P:['Here','#e6e8ec'],L:['Late','#8b9098'],E:['Excused','#4b4f57'],A:['Absent','#3a5bb5']};
+function missing(){
+  const dates=Object.keys(S.roll).filter(d=>d<=ui.rd).sort().reverse();
+  return S.athletes.map(a=>{let streak=0,brk=false,last='';
+    dates.forEach(d=>{const v=(S.roll[d]||{})[a.id];if(!v)return;if(!brk){if(v=='A')streak++;else brk=true}if(!last&&(v=='P'||v=='L'))last=d});
+    const recent=dates.slice(0,10).filter(d=>(S.roll[d]||{})[a.id]=='A').length;return {a,streak,recent,last}}).filter(x=>x.streak>=2||x.recent>=3).sort((p,q)=>q.streak-p.streak||q.recent-p.recent);
+}
+V.roll=()=>{
+  const day=S.roll[ui.rd]||{},f=ui.rf;
+  const ath=S.athletes.filter(a=>f=='All'||(f=='M'||f=='F'?a.g==f:a.group==f)).sort((p,q)=>p.last.localeCompare(q.last));
+  const cnt=k=>ath.filter(a=>day[a.id]==k).length,un=ath.filter(a=>!day[a.id]).length;
+  const abs=S.athletes.filter(a=>day[a.id]=='A'),miss=missing();
+  const P=S.papers;const pk=[['fee','Pay to play'],['quest','Questionnaire'],['waiver','Waivers'],['physical','Physical']];
+  const done=a=>pk.every(([k])=>(P[a.id]||{})[k]);
+  const pf=ui.pf;const plist=S.athletes.filter(a=>pf=='all'||!done(a)).sort((p,q)=>p.last.localeCompare(q.last));
+  return `<section class="band"><div class="wrap">
+    ${head('Daily roll',`<div class="form" style="grid-template-columns:auto auto;gap:8px"><input type="date" id="rollDate" value="${ui.rd}" aria-label="Practice date"><select id="rollF" aria-label="Who to show"><option value="All">Everyone</option><option value="M" ${f=='M'?'selected':''}>Boys</option><option value="F" ${f=='F'?'selected':''}>Girls</option>${Object.keys(GROUPS).map(x=>`<option ${f==x?'selected':''}>${x}</option>`).join('')}</select></div>`)}
+    <div class="rsum">${Object.entries(RC).map(([k,v])=>`<span style="--c:${v[1]}"><b>${cnt(k)}</b>${v[0]}</span>`).join('')}<span style="--c:var(--mute)"><b>${un}</b>Not marked</span>
+      ${un?`<button class="btn" data-allhere>Mark the rest here</button>`:'<span class="ok-msg">✓ Roll complete</span>'}</div>
+    <div class="grid2 rollwrap">
+      <div class="rl">${ath.map(a=>`<div class="rrow"><div><b>${esc(a.first)} ${esc(a.last)}</b><small>${a.g=='M'?'Boys':'Girls'} · ${esc(a.group)} · ${a.grade}</small></div>
+        <div class="seg">${Object.entries(RC).map(([k,v])=>`<button data-roll="${esc(a.id)}|${k}" aria-pressed="${day[a.id]==k}" style="--c:${v[1]}" aria-label="${esc(a.first)} ${v[0]}">${k}</button>`).join('')}</div></div>`).join('')}</div>
+      <div>
+        <div class="card"><h3>Absent ${fmt(ui.rd,{weekday:'short',month:'short',day:'numeric'})}</h3>
+          ${abs.length?`<ul class="plain">${abs.map(a=>`<li>${esc(a.first)} ${esc(a.last)} <small class="meta">${esc(a.group)}</small></li>`).join('')}</ul>`:'<p class="meta">Nobody absent.</p>'}</div>
+        <div class="card" style="margin-top:14px"><h3>Missing practice lately</h3>
+          ${miss.length?`<ul class="plain">${miss.map(x=>`<li><b>${esc(x.a.first)} ${esc(x.a.last)}</b> <span class="pill">${x.streak>=2?x.streak+' in a row':x.recent+' of last 10'}</span><br><small class="meta">${x.last?'Last here '+fmt(x.last):'No practice marked present'}</small></li>`).join('')}</ul>`:'<p class="meta">Nobody flagged.</p>'}
+          <p class="meta" style="margin:8px 0 0">Flags 2+ unexcused absences in a row, or 3+ in the last 10 practices.</p></div>
+      </div>
+    </div>
+    <div style="height:30px"></div>
+    ${head('Paperwork',`<div class="chips"><button class="chip" data-pf="missing" aria-pressed="${pf!='all'}">Still missing (${S.athletes.filter(a=>!done(a)).length})</button><button class="chip" data-pf="all" aria-pressed="${pf=='all'}">Everyone</button></div>`)}
+    <div class="scroll"><table class="pp"><thead><tr><th>Athlete</th>${pk.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>
+      ${plist.map(a=>`<tr><td>${esc(a.first)} ${esc(a.last)} <small class="meta">${a.grade}</small></td>${pk.map(([k,n])=>{const on=(P[a.id]||{})[k];return `<td><button class="ck" data-paper="${esc(a.id)}|${k}" aria-pressed="${!!on}" aria-label="${esc(a.first)} ${n}">${on?'✓':''}</button></td>`}).join('')}</tr>`).join('')||`<tr><td colspan="5" class="ok-msg">Everyone is turned in. 🎉</td></tr>`}</tbody></table></div>
+    <p class="note">Roll, absences and paperwork are coach-only once logins are in. Athletes and parents will never see this page.</p>
+  </div></section>`;
+};
+
+/* ---------- photos ---------- */
+V.games=()=>`<section class="band"><div class="wrap">${head('Games')}
+  <a class="gamecard" href="field_day.html"><svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70h104" stroke-width="3"/><path d="M64 46h22M66 46v24M84 46v24" stroke-width="3"/><circle cx="50" cy="18" r="6" fill="#fff" stroke="none"/><path d="M48 25l-4 18M46 33l16-2M46 33l-14 6M44 43l30-2M44 43l-12 14 -8 2"/></svg>
+    <div><b>Field Day</b><span>A five-event meet: your cartoon Titan against three rival Titans: 100 m dash, hurdles, long jump, javelin and high jump. Score 3,000+ all-around to be champion.</span><em>Play now →</em></div></a>
+  <p class="note">From Dopp's Arcade on doppsclass.com. Best scores save on your device. Mash ◀ ▶ to run, tap to jump and throw.</p>
+</div></section>`;
+
+V.photos=()=>{
+  const ok=S.photos.filter(p=>p.st=='ok'),pend=S.photos.filter(p=>p.st=='pending');
+  return `<section class="band"><div class="wrap">
+    ${head('Team photos')}
+    <div class="grid2">
+      <div class="card"><h3>📸 Send in a photo</h3><p class="meta" style="margin:4px 0 10px">Took a great shot at a meet? Upload it. A coach checks every photo before it shows up here.</p>
+        <form id="phForm" class="form"><div class="full"><label for="phFile">Photo</label><input type="file" id="phFile" accept="image/*" required></div>
+        <div><label for="phBy">Your name</label><input id="phBy" required></div><div><label for="phCap">Caption</label><input id="phCap" placeholder="Where and who"></div>
+        <div><button class="btn">Send to coach</button></div></form><p id="phMsg" class="ok-msg"></p></div>
+      <div class="card co"><h3>Coach review ${pend.length?`<span class="pill">${pend.length} waiting</span>`:''}</h3>
+        ${pend.length?pend.map(p=>`<div class="pend"><img src="${esc(p.src)}" alt="${esc(p.cap||'Submitted photo')}"><div><b>${esc(p.cap||'No caption')}</b><small class="meta">From ${esc(p.by)} · ${fmt(p.date)}</small>
+          <div style="display:flex;gap:6px;margin-top:6px"><button class="mini" data-phok="${esc(p.id)}">Approve</button><button class="mini" data-phno="${esc(p.id)}" style="color:var(--bad)">Reject</button></div></div></div>`).join(''):'<p class="meta">Nothing waiting for review.</p>'}</div>
+    </div>
+    <div style="height:24px"></div>
+    <div class="gallery">${ok.map(p=>`<figure><img src="${esc(p.src)}" alt="${esc(p.cap||'Team photo')}"><figcaption>${esc(p.cap)}<small>📷 ${esc(p.by)}</small></figcaption></figure>`).join('')||`<div class="empty">${ico('run','var(--redk)',40)}<p>No approved photos yet. Be the first to send one in.</p></div>`}</div>
+  </div></section>`;
+};
+
+function readDraft(){const f=$('#woForm');if(!f||!ui.draft)return;const d=ui.draft,q=s=>f.querySelector(s).value;
+  d.day=q('#wDay');d.type=q('#wType');d.g=q('#wG');d.title=q('#wTitle');d.note=q('#wNote');
+  d.drills=[...f.querySelectorAll('.drow')].map(r=>{const v=k=>r.querySelector(`[data-f=${k}]`).value;return {name:v('name'),sets:+v('sets')||1,reps:+v('reps')||1,dist:v('dist')===''?'':+v('dist'),unit:v('unit'),note:v('note')}})}
+
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='confetti';
+  for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'vw';s.style.background=["#3a5bb5","#111","#fff","#c9ced6"][i%4];s.style.animationDelay=Math.random()*.4+'s';s.style.transform=`rotate(${Math.random()*360}deg)`;c.appendChild(s)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+
+const csvq=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+function rosterCSV(){return ['First Name,Last Name,Gender,Grade,Division,Event Group',...S.athletes.map(a=>[a.first,a.last,a.g,a.grade,LEVELS[a.level],a.group].map(csvq).join(','))].join('\n')}
+function entriesCSV(){const m=S.meets.find(x=>x.id==ui.meet)||S.meets[0];if(!m)return 'No meets yet';const E=S.entries[m.id]||{};const rows=['First Name,Last Name,Gender,Grade,Event'];
+  S.athletes.forEach(a=>(E[a.id]||[]).forEach(k=>{const e=EVENTS[a.g].find(x=>x[0]==k);rows.push([a.first,a.last,a.g,a.grade,e?e[1]:k].map(csvq).join(','))}));return rows.join('\n')}
+V.data=()=>`<section class="band"><div class="wrap">${head('Import and export')}
+  <div class="grid2">
+    <div class="card"><h3>Send the roster to athletic.net</h3>
+      <ol class="steps"><li>Copy the roster below.</li><li>On athletic.net, open your team, then Roster, then Upload Roster.</li><li>Paste it in or save it as a spreadsheet, click Process, and check the preview.</li></ol>
+      <textarea id="outR" readonly style="min-height:170px;font-size:14px">${esc(rosterCSV())}</textarea>
+      <button class="btn" data-copy="outR" style="margin-top:8px">Copy roster</button> <span class="meta" id="cpR"></span>
+      <h3 style="margin-top:22px">Meet entry list</h3>
+      <p class="meta" style="margin:4px 0 8px">For the meet picked on the Entries page. Use it to double-check athletic.net registration.</p>
+      <textarea id="outE" readonly style="min-height:120px;font-size:14px">${esc(entriesCSV())}</textarea>
+      <button class="btn" data-copy="outE" style="margin-top:8px">Copy entries</button> <span class="meta" id="cpE"></span>
+    </div>
+    <div class="card"><h3>Bring a roster in</h3>
+      <p class="meta" style="margin:4px 0 8px">Paste rows copied from athletic.net or a spreadsheet, or open a .csv file. Needs first name, last name, gender and grade columns. Athletes already listed are skipped.</p>
+      <label for="inFile">CSV file</label><input type="file" id="inFile" accept=".csv,.txt">
+      <label for="inText" style="margin-top:10px">Or paste here</label><textarea id="inText" style="min-height:150px;font-size:14px" placeholder="First Name,Last Name,Gender,Grade"></textarea>
+      <button class="btn" id="doImport" style="margin-top:8px">Import athletes</button>
+      <p id="impMsg" class="meta"></p>
+    </div>
+  </div>
+  <p class="note">Athletic.net has no public connection for other sites, so live syncing isn't possible. Rosters move by copy-and-paste or spreadsheet, and results stay on athletic.net.</p>
+</div></section>`;
+
+function parse(txt){
+  const lines=txt.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)return[];
+  const sep=lines[0].includes('\t')?'\t':',';
+  const split=l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==sep&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(s=>s.trim())};
+  const h=split(lines[0]).map(s=>s.toLowerCase());
+  const ix=re=>h.findIndex(s=>re.test(s));
+  const fi=ix(/first/),li=ix(/last/),gi=ix(/gender|sex/),gr=ix(/grade|yr|year/);
+  if(fi<0||li<0)return null;
+  return lines.slice(1).map(split).map(r=>{const g=(r[gi]||'').toUpperCase().startsWith('F')?'F':'M',grade=parseInt(r[gr])||9;
+    return {id:uid(),first:r[fi],last:r[li],g,grade,level:grade>=11?'V':grade==10?'JV':'FS',group:'Sprints'}}).filter(a=>a.first&&a.last);
+}
+
+/* ---------- router & events ---------- */
+const view=$('#view');
+function render(){
+  const r=(location.hash||'#news').slice(1),k0=V[r]?r:'news',k=(!COACH&&['roll','entries','data'].includes(k0))?'news':k0;
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+k));
+  view.innerHTML=V[k]();drawNext();if(k=='rankings'||k=='records')loadAthnet();
+  const hero=$('.hero'),was=hero.hidden;hero.hidden=k!='news';if(was&&!hero.hidden)requestAnimationFrame(drawTrack);
+}
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+const redraw=()=>{save();render();drawTrack()};
+
+view.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  const d=t.dataset;
+  if(d.ent){const[a,k]=d.ent.split('|'),E=S.entries[ui.meet]||(S.entries[ui.meet]={}),l=E[a]||(E[a]=[]);const i=l.indexOf(k);i<0?l.push(k):l.splice(i,1);redraw()}
+  else if(d.eg){ui.g=d.eg;render()}
+  else if(d.rg){ui.rg=d.rg;render()}
+  else if(d.pg){ui.pg=d.pg;render()}
+  else if(d.rmode){ui.rmode=d.rmode;render()}
+  else if(d.rgr){ui.rgr=+d.rgr;render()}
+  else if(d.roll){const[a,k]=d.roll.split('|'),day=S.roll[ui.rd]||(S.roll[ui.rd]={});day[a]=day[a]==k?undefined:k;if(!day[a])delete day[a];redraw()}
+  else if(d.allhere!==undefined){const day=S.roll[ui.rd]||(S.roll[ui.rd]={});S.athletes.filter(a=>ui.rf=='All'||(ui.rf=='M'||ui.rf=='F'?a.g==ui.rf:a.group==ui.rf)).forEach(a=>{if(!day[a.id])day[a.id]='P'});redraw()}
+  else if(d.paper){const[a,k]=d.paper.split('|'),p=S.papers[a]||(S.papers[a]={});p[k]=!p[k];redraw()}
+  else if(d.pf){ui.pf=d.pf;render()}
+  else if(d.phok||d.phno){const id=d.phok||d.phno;if(API){setSync('Saving…');post({action:'photoStatus',pin:PIN,id,status:d.phok?'ok':'no'}).then(()=>pull());return}
+    if(d.phok){const p=S.photos.find(x=>x.id==id);if(p)p.st='ok'}else S.photos=S.photos.filter(x=>x.id!=id);redraw()}
+  else if(d.wk){ui.wk=+d.wk;ui.edit=null;ui.undo=null;render()}
+  else if(d.tg){ui.tg=d.tg;ui.edit=null;render()}
+  else if(d.rec){ui.rec=d.rec;render()}
+  else if(d.sug){ui.su={...(ui.su||{}),g:d.sug,ath:'',ev:[]};render()}
+  else if(d.suok){approveSignup(ui.meet,d.suok);redraw()}
+  else if(d.suno){const x=((S.signups||{})[ui.meet]||{})[d.suno];if(x){x.st='no';redraw()}}
+  else if(d.suall){const L=(S.signups||{})[ui.meet]||{};Object.entries(L).forEach(([aid,x])=>{const a=S.athletes.find(a=>a.id==aid);if(x.st=='new'&&a&&a.g==ui.g)approveSignup(ui.meet,aid)});redraw()}
+  else if(d.rk){ui.rk=d.rk;render()}
+  else if(d.rkg){ui.rkg=d.rkg;render()}
+  else if(d.rkv){ui.rkv=d.rkv;render()}
+  else if(d.edit!==undefined&&d.edit){const o=S.training.find(x=>x.id==d.edit);ui.edit=o.id;ui.draft=JSON.parse(JSON.stringify(o));render()}
+  else if(d.addrow!==undefined){readDraft();ui.draft.drills.push({name:'',sets:1,reps:1,dist:'',unit:'m'});render()}
+  else if(d.rmrow!==undefined){readDraft();ui.draft.drills.splice(+d.rmrow,1);render()}
+  else if(d.cancel!==undefined){const o=S.training.find(x=>x.id==ui.edit);if(o&&o.isNew)S.training=S.training.filter(x=>x!==o);ui.edit=null;ui.draft=null;redraw()}
+  else if(d.delwo){S.training=S.training.filter(x=>x.id!=d.delwo);ui.edit=null;redraw()}
+  else if(d.newwo!==undefined){const o={id:uid(),wk:ui.wk,g:ui.tg=='All'?'Sprints':ui.tg,day:'Mon',title:'New workout',note:'',isNew:true,drills:[{name:'',sets:1,reps:1,dist:'',unit:'m'}]};S.training.push(o);ui.edit=o.id;ui.draft=JSON.parse(JSON.stringify(o));render()}
+  else if(d.copywk!==undefined){const gs=ui.tg=='All'?Object.keys(GROUPS):[ui.tg],nx=ui.wk+1;ui.undo=JSON.stringify(S.training);
+    S.training=S.training.filter(o=>!(o.wk==nx&&gs.includes(o.g))).concat(S.training.filter(o=>o.wk==ui.wk&&gs.includes(o.g)).map(o=>({...JSON.parse(JSON.stringify(o)),id:uid(),wk:nx})));ui.wk=nx;redraw()}
+  else if(d.undo!==undefined){S.training=JSON.parse(ui.undo);ui.undo=null;redraw()}
+  else if(d.delpost){S.posts=S.posts.filter(p=>p.id!=d.delpost);redraw()}
+  else if(d.delath){S.athletes=S.athletes.filter(a=>a.id!=d.delath);Object.values(S.entries).forEach(E=>delete E[d.delath]);redraw()}
+  else if(d.copy){const ta=$('#'+d.copy),msg=$(d.copy=='outR'?'#cpR':'#cpE');ta.select();
+    (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>msg.textContent='Copied',()=>msg.textContent='Selected. Press Ctrl+C or Cmd+C to copy.')}
+  else if(t.id=='doImport'){const r=parse($('#inText').value),m=$('#impMsg');
+    if(r===null){m.textContent='Could not find first and last name columns. Check the header row.';return}
+    const have=new Set(S.athletes.map(a=>(a.first+'|'+a.last).toLowerCase())),n=r.filter(a=>!have.has((a.first+'|'+a.last).toLowerCase()));
+    S.athletes.push(...n);save();m.className='ok-msg';m.textContent=`Added ${n.length} athlete${n.length==1?'':'s'}${r.length-n.length?`, skipped ${r.length-n.length} already listed`:''}. Divisions were set from grade; change them on the Roster page.`}
+});
+view.addEventListener('change',e=>{
+  if(e.target.id=='meetSel'){ui.meet=e.target.value;render()}
+  if(e.target.id=='revSel'){ui.rev=e.target.value;render()}
+  if(e.target.id=='rkEv'){ui.rke=e.target.value;render()}
+  if(e.target.id=='suMeet'||e.target.id=='suAth'||e.target.name=='suEv'||e.target.id=='suRelay'){const su=ui.su=ui.su||{};su.meet=$('#suMeet').value;su.ath=$('#suAth').value;su.ev=[...document.querySelectorAll('[name=suEv]:checked')].map(x=>x.value);su.relay=$('#suRelay').checked;su.note=$('#suNote').value;su.code=$('#suCode').value;render()}
+  if(e.target.id=='suOpen'){const m=S.meets.find(x=>x.id==ui.meet);if(m){m.signupOpen=e.target.checked;redraw()}}
+  if(e.target.id=='rollDate'&&e.target.value){ui.rd=e.target.value;render()}
+  if(e.target.id=='rollF'){ui.rf=e.target.value;render()}
+  if(e.target.id=='inFile'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#inText').value=r.result};r.readAsText(f)}
+});
+view.addEventListener('submit',e=>{
+  e.preventDefault();const id=e.target.id,v=s=>$(s).value.trim();
+  if(id=='phForm'){const f=$('#phFile').files[0];if(!f)return;const by=v('#phBy'),cap=v('#phCap'),img=new Image(),url=URL.createObjectURL(f);
+    img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      const src=c.toDataURL('image/jpeg',.8);
+      if(API){$('#phMsg').textContent='Sending…';post({action:'photo',data:src,by,cap,date:TODAY}).then(r=>{render();$('#phMsg').textContent=r.ok?'Sent! A coach will review it.':'Not sent: '+r.error;if(COACH)pull()}).catch(()=>{$('#phMsg').textContent='Not sent. Check your connection.'});return}
+      S.photos.push({id:uid(),src,by,cap,date:TODAY,st:'pending'});save();render();$('#phMsg').textContent='Sent! A coach will review it.'};
+    img.onerror=()=>{$('#phMsg').textContent='That file could not be read as a photo.'};img.src=url;return}
+  if(id=='recForm')setTimeout(confetti,50);
+  if(id=='postForm')S.posts.push({id:uid(),tag:v('#pTag'),date:v('#pDate')||TODAY,title:v('#pTitle'),body:v('#pBody')});
+  if(id=='athForm')S.athletes.push({id:uid(),first:v('#aF'),last:v('#aL'),g:v('#aG'),grade:+v('#aGr'),level:v('#aLv'),group:v('#aGp')});
+  if(id=='prForm'){const b={};e.target.querySelectorAll('[data-g]').forEach(i=>{if(i.value.trim())b[i.dataset.g]=i.value.trim()});S.practices.push({id:uid(),date:v('#rD'),time:v('#rT'),place:v('#rP'),team:v('#rTeam'),b})}
+  if(id=='meetForm'){const m={id:uid(),name:v('#mN'),date:v('#mD'),loc:v('#mL')};S.meets.push(m);ui.meet=m.id}
+  if(id=='spForm')S.spotlight={quote:v('#sQ'),by:v('#sB'),week:v('#sW')};
+  if(id=='woForm'){readDraft();const i=S.training.findIndex(x=>x.id==ui.edit),o={...ui.draft,drills:ui.draft.drills.filter(r=>r.name.trim())};delete o.isNew;if(i>=0)S.training[i]=o;ui.edit=null;ui.draft=null}
+  if(id=='recForm'){const k=v('#nrE'),l=S.records[ui.rec][k]||(S.records[ui.rec][k]=[]);l.unshift({mark:v('#nrM'),name:v('#nrN'),year:v('#nrY'),meet:v('#nrMt'),manual:true})}
+  redraw();
+});
+{const paw='<svg width="26" height="26" viewBox="0 0 24 24" fill="#c9ced6"><path d="M13 2 4 14h7l-2 8 9-12h-7z"/></svg>';$('.paws').innerHTML=paw.repeat(4)+'<b style="align-self:center;font:800 20px Bricolage Grotesque,sans-serif;color:#8aa3e6">Go Titans!</b>'}
+$('#reset').addEventListener('click',()=>{S=sample();ui.meet='m1';redraw()});
+document.addEventListener('submit',async e=>{if(e.target.id!='suForm')return;e.preventDefault();const m=$('#suMsg');
+  const su={meet:$('#suMeet').value,ath:$('#suAth').value,ev:[...document.querySelectorAll('[name=suEv]:checked')].map(x=>x.value),relay:$('#suRelay').checked,note:$('#suNote').value.trim(),code:$('#suCode').value.trim()};
+  if(!su.ath){m.textContent='Choose your name first.';return}if(!su.ev.length&&!su.relay){m.textContent='Pick at least one event, or check the relay box.';return}
+  try{localStorage.setItem('trTeamCode',su.code)}catch(err){}
+  if(!API){const L=S.signups[su.meet]||(S.signups[su.meet]={});L[su.ath]={ev:su.ev,relay:su.relay,note:su.note,at:new Date().toISOString(),st:'new'};save();ui.su={g:ui.su&&ui.su.g,code:su.code};render();$('#suMsg').textContent='Signed up ✓ Your coaches will see it.';return}
+  m.textContent='Sending…';try{const r=await post({action:'signup',...su});if(!r.ok)throw Error(r.error||'failed');ui.su={g:ui.su&&ui.su.g,code:su.code};render();$('#suMsg').textContent='Signed up ✓ Your coaches will see it. Sending again replaces it.'}catch(err){m.textContent='Not sent: '+err.message}});
+document.addEventListener('submit',async e=>{if(e.target.id!='pushForm')return;e.preventDefault();const m=S.meets.find(x=>x.id==ui.meet),msg=$('#pushMsg'),by=$('#pushBy').value.trim();if(!m)return;
+  const p={status:'queued',by,at:new Date().toISOString()};
+  if(!API){m.push=p;redraw();return}
+  if(!COACH){msg.textContent='Log in as a coach first.';return}
+  push();msg.textContent='Sending…';try{const r=await post({action:'pushEntries',pin:PIN,meet:m.id,by});if(!r.ok)throw Error(r.error||'failed');m.push=r.push||p;render();$('#pushMsg').textContent='Queued ✓ Claude fills it in on athletic.net, then a coach gives the OK before it is saved.'}catch(err){msg.textContent='Not sent: '+err.message}});
+document.addEventListener('submit',async e=>{if(e.target.id!='rkReq')return;e.preventDefault();const m=$('#rkMsg'),by=$('#rkBy').value.trim();
+  if(!API||!COACH){m.textContent='Log in as a coach first.';return}
+  m.textContent='Sending…';try{const r=await post({action:'requestRefresh',pin:PIN,by});if(!r.ok)throw Error(r.error||'failed');S.athnet=r.athnet||S.athnet;render();$('#rkMsg').textContent='Requested ✓ It runs in the next Chrome that is open and signed in to athletic.net.'}catch(err){m.textContent='Not sent: '+err.message}});
+document.addEventListener('submit',async e=>{if(e.target.id!='coachForm')return;e.preventDefault();const p=$('#coachPin').value.trim(),m=$('#coachMsg');if(!p)return;m.textContent='Checking…';
+  try{const r=await post({action:'check',pin:p});if(!r.ok){m.textContent='Wrong PIN';return}PIN=p;try{localStorage.setItem('trCoachPin',p)}catch(e){}pull()}catch(err){m.textContent='Could not reach the server'}});
+document.addEventListener('click',e=>{if(e.target.id=='coachOut'){PIN='';COACH=false;try{localStorage.removeItem('trCoachPin')}catch(e){}roleUI();pull()}});
+roleUI();render();pull();
+/* ---------- themes: config only; the look lives in the CSS blocks keyed by data-skin ---------- */
+const THEMES=[
+  {id:'classic',name:'Titans Classic',blurb:'The original: black, Titan blue and silver, with a soft glow.',pv:{bg:'#0b0b0c',panel:'#17181c',ink:'#f3f4f6',a:'#3a5bb5',b:'#c9ced6',font:'"Bricolage Grotesque",sans-serif'}},
+  {id:'legend',name:'Titan Legend',blurb:'Fantasy and adventure: night sky, silver lightning, Titan blue glow and quest-style lettering.',pv:{bg:'#05070f',panel:'#152150',ink:'#eef2f6',a:'#3a5bb5',b:'#cfd6de',font:'Cinzel,serif'}},
+  {id:'modern',name:'Titans Pro',blurb:'Modern and premium: clean white, quiet type, crisp cards.',pv:{bg:'#f7f7f5',panel:'#ffffff',ink:'#111318',a:'#111318',b:'#3a5bb5',font:'Manrope,sans-serif'}}
+];
+const SKIN_KEY='trSkin',DEFAULT_SKIN='classic';
+const curSkin=()=>document.documentElement.dataset.skin||DEFAULT_SKIN;
+function applySkin(id){
+  if(!THEMES.some(t=>t.id==id))id=DEFAULT_SKIN;
+  const go=()=>{document.documentElement.dataset.skin=id;try{localStorage.setItem(SKIN_KEY,id)}catch(e){};requestAnimationFrame(()=>{drawTrack();paintSkins()})};
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(document.startViewTransition&&!calm)document.startViewTransition(go);else go();
+}
+function paintSkins(){const box=$('#skinList');if(!box)return;const c=curSkin(),hadFocus=box.contains(document.activeElement);
+  box.innerHTML=THEMES.map(t=>{const p=t.pv;return `<button class="skin" role="radio" aria-checked="${t.id==c}" data-skin-id="${t.id}">
+    <div class="pv" style="background:${p.bg};color:${p.ink}" aria-hidden="true"><b style="font-family:${p.font}">Titans</b><span class="bar" style="background:linear-gradient(90deg,${p.a},${p.b})"></span>
+    <div class="row"><span style="background:${p.panel};border:1px solid ${p.b}44"></span><span style="background:${p.panel};border:1px solid ${p.b}44"></span><span style="background:${p.panel};border:1px solid ${p.b}44"></span></div><span class="bt" style="background:${p.a};box-shadow:0 0 0 1px ${p.b}"></span></div>
+    <div class="tx"><strong>${t.name}${t.id==c?' · in use':''}</strong><small>${t.blurb}</small></div></button>`}).join('');if(hadFocus){const f=box.querySelector('[aria-checked=true]');if(f)f.focus()}}
+function openSkins(){if($('#skinPanel'))return;const d=document.createElement('div');d.id='skinPanel';
+  d.innerHTML=`<div class="box" role="dialog" aria-modal="true" aria-labelledby="skinH"><div class="sec" style="margin:0"><h2 id="skinH">Choose a look</h2><button class="mini" id="skinClose">Done</button></div>
+  <p class="meta" style="margin:0">Same site, same features. Only the look changes, and this device remembers your choice.</p><div class="skins" id="skinList" role="radiogroup" aria-label="Site theme"></div></div>`;
+  document.body.appendChild(d);paintSkins();(d.querySelector('[aria-checked=true]')||d.querySelector('.skin')).focus();
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-skin-id]');if(b){applySkin(b.dataset.skinId);return}if(e.target.id=='skinClose'||e.target==d)closeSkins()});
+  d.addEventListener('keydown',e=>{if(e.key=='Escape'){e.stopPropagation();closeSkins()}
+    if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){const l=[...d.querySelectorAll('.skin')],i=l.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=l[(i+(e.key=='ArrowRight'||e.key=='ArrowDown'?1:l.length-1))%l.length];n.focus();applySkin(n.dataset.skinId)}})}
+function closeSkins(){const d=$('#skinPanel');if(d){d.remove();$('#skinBtn').focus()}}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#skinPanel'))closeSkins()});
+$('#skinBtn').addEventListener('click',openSkins);
+{let tk=0;addEventListener('scroll',()=>{if(tk||curSkin()!='legend'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;tk=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',scrollY);tk=0})},{passive:true})}
+}
+</script>
+
+</body></html>
