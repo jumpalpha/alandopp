@@ -204,6 +204,84 @@
     "hits": 23,
     "rate": 0.6052631578947368
    }
+  },
+  "T5": {
+   "independent": {
+    "n": 53,
+    "sr_hits": 11,
+    "sr_rate": 0.20754716981132076,
+    "heb_hits": 4,
+    "heb_rate": 0.07547169811320754
+   },
+   "documented": {
+    "n": 23,
+    "sr_hits": 12,
+    "sr_rate": 0.5217391304347826,
+    "sr_p": 0.0022710977013578673,
+    "avg_holy_calendars": 4.304347826086956,
+    "heb_hits": 8,
+    "heb_rate": 0.34782608695652173
+   },
+   "shifted": {
+    "n": 3,
+    "sr_hits": 2,
+    "sr_rate": 0.6666666666666666,
+    "sr_p": 0.135184342284934,
+    "avg_holy_calendars": 4.0,
+    "heb_hits": 0,
+    "heb_rate": 0.0
+   },
+   "chosen": {
+    "n": 10,
+    "sr_hits": 7,
+    "sr_rate": 0.7,
+    "sr_p": 0.00213256249257403,
+    "avg_holy_calendars": 4.8,
+    "heb_hits": 2,
+    "heb_rate": 0.2
+   },
+   "ancient": {
+    "n": 198,
+    "sr_hits": 157,
+    "sr_rate": 0.7929292929292929,
+    "sr_p": 1.2180118453116606e-62,
+    "avg_holy_calendars": 5.3686868686868685
+   },
+   "self-dated": {
+    "n": 5,
+    "sr_hits": 5,
+    "sr_rate": 1.0,
+    "sr_p": 0.0006544696506532578,
+    "avg_holy_calendars": 7.4,
+    "heb_hits": 0,
+    "heb_rate": 0.0
+   },
+   "shift_detail": [
+    {
+     "event": "Aaronic Priesthood",
+     "record": "1829-05-15",
+     "record_sr_holy": false,
+     "chronology_sr_holy": true,
+     "record_heb_holy": false,
+     "chronology_ph_holy": false
+    },
+    {
+     "event": "Book of Mormon r.",
+     "record": "1830-03-26",
+     "record_sr_holy": false,
+     "chronology_sr_holy": true,
+     "record_heb_holy": false,
+     "chronology_ph_holy": false
+    },
+    {
+     "event": "High Priests",
+     "record": "1831-06-03",
+     "record_sr_holy": true,
+     "chronology_sr_holy": false,
+     "record_heb_holy": false,
+     "chronology_ph_holy": true
+    }
+   ]
   }
  },
  "base": {

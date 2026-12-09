@@ -127,7 +127,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
     <div class="q"><span class="pill ok">Holds up</span><h3>Is the calendar math consistent?</h3><p>Rebuilding the Sacred Round rule from the original code reproduces the published table on 237 of 240 dates.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Do Sacred Round holy days pick out real events better than chance?</h3><p>On an independent list (all 53 dates of Church presidents' births, ordinations and deaths), the hit rate is 21%, chance is 23%.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Is the "one day in thirty years" alignment evidence?</h3><p>The two dates are 10,919 days apart, one day off a cycle (10,920 days) where those three calendars always realign, and the theory counts either of two neighboring holy days as a match.</p></div>
-    <div class="q"><span class="pill part">Mixed</span><h3>Were the dates fixed before the calendars were checked?</h3><p>Some are documented (most modern Church dates). Others, by the theory's own account, were chosen partly or mostly from calendar symbolism, including several in the life of Christ.</p></div>
+    <div class="q"><span class="pill part">Mixed</span><h3>Were the dates fixed before the calendars were checked?</h3><p>Some were. But the more freedom there was in picking a date, the more often it hits: independent list 21%, documented dates 52%, chosen dates 70%, ancient 79%, dates set by the theory's own circle 100% (Sacred Round). All three documented dates the chronology moved by a day were moved onto a holy day.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Do Hebrew holy days pick out real events better than chance?</h3><p>Same Church-presidents list, using the Hebrew calendar actually in use since 1800: <span data-t4="pres">4 of 53 (8%)</span>, chance is <span data-t4="chance">8%</span>.</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Venus calendar: better than chance on an independent list?</h3><p>Needs the exact Venus rules, which are in an old Java program on the original site.</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Is the astronomy right?</h3><p>For example: was Venus a morning star on Sunday 3 Apr AD 33, and was there a lunar eclipse at the Crucifixion? Checkable with modern ephemeris software.</p></div>
@@ -181,6 +181,27 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <p>Two things stand out. The independent list is at chance again, matching the Sacred Round result. And the theory's own modified Hebrew calendar more than doubles the hits on its own dates compared with the Hebrew calendar actually in use in those years. That's what you'd expect if the calendar's leap rules and holy-day list were adjusted while the dates were being fitted.</p>
   <p style="color:var(--muted);font-size:15px">Limits: the holy-day list above is the standard one, not the theory's full list of about 32 (which adds days such as "Deluge Day"). Hebrew days begin at sunset; this test uses the daytime date.</p>
 
+  <h3>The more freedom, the more hits</h3>
+  <p>If the calendars really mark sacred events, it shouldn't matter how a date was fixed. If the matches come from how dates were picked, dates with more freedom should hit more often. Each date after 1400 was sorted by how it was fixed (the sorting, with notes, is in <a href="https://github.com/jumpalpha/alandopp/blob/main/creators-clock/data/date_sources.csv">date_sources.csv</a>).</p>
+  <div class="tbl"><table id="t5">
+    <thead><tr><th>How the date was fixed</th><th class="n">Dates</th><th class="n">Sacred Round holy</th><th class="n">Avg. holy calendars</th></tr></thead>
+    <tbody>
+      <tr><td>Independent list (Church presidents)</td><td class="n">53</td><td class="n">21%</td><td class="n">—</td></tr>
+      <tr><td>Documented to the day, but picked for the chronology</td><td class="n">23</td><td class="n">52%</td><td class="n">4.3</td></tr>
+      <tr><td>Record gives no day, so a day was chosen</td><td class="n">10</td><td class="n">70%</td><td class="n">4.8</td></tr>
+      <tr><td>Ancient (no day-level record at all)</td><td class="n">198</td><td class="n">79%</td><td class="n">5.4</td></tr>
+      <tr><td>Events in the theory's own circle, dated by its author</td><td class="n">5</td><td class="n">100%</td><td class="n">7.4</td></tr>
+    </tbody>
+  </table></div>
+  <p>Chance is 23%. The hit rate climbs steadily with the freedom to pick, from chance on the independent list to every single date the theory's own circle set. Even documented dates are above chance (52%), which fits the events themselves being picked from a much larger pool of documented Church history.</p>
+  <p><strong>Three documented dates were moved by one day</strong>, and every move gained a holy day:</p>
+  <ul>
+    <li>Aaronic Priesthood restored: record says 15 May 1829, chronology uses 16 May. The 16th is a Sacred Round holy day; the 15th isn't.</li>
+    <li>Book of Mormon first sold: record says 26 Mar 1830, chronology uses 25 Mar. Same result: the 25th is holy, the 26th isn't.</li>
+    <li>First high priests ordained: record says 3 Jun 1831, chronology uses 4 Jun. The 4th is holy on the theory's Hebrew calendar; the 3rd isn't.</li>
+  </ul>
+  <p style="color:var(--muted);font-size:15px">Small numbers in some rows (3, 5 and 10 dates), so treat each row alone with caution. The trend across all six rows is the point. A day shift can come from a calendar's day starting at sunset, but none of these three entries is marked as an evening date.</p>
+
   <h3>The "one day in thirty years" alignment</h3>
   <p>In <em>Ten Sacred Calendars Testify of Christ</em> (2014), the theory points out that Jesus' presentation at the temple (40 days after birth) and the start of his ministry fall on the same holy day on three calendars (the Priest, Sacred Round and Uniform Enoch), and that this happens only once in thirty years.</p>
   <p>The arithmetic: 10,920 days is exactly 30 × 364, 42 × 260 and 65 × 168, the cycle lengths of those three calendars. Any two dates 10,920 days apart line up on all three. The two dates used are 10,919 days apart, and the theory counts either of two neighboring holy days as a match. So the alignment follows from the gap, and the gap comes from the birth year and ministry year that were chosen.</p>
@@ -199,7 +220,6 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <ol>
     <li>Run the same "independent list" test on the Venus calendar (needs the theory's exact Venus rules, being archived now).</li>
     <li>Check the astronomy (Venus phases, eclipses, new moons) against a modern ephemeris.</li>
-    <li>Sort the 240 published dates into "documented" and "chosen by calendar" and compare the two groups.</li>
     <li>Trace the sources for the constellation and zodiac meanings.</li>
     <li>Test the "designed clock" claim against random sets of orbital periods.</li>
   </ol>
@@ -209,6 +229,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <span class="mono">05 · Lab notebook</span>
   <h2>Log</h2>
   <ol class="log">
+    <li><time datetime="2026-12-09">9 Dec 2026</time><div>Sorted the post-1400 dates by how each was fixed. Sacred Round hit rate rises with freedom to pick: 21% (independent) → 52% (documented) → 70% (chosen) → 79% (ancient) → 100% (self-dated). All three documented dates moved by a day were moved onto a holy day. Source files queued for private archiving.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Hebrew calendar test: Church presidents' dates hit Hebrew holy days 4 of 53 times (8%), chance 8%. The theory's modern dates hit 10 of 38 on the real Hebrew calendar vs 23 of 38 on its own modified one. Page renamed <em>The Creator's Clock, Tested</em> and moved to /creators-clock/.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Started. Reviewed the original website (1,561 pages). Read <em>Ten Sacred Calendars</em> and <em>Celebrating Life</em>. Extracted the 240-date chronology and holy-day markings. Reproduced the Sacred Round rule (237 of 240 match). Ran the Church presidents test (21% vs 23% chance). Checked the 30-year alignment arithmetic.</div></li>
   </ol>

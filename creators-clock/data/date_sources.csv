@@ -1,0 +1,50 @@
+# How each post-1400 date in the published chronology was fixed. Earlier dates (198 events, Adam to AD 70) have no
+# day-level historical record and are all "ancient". Categories:
+#   documented   = the day is in the historical record and the chronology uses it
+#   shifted      = the day is in the record, but the chronology uses a different day
+#   chosen       = the record gives no day (or only a month/season); the chronology picked one
+#   self-dated   = events in the theory's own circle, dated by its author
+# documented_date is the standard historical date where one exists.
+event,category,documented_date,note
+John Huss Martyr,documented,1415-07-06,Julian 6 Jul = Gregorian 15 Jul; chronology uses Gregorian
+Joseph Smith Sr b,documented,1771-07-12,
+Lucy M Smith b,documented,1775-07-08,
+Sidney Rigdon b,documented,1793-02-19,
+Hyrum Smith b,documented,1800-02-09,
+Emma Hale b,documented,1804-07-10,
+Joseph Smith Jr b,documented,1805-12-23,
+Samuel Smith b,documented,1808-03-13,
+James 1:5,chosen,,no day in the record
+First Vision,chosen,,"record says early spring 1820"
+Angel + Plates,documented,1823-09-22,first visit to the hill
+Deliver Plates,documented,1827-09-22,
+116-Page Decision,chosen,,June 1828; no day in the record
+Martin Confesses,chosen,,July 1828; no day in the record
+D+C 4: Harvest Grain,chosen,,"D&C 4 header: February 1829"
+3 Witnesses Announced,chosen,,"D&C 5 header: March 1829"
+Scribe (Oliver),documented,1829-04-07,
+Aaronic Priesthood,shifted,1829-05-15,record: 15 May; chronology: 16 May
+Peter, James, John,chosen,,no day in the record
+Three Witnesses,chosen,,June 1829; no day in the record
+Plates Reburied,chosen,,no day in the record
+Book of Mormon r.,shifted,1830-03-26,first copies sold 26 Mar; chronology: 25 Mar
+LDS Church b,documented,1830-04-06,
+Public Ministry b,documented,1830-04-11,first public discourse (Oliver Cowdery)
+High Priests,shifted,1831-06-03,first high priests ordained 3 Jun; chronology: 4 Jun
+Joseph in Zion,documented,1831-08-01,
+Heralding Kingdom,chosen,,day not confirmed in the record
+Kingdom of God b,chosen,,day not confirmed in the record
+Patriarch o,documented,1833-12-18,
+12 Apostles chosen,documented,1835-02-14,
+Kirtland Temple ded.,documented,1836-03-27,
+Lord to Temple,documented,1836-04-03,
+Nauvoo Temple crnr,documented,1841-04-06,
+Joseph + Hyrum d,documented,1844-06-27,
+Enter S.L.Valley,documented,1847-07-24,
+Dedicate SL Temple,documented,1893-04-06,
+Joseph Smith III d,documented,1914-12-10,
+Millennial Easter,self-dated,,
+Locate Solomon Tem.,self-dated,,
+Seventieth Jubilee,self-dated,,
+Herald Kingdom,self-dated,,
+LDS Church Reborn,self-dated,,

@@ -119,6 +119,33 @@ def main():
         "pratt_modern_his_ph": {"n": len(modern), "hits": t1["modern"]["PH"]["hits"], "rate": t1["modern"]["PH"]["rate"]},
     }
 
+    # T5: hit rate by how each date was fixed (data/date_sources.csv). The more freedom in
+    # choosing the date, the higher the hit rate would be if selection drives the matches.
+    with open(os.path.join(DATA, "date_sources.csv")) as f:
+        src = {r["event"]: r for r in csv.DictReader(l for l in f if not l.startswith("#"))}
+    cats = {"independent": None, "documented": [], "shifted": [], "chosen": [], "ancient": [], "self-dated": []}
+    for r in chron:
+        c = src[r["event"]]["category"] if r["event"] in src else ("ancient" if r["jd"] < 1757585 else None)
+        if c: cats[c].append(r)
+    t5 = {"independent": {"n": len(pres), "sr_hits": k, "sr_rate": k/len(pres),
+                          "heb_hits": len(ph_hits), "heb_rate": len(ph_hits)/len(pres)}}
+    for c, rs in cats.items():
+        if rs is None: continue
+        h = sum(1 for r in rs if r["SR"] > 0)
+        t5[c] = {"n": len(rs), "sr_hits": h, "sr_rate": h/len(rs), "sr_p": binom_tail(len(rs), h, 3/13),
+                 "avg_holy_calendars": sum(sum(1 for cc in CALS if r[cc] > 0) for r in rs)/len(rs)}
+        if c != "ancient":
+            hh = sum(1 for r in rs if heb_holy(date.fromordinal(math.floor(r["jd"] + .5) - 1721425)))
+            t5[c].update({"heb_hits": hh, "heb_rate": hh/len(rs)})
+    shifts = []
+    for r in cats["shifted"]:
+        dd = src[r["event"]]["documented_date"]
+        shifts.append({"event": r["event"], "record": dd,
+                       "record_sr_holy": sr_holy(jdn_greg(dd)), "chronology_sr_holy": r["SR"] > 0,
+                       "record_heb_holy": heb_holy(date.fromisoformat(dd)), "chronology_ph_holy": r["PH"] > 0})
+    t5["shift_detail"] = shifts
+    res["tests"]["T5"] = t5
+
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res["tests"].items() if k != "T1"}, indent=1))
