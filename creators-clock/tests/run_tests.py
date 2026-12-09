@@ -15,11 +15,11 @@ CALS = ["SR", "Ven", "Merc", "PH", "Enoch", "Star", "Other", "Priest"]
 # SR is exact (Pratt's own code, johnpratt.com/date_conv.js: trecena days 1, 7, 13).
 # The rest are Pratt's own published counts; Merc, Other and Priest are not yet known.
 BASE = {
-    "SR":    {"p": 3/13,     "source": "Pratt's code (date_conv.js): days 1, 7, 13 of every 13", "exact": True},
-    "Ven":   {"p": 18/584,   "source": "Pratt, Ten Sacred Calendars (2014): 18 holy days per 584-day cycle", "exact": False},
-    "PH":    {"p": 32/365,   "source": "Pratt, Ten Sacred Calendars (2014): 32 holy days per year", "exact": False},
-    "Enoch": {"p": 30/364,   "source": "Pratt, Celebrating Life (2014): about 30 holy days per 364-day year", "exact": False},
-    "Star":  {"p": 93/364,   "source": "Pratt's stars.js: 93 fixed holy days in a 364-day star year", "exact": False},
+    "SR":    {"p": 3/13,     "source": "Original code (date_conv.js): days 1, 7, 13 of every 13", "exact": True},
+    "Ven":   {"p": 18/584,   "source": "Ten Sacred Calendars (2014): 18 holy days per 584-day cycle", "exact": False},
+    "PH":    {"p": 32/365,   "source": "Ten Sacred Calendars (2014): 32 holy days per year", "exact": False},
+    "Enoch": {"p": 30/364,   "source": "Celebrating Life (2014): about 30 holy days per 364-day year", "exact": False},
+    "Star":  {"p": 93/364,   "source": "Original stars.js: 93 fixed holy days in a 364-day star year", "exact": False},
 }
 
 def sr_holy(jdn):
