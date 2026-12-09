@@ -183,6 +183,36 @@ def main():
         "venus_first_morning_julian": {"alt3_at_civil_dawn": first_morning(3), "alt5_at_civil_dawn": first_morning(5)},
     }
 
+    # T7: second, larger independent list: every dedicated temple's first dedication date.
+    with open(os.path.join(DATA, "independent_temple_dedications.csv")) as f:
+        temples = list(csv.DictReader(l for l in f if not l.startswith("#")))
+    n = len(temples)
+    sr = [t_ for t_ in temples if sr_holy(jdn_greg(t_["date"]))]
+    hb = [t_ for t_ in temples if heb_holy(date.fromisoformat(t_["date"]))]
+    res["tests"]["T7"] = {"n": n,
+        "sr": {"hits": len(sr), "rate": len(sr)/n, "chance": 3/13, "p_value": binom_tail(n, len(sr), 3/13)},
+        "heb": {"hits": len(hb), "rate": len(hb)/n, "chance": ph, "p_value": binom_tail(n, len(hb), ph)},
+        "combined_sr": {"hits": len(sr) + k, "n": n + len(pres)}}
+
+    # T8: "designed clock". Are the planets' synodic periods (NASA Planetary Fact Sheet, days)
+    # closer to whole multiples of the theory's units than random periods would be?
+    import random
+    rng = random.Random(1)
+    periods = {"Mercury": 115.88, "Venus": 583.92, "Mars": 779.94, "Jupiter": 398.88,
+               "Saturn": 378.09, "Uranus": 369.66, "Neptune": 367.49}
+    def off(x, u):
+        r = x % u; return min(r, u - r)
+    t8 = {}
+    for u in (7, 13, 20):
+        offs = {k: round(off(v, u), 2) for k, v in periods.items()}
+        m = sum(offs.values()) / len(offs)
+        sims = 100000
+        hits = sum(1 for _ in range(sims) if sum(rng.uniform(0, u/2) for _ in periods) / len(periods) <= m)
+        t8[str(u)] = {"offsets_days": offs, "mean_offset": round(m, 2), "random_mean": u/4, "p_value": hits/sims}
+    # Chance that at least one of 7 planets lands within 0.06 days of a multiple of 7, 13, 20 or 260.
+    t8["any_fit_as_close_as_mars"] = 1 - math.prod((1 - 0.12/u) ** len(periods) for u in (7, 13, 20, 260))
+    res["tests"]["T8"] = t8
+
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res["tests"].items() if k != "T1"}, indent=1))
