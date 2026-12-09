@@ -146,6 +146,43 @@ def main():
     t5["shift_detail"] = shifts
     res["tests"]["T5"] = t5
 
+    # T6: astronomy claims, checked with PyEphem (pip install ephem; VSOP87/ELP theories, good to
+    # minutes for the Moon and well under a degree for Venus in AD 33). PyEphem dates before 1582
+    # are Julian: Fri 3 Apr AD 33 Julian = Fri 1 Apr Gregorian; Sun 5 Apr Julian = Sun 3 Apr Gregorian.
+    import ephem
+    jer = ephem.Observer(); jer.lat, jer.lon, jer.elevation, jer.pressure = "31.778", "35.235", 750, 0
+    def shadow_sep(t):
+        sun, moon = ephem.Sun(t), ephem.Moon(t)
+        return math.degrees(ephem.separation(((sun.ra + math.pi) % (2*math.pi), -sun.dec), (moon.ra, moon.dec)))
+    t0 = ephem.Date("33/4/3 00:00")
+    sep_min, k_min = min((shadow_sep(ephem.Date(t0 + k/288)), k) for k in range(288))
+    jer.date = ephem.Date("33/4/3 10:00")
+    moonrise = jer.next_rising(ephem.Moon()); sunset = jer.next_setting(ephem.Sun())
+    contact = 0.70 + 0.26   # umbra radius + Moon radius, degrees (approx.)
+    sep_rise = shadow_sep(moonrise)
+    end_after_rise = next(m for m in range(0, 240) if shadow_sep(ephem.Date(moonrise + m/1440)) > contact)
+    venus = []
+    for day in ["33/3/26", "33/3/28", "33/4/5"]:
+        jer.date = ephem.Date(day + " 00:00"); sr = jer.next_rising(ephem.Sun())
+        jer.date = ephem.Date(sr - 30/1440); v = ephem.Venus(jer)
+        venus.append({"julian": day, "alt_30min_before_sunrise": round(math.degrees(v.alt), 1),
+                      "elongation": round(math.degrees(ephem.separation(v, ephem.Sun(jer))), 1), "mag": round(v.mag, 1)})
+    def first_morning(crit):
+        for d in range(60):
+            day = ephem.Date(ephem.Date("33/3/10") + d)
+            jer.date = day; jer.horizon = "-6"; dawn = jer.next_rising(ephem.Sun(), use_center=True); jer.horizon = "0"
+            jer.date = dawn
+            if math.degrees(ephem.Venus(jer).alt) >= crit:
+                return str(ephem.Date(day).datetime().date())
+    res["tests"]["T6"] = {
+        "eclipse": {"min_shadow_sep_deg": round(sep_min, 2), "max_utc": str(ephem.Date(t0 + k_min/288)),
+                    "moonrise_utc": str(moonrise), "sunset_utc": str(sunset),
+                    "sep_at_moonrise_deg": round(sep_rise, 2), "contact_deg": contact,
+                    "eclipsed_at_moonrise": sep_rise < contact, "minutes_visible_after_moonrise": end_after_rise},
+        "venus_easter": venus,
+        "venus_first_morning_julian": {"alt3_at_civil_dawn": first_morning(3), "alt5_at_civil_dawn": first_morning(5)},
+    }
+
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res["tests"].items() if k != "T1"}, indent=1))

@@ -9,7 +9,7 @@ and constellation claims. Goal: keep testing until each question is settled
 - `data/pratt_chronology.csv` — his 240-date Religious Chronology with holy-day flags per calendar.
 - `data/independent_church_presidents.csv` — the independent test list.
 - `data/results.json` — written by the test script; the page reads it for the statistics.
-- `tests/run_tests.py` — reproduces every number on the page. Run from repo root: `pip install convertdate` then `python3 creators-clock/tests/run_tests.py`.
+- `tests/run_tests.py` — reproduces every number on the page. Run from repo root: `pip install convertdate ephem` then `python3 creators-clock/tests/run_tests.py`.
 
 ## Each update
 1. Add or change a test in `tests/run_tests.py`, rerun it.

@@ -282,6 +282,42 @@
      "chronology_ph_holy": true
     }
    ]
+  },
+  "T6": {
+   "eclipse": {
+    "min_shadow_sep_deg": 0.62,
+    "max_utc": "33/4/3 14:45:00",
+    "moonrise_utc": "33/4/3 15:59:58",
+    "sunset_utc": "33/4/3 15:55:10",
+    "sep_at_moonrise_deg": 0.85,
+    "contact_deg": 0.96,
+    "eclipsed_at_moonrise": true,
+    "minutes_visible_after_moonrise": 20
+   },
+   "venus_easter": [
+    {
+     "julian": "33/3/26",
+     "alt_30min_before_sunrise": 3.0,
+     "elongation": 9.9,
+     "mag": -4.1
+    },
+    {
+     "julian": "33/3/28",
+     "alt_30min_before_sunrise": 4.5,
+     "elongation": 12.2,
+     "mag": -4.1
+    },
+    {
+     "julian": "33/4/5",
+     "alt_30min_before_sunrise": 9.4,
+     "elongation": 22.0,
+     "mag": -4.3
+    }
+   ],
+   "venus_first_morning_julian": {
+    "alt3_at_civil_dawn": "0033-03-26",
+    "alt5_at_civil_dawn": "0033-03-28"
+   }
   }
  },
  "base": {

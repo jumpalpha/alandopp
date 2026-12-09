@@ -130,7 +130,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
     <div class="q"><span class="pill part">Mixed</span><h3>Were the dates fixed before the calendars were checked?</h3><p>Some were. But the more freedom there was in picking a date, the more often it hits: independent list 21%, documented dates 52%, chosen dates 70%, ancient 79%, dates set by the theory's own circle 100% (Sacred Round). All three documented dates the chronology moved by a day were moved onto a holy day.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Do Hebrew holy days pick out real events better than chance?</h3><p>Same Church-presidents list, using the Hebrew calendar actually in use since 1800: <span data-t4="pres">4 of 53 (8%)</span>, chance is <span data-t4="chance">8%</span>.</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Venus calendar: better than chance on an independent list?</h3><p>Needs the exact Venus rules, which are in an old Java program on the original site.</p></div>
-    <div class="q"><span class="pill open">Open</span><h3>Is the astronomy right?</h3><p>For example: was Venus a morning star on Sunday 3 Apr AD 33, and was there a lunar eclipse at the Crucifixion? Checkable with modern ephemeris software.</p></div>
+    <div class="q"><span class="pill ok">Holds up</span><h3>Is the astronomy right?</h3><p>Two key sky claims check out: the full moon rose partly eclipsed over Jerusalem the evening of the Crucifixion, and Venus was a brilliant morning star on Easter Sunday AD 33. (Venus had first reappeared about 8–10 days earlier.)</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Were these calendars used in the ancient world?</h3><p>Some are historical (the Sacred Round, the Hebrew calendar, the 364-day calendar in Enoch and the Dead Sea Scrolls). Others are modern reconstructions. Which is which, and how much was changed?</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Are the planets' periods unusually well matched?</h3><p>Compare the real periods against random sets of periods, using the same matching rules the theory uses.</p></div>
     <div class="q"><span class="pill open">Open</span><h3>Do the constellations tell the story of Christ?</h3><p>Check where the star names and meanings come from, and whether those sources hold up historically.</p></div>
@@ -202,6 +202,19 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   </ul>
   <p style="color:var(--muted);font-size:15px">Small numbers in some rows (3, 5 and 10 dates), so treat each row alone with caution. The trend across all six rows is the point. A day shift can come from a calendar's day starting at sunset, but none of these three entries is marked as an evening date.</p>
 
+  <h3>The astronomy</h3>
+  <p>Two sky claims at the heart of the theory were recomputed with modern planetary theory (the open-source PyEphem library), for Jerusalem in AD 33.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Claim</th><th>What the computation shows</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>The full moon rose eclipsed a few hours after the Crucifixion (Fri 1 Apr AD 33 on our calendar)</td><td>A partial lunar eclipse peaked about an hour before moonrise. The Moon rose at about 6:20 p.m. local time still partly in Earth's shadow, and the eclipse ended roughly 20 minutes later.</td><td><span class="pill ok">Holds up</span></td></tr>
+      <tr><td>Venus was a bright morning star on Easter Sunday (3 Apr AD 33)</td><td>Venus stood about 9° up half an hour before sunrise, 22° from the Sun, at magnitude −4.3, brighter than anything in the sky but the Sun and Moon.</td><td><span class="pill ok">Holds up</span></td></tr>
+      <tr><td>Easter was Venus's "resurrection" day (its first reappearance as a morning star)</td><td>Venus first became visible before dawn around 24–26 March on our calendar, about 8–10 days before Easter. The match is on the theory's Venus <em>calendar</em>, not in the actual sky.</td><td><span class="pill part">Mixed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>The eclipse isn't a new discovery: Oxford scientists Colin Humphreys and Graeme Waddington proposed it in <em>Nature</em> in 1983 as evidence for a 3 April AD 33 (Julian) Crucifixion. Whether it was actually visible at moonrise is debated: astronomer Bradley Schaefer argued in 1990 that the low, dim moon would have been hard to see. The eclipse happened; how noticeable it was is still an open question.</p>
+  <p style="color:var(--muted);font-size:15px">"First visible" used a simple rule (Venus at least 3–5° high when the Sun is 6° below the horizon); real first sightings depend on weather and eyesight, so ±2 days. Dates on our (Gregorian) calendar are 2 days earlier than the Julian dates used in older references.</p>
+
   <h3>The "one day in thirty years" alignment</h3>
   <p>In <em>Ten Sacred Calendars Testify of Christ</em> (2014), the theory points out that Jesus' presentation at the temple (40 days after birth) and the start of his ministry fall on the same holy day on three calendars (the Priest, Sacred Round and Uniform Enoch), and that this happens only once in thirty years.</p>
   <p>The arithmetic: 10,920 days is exactly 30 × 364, 42 × 260 and 65 × 168, the cycle lengths of those three calendars. Any two dates 10,920 days apart line up on all three. The two dates used are 10,919 days apart, and the theory counts either of two neighboring holy days as a match. So the alignment follows from the gap, and the gap comes from the birth year and ministry year that were chosen.</p>
@@ -219,7 +232,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <h2>What gets tested next</h2>
   <ol>
     <li>Run the same "independent list" test on the Venus calendar (needs the theory's exact Venus rules, being archived now).</li>
-    <li>Check the astronomy (Venus phases, eclipses, new moons) against a modern ephemeris.</li>
+    <li>Check more of the astronomy: new-moon dates behind the Hebrew calendar, and the Venus calendar's other holy days against the real sky (needs the archived rules).</li>
     <li>Trace the sources for the constellation and zodiac meanings.</li>
     <li>Test the "designed clock" claim against random sets of orbital periods.</li>
   </ol>
@@ -229,6 +242,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <span class="mono">05 · Lab notebook</span>
   <h2>Log</h2>
   <ol class="log">
+    <li><time datetime="2026-12-09">9 Dec 2026</time><div>Astronomy check (PyEphem): the Moon rose partly eclipsed in Jerusalem the evening of 1 Apr AD 33 (Gregorian), and Venus was a bright morning star on Easter, 3 Apr AD 33. Venus's first morning appearance came about 8–10 days before Easter.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Sorted the post-1400 dates by how each was fixed. Sacred Round hit rate rises with freedom to pick: 21% (independent) → 52% (documented) → 70% (chosen) → 79% (ancient) → 100% (self-dated). All three documented dates moved by a day were moved onto a holy day. Source files queued for private archiving.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Hebrew calendar test: Church presidents' dates hit Hebrew holy days 4 of 53 times (8%), chance 8%. The theory's modern dates hit 10 of 38 on the real Hebrew calendar vs 23 of 38 on its own modified one. Page renamed <em>The Creator's Clock, Tested</em> and moved to /creators-clock/.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Started. Reviewed the original website (1,561 pages). Read <em>Ten Sacred Calendars</em> and <em>Celebrating Life</em>. Extracted the 240-date chronology and holy-day markings. Reproduced the Sacred Round rule (237 of 240 match). Ran the Church presidents test (21% vs 23% chance). Checked the 30-year alignment arithmetic.</div></li>
@@ -245,6 +259,9 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/dates.html">"Religious Chronology"</a> (the 240-date table used here).</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/calendar/index.html">Calendars and Chronology index</a> and <a href="https://web.archive.org/web/2026/https://johnpratt.com/items/astronomy/index.html">Astronomy index</a>.</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/date_conv.js">Sacred Round converter code</a> (the exact holy-day rule).</li>
+    <li>Humphreys, C. J. and Waddington, W. G., <a href="https://doi.org/10.1038/306743a0">"Dating the Crucifixion"</a>, <em>Nature</em> 306, 743–746 (1983).</li>
+    <li>Schaefer, B. E., "Lunar visibility and the crucifixion", <em>Quarterly Journal of the Royal Astronomical Society</em> 31, 53–67 (1990).</li>
+    <li><a href="https://rhodesmill.org/pyephem/">PyEphem</a> astronomy library, used for the eclipse and Venus computations.</li>
     <li><a href="https://en.wikipedia.org/wiki/List_of_presidents_of_the_Church_of_Jesus_Christ_of_Latter-day_Saints">List of presidents of The Church of Jesus Christ of Latter-day Saints</a>, Wikipedia.</li>
     <li>The original site: <a href="https://johnpratt.com/">johnpratt.com</a>.</li>
   </ul>
