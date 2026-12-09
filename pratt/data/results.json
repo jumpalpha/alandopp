@@ -1,0 +1,209 @@
+{
+ "generated": "2026-12-09",
+ "tests": {
+  "T0": {
+   "agree": 237,
+   "n": 240,
+   "mismatches": [
+    "Rain Stops",
+    "Jerusalem Falls",
+    "Peter, James, John"
+   ]
+  },
+  "T1": {
+   "all": {
+    "n": 240,
+    "SR": {
+     "hits": 184,
+     "rate": 0.7666666666666667,
+     "chance": 0.23076923076923078,
+     "p_value": 7.846249102526807e-69
+    },
+    "Ven": {
+     "hits": 118,
+     "rate": 0.49166666666666664,
+     "chance": 0.030821917808219176,
+     "p_value": 9.665591985009241e-110
+    },
+    "Merc": {
+     "hits": 164,
+     "rate": 0.6833333333333333
+    },
+    "PH": {
+     "hits": 184,
+     "rate": 0.7666666666666667,
+     "chance": 0.08767123287671233,
+     "p_value": 4.747955690516153e-142
+    },
+    "Enoch": {
+     "hits": 112,
+     "rate": 0.4666666666666667,
+     "chance": 0.08241758241758242,
+     "p_value": 3.864152901642714e-56
+    },
+    "Star": {
+     "hits": 187,
+     "rate": 0.7791666666666667,
+     "chance": 0.2554945054945055,
+     "p_value": 1.800323294858347e-64
+    },
+    "Other": {
+     "hits": 188,
+     "rate": 0.7833333333333333
+    },
+    "Priest": {
+     "hits": 126,
+     "rate": 0.525
+    }
+   },
+   "ancient": {
+    "n": 198,
+    "SR": {
+     "hits": 157,
+     "rate": 0.7929292929292929,
+     "chance": 0.23076923076923078,
+     "p_value": 1.2180118453116606e-62
+    },
+    "Ven": {
+     "hits": 104,
+     "rate": 0.5252525252525253,
+     "chance": 0.030821917808219176,
+     "p_value": 6.663645492210372e-101
+    },
+    "Merc": {
+     "hits": 140,
+     "rate": 0.7070707070707071
+    },
+    "PH": {
+     "hits": 159,
+     "rate": 0.803030303030303,
+     "chance": 0.08767123287671233,
+     "p_value": 7.73667802254453e-129
+    },
+    "Enoch": {
+     "hits": 88,
+     "rate": 0.4444444444444444,
+     "chance": 0.08241758241758242,
+     "p_value": 2.3958658573298957e-42
+    },
+    "Star": {
+     "hits": 154,
+     "rate": 0.7777777777777778,
+     "chance": 0.2554945054945055,
+     "p_value": 3.355802702678377e-53
+    },
+    "Other": {
+     "hits": 157,
+     "rate": 0.7929292929292929
+    },
+    "Priest": {
+     "hits": 104,
+     "rate": 0.5252525252525253
+    }
+   },
+   "modern": {
+    "n": 38,
+    "SR": {
+     "hits": 25,
+     "rate": 0.6578947368421053,
+     "chance": 0.23076923076923078,
+     "p_value": 2.5173146919709833e-08
+    },
+    "Ven": {
+     "hits": 12,
+     "rate": 0.3157894736842105,
+     "chance": 0.030821917808219176,
+     "p_value": 9.412486347292117e-10
+    },
+    "Merc": {
+     "hits": 22,
+     "rate": 0.5789473684210527
+    },
+    "PH": {
+     "hits": 23,
+     "rate": 0.6052631578947368,
+     "chance": 0.08767123287671233,
+     "p_value": 2.0147882951211774e-15
+    },
+    "Enoch": {
+     "hits": 22,
+     "rate": 0.5789473684210527,
+     "chance": 0.08241758241758242,
+     "p_value": 8.505928432644818e-15
+    },
+    "Star": {
+     "hits": 30,
+     "rate": 0.7894736842105263,
+     "chance": 0.2554945054945055,
+     "p_value": 8.421708490719275e-12
+    },
+    "Other": {
+     "hits": 29,
+     "rate": 0.7631578947368421
+    },
+    "Priest": {
+     "hits": 20,
+     "rate": 0.5263157894736842
+    }
+   }
+  },
+  "T2": {
+   "n": 53,
+   "hits": 11,
+   "rate": 0.20754716981132076,
+   "chance": 0.23076923076923078,
+   "p_value": 0.7064903315341298,
+   "holy_dates": [
+    "Joseph Smith ordination 1830-04-06",
+    "Brigham Young birth 1801-06-01",
+    "Brigham Young ordination 1847-12-27",
+    "John Taylor birth 1808-11-01",
+    "Wilford Woodruff birth 1807-03-01",
+    "Wilford Woodruff death 1898-09-02",
+    "David O. McKay birth 1873-09-08",
+    "Harold B. Lee death 1973-12-26",
+    "Spencer W. Kimball birth 1895-03-28",
+    "Russell M. Nelson birth 1924-09-09",
+    "Russell M. Nelson death 2025-09-27"
+   ],
+   "pratt_modern": {
+    "n": 38,
+    "hits": 25,
+    "rate": 0.6578947368421053,
+    "p_value": 2.5173146919709833e-08
+   }
+  },
+  "T3": {
+   "gap_days": 10919,
+   "cycle": 10920,
+   "note": "10920 = 30x364 = 42x260 = 65x168; Pratt counts either of two consecutive holy days as a match"
+  }
+ },
+ "base": {
+  "SR": {
+   "p": 0.23076923076923078,
+   "source": "Pratt's code (date_conv.js): days 1, 7, 13 of every 13",
+   "exact": true
+  },
+  "Ven": {
+   "p": 0.030821917808219176,
+   "source": "Pratt, Ten Sacred Calendars (2014): 18 holy days per 584-day cycle",
+   "exact": false
+  },
+  "PH": {
+   "p": 0.08767123287671233,
+   "source": "Pratt, Ten Sacred Calendars (2014): 32 holy days per year",
+   "exact": false
+  },
+  "Enoch": {
+   "p": 0.08241758241758242,
+   "source": "Pratt, Celebrating Life (2014): about 30 holy days per 364-day year",
+   "exact": false
+  },
+  "Star": {
+   "p": 0.2554945054945055,
+   "source": "Pratt's stars.js: 93 fixed holy days in a 364-day star year",
+   "exact": false
+  }
+ }
+}

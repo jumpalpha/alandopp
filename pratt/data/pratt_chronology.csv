@@ -1,0 +1,245 @@
+# Source: John P. Pratt, "Religious Chronology" table (johnpratt.com/items/docs/lds/dates.html), read 2026-12-09.
+# Columns: event, julian_day (Pratt's own value; .0 = noon), then one flag per calendar column in his table:
+# SR=Sacred Round, Ven=Venus, Merc=Mercury, PH=Perpetual Hebrew, Enoch, Star, Other (uniform variants), Priest.
+# Flag: 0 = not holy, 1 = holy (italic in his table), 2 = major holy (bold italic). Star column is 0/1 only (from his stars.js holy list).
+event,jd,SR,Ven,Merc,PH,Enoch,Star,Other,Priest
+"Adam breathed",235177.2,2,2,2,2,2,1,2,2
+"Adam/Eve m.",258361.8,2,0,0,2,2,1,2,2
+"Fall of Eve",259187.2,2,0,2,1,1,1,2,1
+"Eve offers Fruit",259194.2,1,0,0,1,0,1,2,1
+"Fall of Adam",259201.2,1,1,1,1,2,1,2,2
+"Adam/Eve Judged",259207.4,1,0,0,1,0,0,2,0
+"Begin Mortality",260188.6,1,2,2,2,2,1,1,1
+"Abel d",306936.8,2,2,2,2,0,0,2,1
+"Seth b",307847.4,2,2,1,2,0,1,2,1
+"Seth o",333028,1,2,2,2,0,1,1,1
+"Enos b",346288,1,2,2,1,0,1,1,1
+"Cainan b",379307.8,1,2,2,2,2,1,0,1
+"Enos o",395337,2,2,1,1,2,1,2,2
+"Jared b",428617.4,2,2,1,1,0,1,2,0
+"Enoch b",487897.4,2,2,2,2,2,1,2,0
+"Enoch o",497243.2,2,2,2,0,0,1,2,1
+"Jared o",501611,1,2,2,0,2,1,2,1
+"Zion Founded",511635,2,2,2,0,0,1,2,1
+"Enoch blessed",511641.8,0,0,0,2,2,1,2,1
+"Methuselah b",511843.2,2,2,2,2,0,0,2,2
+"Adam d",600034,1,2,2,2,2,0,2,0
+"Naamah b",616726.8,2,1,2,2,2,1,2,2
+"Seth d",641075.2,2,1,2,1,1,0,2,0
+"Enoch t.",644975,2,2,2,1,1,1,2,0
+"Noah b",646731.4,1,2,2,1,1,1,2,0
+"Noah o",650501,1,2,1,0,2,1,2,2
+"Enos d",676748.4,1,2,2,2,0,1,0,0
+"Jared d",780136,1,2,2,1,0,1,1,0
+"Shem b",830057.2,2,0,2,1,0,0,0,0
+"Noah's Ark Day",865975,2,2,2,0,2,1,1,1
+"Deluge Begins",865982,1,0,0,1,0,1,1,1
+"Rain Stops",866021.6,1,0,0,0,1,0,0,0
+"Ark rests",866129,0,0,0,1,2,1,2,1
+"Water Abates",866171.4,1,0,1,1,2,1,2,1
+"Mountains Seen",866202,0,0,0,2,0,0,0,0
+"Raven Day",866211,0,0,0,1,0,0,0,0
+"Dove Day",866218,0,0,0,1,1,0,0,0
+"Olive Branch Day",866225,0,0,0,1,0,1,0,0
+"Dove Departs",866232,0,0,0,1,0,1,0,0
+"Land Dried",866290,0,0,0,2,2,1,2,1
+"Exit Ark",866346,1,0,0,0,0,1,1,1
+"Eber b",890780,1,0,2,2,0,1,2,0
+"Peleg b",903182,2,2,2,2,0,1,2,0
+"Terah b",946485.4,2,2,2,2,0,0,2,0
+"Abraham b",972225,2,2,2,2,0,1,2,0
+"Sarah b",975735.4,2,2,2,2,2,1,2,1
+"Abram/Sarai md.",989938,0,0,0,2,2,1,2,1
+"Noah d",993857.4,2,2,2,1,0,1,2,0
+"Ishmael b",1003607,2,2,2,2,0,1,2,0
+"Circumcision",1008194,0,0,0,2,2,1,0,1
+"Isaac Announced",1008196,1,2,2,0,0,1,2,0
+"Sodom/Gomorrah",1008199,0,0,0,2,0,0,0,0
+"Isaac concv.",1008274,1,2,2,2,0,1,2,0
+"Isaac b",1008547,2,2,2,2,0,1,2,0
+"Rebekah b",1019376.4,1,2,2,1,0,1,2,0
+"Sarah d, Isaac sac.",1022249.4,1,2,2,2,2,1,1,0
+"Isaac/Rebekah md.",1023167,0,0,0,2,2,1,0,1
+"Lord to Rebekah",1030412.2,1,2,2,0,2,1,2,1
+"Jacob, Esau b",1030465.4,2,2,2,2,0,1,2,0
+"Abraham d.",1036003.4,2,2,2,1,0,1,2,2
+"Lord to Isaac",1036033.8,0,0,0,2,2,1,0,2
+"Isaac Covenant",1037223,0,0,0,2,2,1,2,2
+"Leah b",1050900.8,1,2,2,1,2,1,1,0
+"Rachel b",1050901.2,1,2,2,1,2,1,1,2
+"Isaac blesses Jacob",1053498.8,0,0,0,2,2,1,1,1
+"Jacob's Ladder/Altar",1058594.2,0,0,0,2,2,1,1,1
+"Jacob begins work",1058608.8,1,0,1,2,2,1,2,1
+"Eber d",1060248,1,2,2,2,0,1,2,0
+"Jacob/Leah md.",1061163,0,0,0,2,2,1,1,1
+"Jacob/Rachel md.",1061170,1,0,1,0,2,1,1,1
+"Reuben b",1061424,1,0,0,1,0,1,0,0
+"Simeon b",1061782.4,2,0,2,2,0,0,2,0
+"Levi b",1062178.4,1,0,0,1,0,1,0,1
+"Dan b",1062445.4,2,0,1,2,0,0,2,0
+"Judah b",1062698.4,1,0,0,2,0,1,0,0
+"Naphtali b",1062757.4,2,2,2,1,0,0,0,0
+"Gad b",1063225,2,0,2,1,0,1,2,0
+"Issachar b",1063407.2,2,0,2,1,0,1,2,0
+"Asher b",1063524.4,2,2,2,2,0,0,2,0
+"Zebulon b",1063685.8,1,0,0,1,0,1,0,0
+"Dinah b",1063686.4,1,0,0,1,1,1,0,0
+"Joseph b",1063718.8,1,0,1,2,2,1,2,1
+"Jacob + Angel",1065916,1,1,1,2,2,1,2,1
+"Rebekah d, Asenath b",1067736.4,1,2,2,2,2,1,2,1
+"Jacob at Bethel",1068289,0,0,0,2,2,1,0,2
+"Benjamin b, Rachel d",1068516,1,1,2,1,0,1,2,0
+"Leah d",1069283.4,2,2,1,2,2,1,2,1
+"Isaac blesses 11, d",1074157,2,2,2,1,0,1,2,0
+"Joseph to Pharaoh",1074756.4,1,2,2,1,0,1,2,0
+"Manasseh b",1076134,1,0,2,2,0,0,0,0
+"Ephraim b",1076134,1,0,2,2,0,0,0,0
+"Jacob to Egypt",1078005.8,1,2,2,2,2,1,2,2
+"Jacob d",1084181.4,1,2,2,2,0,1,2,0
+"Joseph d",1103863.4,2,0,2,2,2,1,2,1
+"Amram/Jochebed b",1110051,1,2,2,1,2,1,2,1
+"Levi d",1112221,1,2,2,1,2,1,0,2
+"Miriam b",1156604.4,2,2,2,1,1,1,2,0
+"Aaron b",1157137,2,2,1,1,0,1,2,0
+"Moses b",1158242.4,2,2,2,1,0,1,2,0
+"Joshua b",1172360,1,2,2,2,0,0,2,0
+"Moses to Pharaoh",1187466,1,2,2,1,0,0,2,0
+"Exodus",1187538.8,0,0,0,2,0,0,1,0
+"Pharaoh Awakens",1187541.8,0,0,0,2,0,1,2,2
+"Red Sea Parted",1187544.4,2,2,2,2,0,0,2,0
+"Manna Begins",1187569.8,1,0,2,0,2,1,0,2
+"Arrive at Sinai",1187583.4,2,0,1,1,2,1,2,1
+"Ten Commandments",1187590.8,0,0,0,2,0,1,2,2
+"1. Begin 1st 40 days",1187596.4,1,1,2,2,0,1,1,0
+"2. Golden Calf",1187636.4,0,0,0,1,0,0,0,0
+"3. Hew Tablets",1187676.2,0,0,0,0,0,1,0,0
+"4. Moses Transfigured",1187715.8,0,0,0,2,2,0,0,1
+"Aaron Anointed",1187870.8,0,0,0,0,0,1,0,2
+"Tabernacle Raised",1187877.8,0,0,0,1,0,1,2,2
+"Cloud Departs",1187926.8,1,0,0,0,0,1,2,2
+"12 Spies begin",1187999,1,2,2,0,1,1,2,0
+"12 Spies return",1188038,1,2,2,0,1,1,2,1
+"Miriam d",1201770.8,0,0,0,1,0,0,0,0
+"Aaron d",1201875.8,1,0,0,1,0,0,0,0
+"Brazen Ser",1201947,2,0,2,0,2,1,0,1
+"Deuteronomy",1202052,1,2,2,1,0,1,2,1
+"Moses d.",1202065.4,2,2,2,1,0,0,2,0
+"Cross Jordan River",1202150,0,0,0,1,2,1,2,1
+"Manna Stops",1202155.8,1,2,2,0,0,0,1,2
+"Fall of Jericho",1202206.8,2,0,2,2,0,1,2,2
+"Choose Ye",1211385.8,1,2,2,1,1,1,2,0
+"Joshua d",1211984.4,2,2,2,2,0,1,1,0
+"David b",1335549,1,2,2,1,2,1,0,2
+"King of Judah",1346859,1,2,2,1,0,1,2,0
+"King of Israel",1349563,2,2,2,0,2,1,2,1
+"Solomon b",1353073,1,2,2,2,0,1,0,0
+"David d",1361458.4,1,2,1,2,0,1,1,0
+"Temple begun",1362495,0,0,0,0,0,1,0,0
+"Temple finished",1365251,0,0,0,0,0,1,2,1
+"Priests begin",1366657,2,0,2,2,2,1,2,2
+"Temple Dedication",1366671,1,0,2,2,2,1,2,1
+"Temple Finale",1366684.4,2,2,2,0,2,1,2,0
+"Elijah: God vs Baal",1399105,2,0,2,1,1,1,1,0
+"Jonah's Eclipse",1442903,2,0,2,0,0,0,2,0
+"Fall of Israel",1457489,1,2,1,0,2,1,1,2
+"Josiah Purge",1492043.4,2,2,2,2,0,0,2,0
+"Josiah Reads Law",1494155.2,1,0,0,2,2,1,2,1
+"Daniel Captive",1500623.4,2,1,2,1,2,1,2,1
+"Lehi departs",1502009.4,0,0,0,2,2,1,1,1
+"Nephi departs",1502016.2,0,0,0,2,2,1,2,1
+"Jeconiah captive",1503444,2,2,2,1,1,1,2,1
+"Ezekiel ordeal start",1505017.2,2,0,2,1,0,1,1,0
+"Ezekiel right side",1505407.2,2,0,2,1,0,1,2,0
+"Ezekiel ordeal end",1505446.2,1,0,1,1,0,1,2,2
+"Rehearse Exodus",1505784.4,2,2,1,1,0,0,2,0
+"God Proclaims Liberty",1506551.4,2,0,2,2,0,0,1,0
+"Begin Siege",1506642,2,2,2,1,0,0,2,0
+"Fall of Jerusalem",1507201.4,1,1,1,0,0,1,0,0
+"Burn Temple",1507232,0,0,0,0,0,1,2,0
+"Death Prophecy",1507759.2,1,2,1,0,1,0,2,0
+"Exile ended",1525544.4,2,2,2,2,0,0,2,0
+"Ezra Departs",1554235.4,2,0,2,2,2,0,2,0
+"Ezra's Deliverance",1554247,2,2,1,0,0,0,2,0
+"Temple Re-dedication",1661485,2,0,2,1,0,1,2,0
+"King Benjamin",1675678.4,0,0,0,2,2,0,2,1
+"Limhi Delivered",1676955,2,0,2,2,0,0,2,0
+"Alma Delivered",1678047,2,2,2,2,0,1,2,0
+"Angel to Amulek",1691261.8,0,0,0,2,2,1,1,2
+"Virgin Mary b",1714823.8,2,2,2,1,2,1,1,1
+"Gabriel to Zacharias",1720682.2,0,0,0,0,2,1,0,1
+"Annunciation",1720857.8,0,0,0,2,0,1,2,2
+"Mary + Elizabeth",1720869.2,1,0,2,0,0,1,0,0
+"John the Baptist b",1720973.4,1,2,1,2,0,1,2,0
+"Jesus born",1721155.4,2,2,2,2,0,0,0,0
+"Jesus to priest",1721193.8,1,2,2,2,2,1,2,2
+"Wise Men Visit",1721207.4,2,2,1,2,2,1,2,1
+"Flight to Egypt",1721246.4,1,2,2,1,0,0,1,0
+"Return From Egypt",1721506,1,1,2,2,0,0,2,0
+"M Magdalene b",1722325.2,2,2,2,2,0,1,2,0
+"Jesus baptized",1731931.2,1,2,2,2,2,1,2,1
+"Prep. Ministry",1731971,1,0,2,0,0,1,1,0
+"Public Ministry",1732113.2,1,2,2,2,2,1,2,2
+"John the Baptist d",1732672.4,1,2,1,2,2,1,2,0
+"Feeds 5,000",1732855.2,2,0,2,0,0,1,2,1
+"Bread of Life",1732855.8,0,0,0,2,0,1,2,1
+"Transfiguration",1733023.2,2,1,1,2,2,1,2,1
+"Mary M. married",1733037.2,2,0,2,0,2,1,2,2
+"Jesus Anointed",1733198.8,1,0,0,0,0,1,2,1
+"Last Supper",1733203.4,0,0,0,1,0,0,1,2
+"Jesus Crucified",1733204.2,0,0,0,1,0,1,1,1
+"Spirit World",1733205,2,2,2,2,2,1,2,2
+"Resurrection",1733205.6,2,2,2,2,2,1,2,2
+"Ascension",1733245,2,0,2,0,0,1,2,0
+"Pentecost",1733254.8,0,0,0,2,2,1,2,2
+"Sarah b to M.M.",1733310.2,1,2,2,1,1,1,2,1
+"Nephite Easter",1733562.8,1,0,0,0,0,1,2,1
+"James of Z. d.",1737223.4,2,0,1,2,2,1,2,1
+"Joseph b to M.M.",1737405.2,2,2,2,2,2,1,0,2
+"Virgin Mary d",1738861.2,1,1,2,2,2,1,0,2
+"Mary Magdalene d",1744293.8,1,2,2,1,0,1,2,2
+"Jerusalem Siege",1745569,1,0,1,0,0,0,0,2
+"Peter d",1745686.4,1,2,1,2,0,1,2,2
+"Temple burned",1746841.8,2,2,1,0,0,1,2,2
+"Jerusalem Falls",1746869.6,1,0,0,0,0,1,1,2
+"John Huss Martyr",2238073.2,1,2,2,0,2,1,2,2
+"Joseph Smith Sr b",2368097.4,0,0,0,1,0,0,0,0
+"Lucy M Smith b",2369554,0,0,0,1,1,1,0,1
+"Sidney Rigdon b",2375989.8,1,2,2,0,0,1,2,0
+"Hyrum Smith b",2378535.8,0,0,0,1,0,1,0,1
+"Emma Hale b",2380148.2,0,0,0,2,1,1,1,0
+"Joseph Smith Jr b",2380679.4,0,0,0,2,1,1,0,0
+"Samuel Smith b",2381489.8,1,0,2,1,2,1,2,1
+"James 1:5",2385884.4,2,0,1,2,2,0,1,2
+"First Vision",2385885.8,0,0,0,0,2,1,2,2
+"Angel + Plates",2387160.8,0,0,0,2,0,0,0,0
+"Deliver Plates",2388621.6,0,0,0,2,2,1,2,0
+"116-Page Decision",2388888.4,0,0,0,2,0,1,1,1
+"Martin Confesses",2388911.8,1,0,1,1,1,0,1,0
+"D+C 4: Harvest Grain",2389133.8,1,0,2,0,2,1,2,2
+"3 Witnesses Announced",2389173.4,1,2,2,0,0,1,2,0
+"Scribe (Oliver)",2389185,2,1,2,2,0,0,2,0
+"Aaronic Priesthood",2389224,2,0,2,0,2,1,2,1
+"Peter, James, John",2389238.6,1,0,0,0,0,1,2,1
+"Three Witnesses",2389264,2,2,2,0,0,1,2,0
+"Plates Reburied",2389328.4,1,0,2,2,2,1,2,0
+"Book of Mormon r.",2389537,2,2,2,0,0,0,0,0
+"LDS Church b",2389549,1,0,2,0,2,1,2,0
+"Public Ministry b",2389553.8,0,0,0,2,2,1,2,2
+"High Priests",2389973,0,0,0,1,0,1,0,2
+"Joseph in Zion",2390030.8,1,2,2,0,0,0,2,0
+"Heralding Kingdom",2390453.4,1,0,0,2,1,0,0,0
+"Kingdom of God b",2390645,0,0,0,2,2,1,0,2
+"Patriarch o",2390901.2,1,2,2,1,0,1,2,0
+"12 Apostles chosen",2391324,1,0,0,1,0,1,2,1
+"Kirtland Temple ded.",2391730.8,0,0,0,0,0,1,2,1
+"Lord to Temple",2391737.8,0,0,0,2,2,1,2,2
+"Nauvoo Temple crnr",2393567,2,0,2,0,0,1,2,0
+"Joseph + Hyrum d",2394745,0,0,0,1,1,1,0,0
+"Enter S.L.Valley",2395867,2,0,1,0,2,1,1,2
+"Dedicate SL Temple",2412560,1,2,1,0,0,1,2,0
+"Joseph Smith III d",2420477,2,2,2,0,0,1,0,0
+"Millennial Easter",2452014.8,2,2,2,2,2,1,2,1
+"Locate Solomon Tem.",2454562.8,2,2,2,1,2,1,2,1
+"Seventieth Jubilee",2454927.4,2,2,2,0,2,1,2,1
+"Herald Kingdom",2458020,1,2,2,2,2,0,2,1
+"LDS Church Reborn",2458580,1,0,2,2,2,1,2,1

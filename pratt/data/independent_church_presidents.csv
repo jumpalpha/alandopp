@@ -1,0 +1,57 @@
+# Source: Wikipedia, "List of presidents of The Church of Jesus Christ of Latter-day Saints" (read 2026-12-09).
+# Chosen because the list was not picked by Pratt: every president's birth, ordination and death date.
+# Joseph Smith's "ordination" uses 6 Apr 1830 (de facto). Dallin H. Oaks is living, so he has 2 dates.
+name,event,date
+Joseph Smith,birth,1805-12-23
+Joseph Smith,ordination,1830-04-06
+Joseph Smith,death,1844-06-27
+Brigham Young,birth,1801-06-01
+Brigham Young,ordination,1847-12-27
+Brigham Young,death,1877-08-29
+John Taylor,birth,1808-11-01
+John Taylor,ordination,1880-10-10
+John Taylor,death,1887-07-25
+Wilford Woodruff,birth,1807-03-01
+Wilford Woodruff,ordination,1889-04-07
+Wilford Woodruff,death,1898-09-02
+Lorenzo Snow,birth,1814-04-03
+Lorenzo Snow,ordination,1898-09-13
+Lorenzo Snow,death,1901-10-10
+Joseph F. Smith,birth,1838-11-13
+Joseph F. Smith,ordination,1901-10-17
+Joseph F. Smith,death,1918-11-19
+Heber J. Grant,birth,1856-11-22
+Heber J. Grant,ordination,1918-11-23
+Heber J. Grant,death,1945-05-14
+George Albert Smith,birth,1870-04-04
+George Albert Smith,ordination,1945-05-21
+George Albert Smith,death,1951-04-04
+David O. McKay,birth,1873-09-08
+David O. McKay,ordination,1951-04-09
+David O. McKay,death,1970-01-18
+Joseph Fielding Smith,birth,1876-07-19
+Joseph Fielding Smith,ordination,1970-01-23
+Joseph Fielding Smith,death,1972-07-02
+Harold B. Lee,birth,1899-03-28
+Harold B. Lee,ordination,1972-07-07
+Harold B. Lee,death,1973-12-26
+Spencer W. Kimball,birth,1895-03-28
+Spencer W. Kimball,ordination,1973-12-30
+Spencer W. Kimball,death,1985-11-05
+Ezra Taft Benson,birth,1899-08-04
+Ezra Taft Benson,ordination,1985-11-10
+Ezra Taft Benson,death,1994-05-30
+Howard W. Hunter,birth,1907-11-14
+Howard W. Hunter,ordination,1994-06-05
+Howard W. Hunter,death,1995-03-03
+Gordon B. Hinckley,birth,1910-06-23
+Gordon B. Hinckley,ordination,1995-03-12
+Gordon B. Hinckley,death,2008-01-27
+Thomas S. Monson,birth,1927-08-21
+Thomas S. Monson,ordination,2008-02-03
+Thomas S. Monson,death,2018-01-02
+Russell M. Nelson,birth,1924-09-09
+Russell M. Nelson,ordination,2018-01-14
+Russell M. Nelson,death,2025-09-27
+Dallin H. Oaks,birth,1932-08-12
+Dallin H. Oaks,ordination,2025-10-14
