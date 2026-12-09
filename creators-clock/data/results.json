@@ -177,6 +177,33 @@
    "gap_days": 10919,
    "cycle": 10920,
    "note": "10920 = 30x364 = 42x260 = 65x168; Pratt counts either of two consecutive holy days as a match"
+  },
+  "T4": {
+   "chance": 0.07939911563389666,
+   "holy_days_per_year": 29.0,
+   "pres": {
+    "n": 53,
+    "hits": 4,
+    "rate": 0.07547169811320754,
+    "p_value": 0.615368281953446,
+    "holy_dates": [
+     "Joseph Smith birth 1805-12-23",
+     "Harold B. Lee birth 1899-03-28",
+     "Harold B. Lee death 1973-12-26",
+     "Dallin H. Oaks ordination 2025-10-14"
+    ]
+   },
+   "pratt_modern_std": {
+    "n": 38,
+    "hits": 10,
+    "rate": 0.2631578947368421,
+    "p_value": 0.0005899959072802224
+   },
+   "pratt_modern_his_ph": {
+    "n": 38,
+    "hits": 23,
+    "rate": 0.6052631578947368
+   }
   }
  },
  "base": {

@@ -1,6 +1,6 @@
-# /pratt/ — Sacred Calendars investigation
+# /creators-clock/ — The Creator's Clock, Tested
 
-Public page at https://alandopp.com/pratt/ testing John P. Pratt's (1945–2021) sacred calendar
+Public page at https://alandopp.com/creators-clock/ ("The Creator's Clock, Tested") testing the sacred calendar
 and constellation claims. Goal: keep testing until each question is settled
 (Holds up / Not supported), then the page no longer depends on johnpratt.com.
 
@@ -9,7 +9,7 @@ and constellation claims. Goal: keep testing until each question is settled
 - `data/pratt_chronology.csv` — his 240-date Religious Chronology with holy-day flags per calendar.
 - `data/independent_church_presidents.csv` — the independent test list.
 - `data/results.json` — written by the test script; the page reads it for the statistics.
-- `tests/run_tests.py` — reproduces every number on the page. Run from repo root: `python3 pratt/tests/run_tests.py`.
+- `tests/run_tests.py` — reproduces every number on the page. Run from repo root: `pip install convertdate` then `python3 creators-clock/tests/run_tests.py`.
 
 ## Each update
 1. Add or change a test in `tests/run_tests.py`, rerun it.
@@ -20,3 +20,7 @@ and constellation claims. Goal: keep testing until each question is settled
 - Calendar rules for Venus, Mercury, Hebrew (Perpetual), Enoch, Priest and the uniform calendars.
   They live in Java class files at johnpratt.com/items/calendar/calcalc/ (DateList.class and ~40 others).
 - Constellation data: items/astronomy/*.csv and the constellation articles.
+
+## Naming
+Keep the original author's name as a light attribution (one mention plus sources). Don't make him the subject or a headline.
+/pratt/ redirects here.

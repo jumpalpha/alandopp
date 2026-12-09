@@ -1,6 +1,6 @@
 """Reproducible tests of John P. Pratt's sacred-calendar claims.
 
-Run:  python3 pratt/tests/run_tests.py   (from the repo root)
+Run:  python3 creators-clock/tests/run_tests.py   (from the repo root)
 Writes pratt/data/results.json, which the /pratt/ page reads.
 """
 import csv, json, os
@@ -88,6 +88,36 @@ def main():
     by = {r["event"]: r for r in chron}
     gap = math.floor(by["Public Ministry"]["jd"] + .5) - math.floor(by["Jesus to priest"]["jd"] + .5)
     res["tests"]["T3"] = {"gap_days": gap, "cycle": 10920, "note": "10920 = 30x364 = 42x260 = 65x168; Pratt counts either of two consecutive holy days as a match"}
+
+    # T4: real (standard) Hebrew calendar holy days, same independent list.
+    # Uses the Hebrew calendar actually in use 1800-2025 (pip install convertdate), not Pratt's
+    # "Perpetual Hebrew" variant. Holy set: 14-21 Nisan, 6 Sivan, 1-2 & 10 & 15-22 Tishri,
+    # Hanukkah (8 days from 25 Kislev), Purim 14 Adar (Adar II in leap years). ~29 days a year.
+    from convertdate import hebrew
+    from datetime import timedelta
+    def heb_holy(d):
+        y, mo, dd = hebrew.from_gregorian(d.year, d.month, d.day)
+        if mo == 1 and 14 <= dd <= 21: return True
+        if mo == 3 and dd == 6: return True
+        if mo == 7 and (dd in (1, 2, 10) or 15 <= dd <= 22): return True
+        if mo == 9 and dd >= 25: return True
+        if mo == 10: return dd <= 8 - (hebrew.month_length(y, 9) - 24)
+        if mo == (13 if hebrew.leap(y) else 12) and dd == 14: return True
+        return False
+    d, n_days, h_days = date(1800, 1, 1), 0, 0
+    while d < date(2026, 1, 1):
+        n_days += 1; h_days += heb_holy(d); d += timedelta(1)
+    ph = h_days / n_days
+    ph_hits = [p for p in pres if heb_holy(date.fromisoformat(p["date"]))]
+    modern = groups["modern"]
+    mod_std = [r for r in modern if heb_holy(date.fromordinal(math.floor(r["jd"] + .5) - 1721425))]
+    res["tests"]["T4"] = {
+        "chance": ph, "holy_days_per_year": round(ph * 365.2425, 1),
+        "pres": {"n": len(pres), "hits": len(ph_hits), "rate": len(ph_hits)/len(pres), "p_value": binom_tail(len(pres), len(ph_hits), ph),
+                 "holy_dates": [f'{h["name"]} {h["event"]} {h["date"]}' for h in ph_hits]},
+        "pratt_modern_std": {"n": len(modern), "hits": len(mod_std), "rate": len(mod_std)/len(modern), "p_value": binom_tail(len(modern), len(mod_std), ph)},
+        "pratt_modern_his_ph": {"n": len(modern), "hits": t1["modern"]["PH"]["hits"], "rate": t1["modern"]["PH"]["rate"]},
+    }
 
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
