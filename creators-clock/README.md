@@ -17,7 +17,7 @@ and constellation claims. Goal: keep testing until each question is settled
 3. Summarize his work in our own words and link to Internet Archive copies; don't republish his articles.
 
 ## Still needed from johnpratt.com
-- Calendar rules for Venus, Mercury, Hebrew (Perpetual), Enoch, Priest and the uniform calendars.
+- Calendar rules for Mercury, Hebrew (Perpetual), Enoch, Priest and the uniform calendars. (Venus is rebuilt from the articles' published description in T9; the original program would let us check it exactly.)
   They live in Java class files at johnpratt.com/items/calendar/calcalc/ (DateList.class and ~40 others).
 - Constellation data: items/astronomy/*.csv and the constellation articles.
 

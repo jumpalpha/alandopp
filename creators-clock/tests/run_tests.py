@@ -213,6 +213,102 @@ def main():
     t8["any_fit_as_close_as_mars"] = 1 - math.prod((1 - 0.12/u) ** len(periods) for u in (7, 13, 20, 260))
     res["tests"]["T8"] = t8
 
+    # T9: Venus calendar, rebuilt from the theory's published description (our own code).
+    # Rules, as described in the original articles (2010, 2013, 2021; see the page's sources):
+    #  - a cycle of nine phases: Creation 39, Quickening 52, Birth 91, Adult 78, Prime 91,
+    #    Death 13, Resurrection 78, Fulness 130, Lord 13 = 585 days; every phase starts on
+    #    day 1 of the 13-day count (trecena), so cycles run on the Sacred Round.
+    #  - about once every 12 cycles one trecena is dropped (a 572-day cycle) somewhere before
+    #    1 Resurrection, so the average stays at Venus's 583.92166-day synodic period.
+    #  - holy days: the last day of each phase ("0 X") and the first day of the next ("1 X"):
+    #    18 per cycle.
+    # The articles don't say exactly which cycle drops a trecena. We model it as the calendar
+    # tracking the mean Venus cycle to the nearest trecena, with an offset s, and keep every s
+    # (and every choice of shortened phase) that reproduces all five published modern anchors.
+    VP = 583.92166
+    VLEN = [39, 52, 91, 78, 91, 13, 78, 130, 13]
+    VNAME = ["Creation", "Quickening", "Birth", "Adult", "Prime", "Death", "Resurrection", "Fulness", "Lord"]
+    VC0 = jdn_greg("1829-06-25") - 91          # 1 Creation of the cycle holding the 1829 anchor
+    def ven_starts(s):
+        return {k: VC0 + 13 * (math.floor((k * VP + s) / 13) - math.floor(s / 13)) for k in range(-30, 160)}
+    def ven_day(x, s, drop, _cache={}):
+        key = (s, drop)
+        if key not in _cache:
+            st = ven_starts(s); lab = {}
+            for k in range(-30, 159):
+                a, b = st[k], st[k + 1]
+                lens = VLEN[:]
+                if b - a == 572: lens[drop] -= 13
+                p = a
+                for i, l in enumerate(lens):
+                    lab[p] = "1 " + VNAME[i]; lab[p - 1] = "0 " + VNAME[i]; p += l
+            _cache[key] = lab
+        return _cache[key].get(x)
+    v_anchors = [("1829-06-25", "1 Birth"), ("1830-03-25", "1 Resurrection"), ("1833-12-18", "0 Lord"),
+                 ("2014-08-19", "0 Lord"), ("2021-04-29", "1 Birth")]
+    models = [(s10 / 10, dr) for dr in range(5) for s10 in range(130)
+              if all(ven_day(jdn_greg(a), s10 / 10, dr) == v for a, v in v_anchors)]
+    s_vals = sorted({s for s, _ in models})
+    s_mid = s_vals[len(s_vals) // 2]          # a representative model; the spread over all is reported
+    vholy = lambda x, s=None, dr=0: ven_day(x, s_mid if s is None else s, dr) is not None
+    # Chance: share of days that are Venus holy days, 1800-2025.
+    lo, hi = jdn_greg("1800-01-01"), jdn_greg("2026-01-01")
+    pv = sum(vholy(x) for x in range(lo, hi)) / (hi - lo)
+    # Validation: does the rebuild agree with the theory's own Venus column on post-1800 dates?
+    agree, miss = 0, []
+    for r in modern:
+        x = math.floor(r["jd"] + .5)
+        if vholy(x) == (r["Ven"] > 0): agree += 1
+        else: miss.append({"event": r["event"], "date": date.fromordinal(x - 1721425).isoformat(),
+                           "his_flag": r["Ven"], "ours": ven_day(x, s_mid, 0)})
+    def vhits(lst):
+        return [d for d in lst if vholy(jdn_greg(d))]
+    pres_d = [p_["date"] for p_ in pres]; temp_d = [t_["date"] for t_ in temples]
+    vp_hits, vt_hits = vhits(pres_d), vhits(temp_d)
+    # Robustness: hit counts under every model that fits the anchors.
+    spread = sorted({(sum(vholy(jdn_greg(d), s, dr) for d in pres_d), sum(vholy(jdn_greg(d), s, dr) for d in temp_d))
+                     for s, dr in models})
+    # Second method: slide each whole list by every offset in +-3 years and count hits (keeps the
+    # lists' own weekday/season structure; asks how unusual the real alignment is).
+    def slide(lst):
+        js = [jdn_greg(d) for d in lst]
+        real = sum(vholy(x) for x in js)
+        counts = [sum(vholy(x + o) for x in js) for o in range(-1095, 1096) if o != 0]
+        return {"real": real, "mean_shifted": sum(counts) / len(counts),
+                "share_shifted_ge_real": sum(c >= real for c in counts) / len(counts)}
+    # Venus holy days are always trecena day 13 or 1, so they sit inside Sacred Round holy days.
+    on_1_13 = sum(1 for x in range(lo, hi) if (1 + (x - 7) % 13) in (1, 13))
+    p_given_sr = sum(vholy(x) for x in range(lo, hi)) / on_1_13
+    mod_1_13 = [r for r in modern if (1 + (math.floor(r["jd"] + .5) - 7) % 13) in (1, 13)]
+    nall = len(pres_d) + len(temp_d); kall = len(vp_hits) + len(vt_hits)
+    res["tests"]["T9"] = {
+        "rules_source": "Rebuilt from the published phase table and intercalation description; not the original program.",
+        "models_fitting_all_5_anchors": len(models), "s_range": [min(s_vals), max(s_vals)],
+        "anchors": v_anchors,
+        "chance": pv, "holy_days_per_cycle": round(pv * VP, 1),
+        "validation_modern": {"agree": agree, "n": len(modern),
+                              "his_hits": sum(1 for r in modern if r["Ven"] > 0),
+                              "our_hits": sum(1 for r in modern if vholy(math.floor(r["jd"] + .5))),
+                              "mismatches": miss},
+        "pratt_modern": {"n": len(modern), "hits": t1["modern"]["Ven"]["hits"], "rate": t1["modern"]["Ven"]["rate"],
+                         "p_value": binom_tail(len(modern), t1["modern"]["Ven"]["hits"], pv)},
+        "pres": {"n": len(pres_d), "hits": len(vp_hits), "rate": len(vp_hits) / len(pres_d),
+                 "p_value": binom_tail(len(pres_d), len(vp_hits), pv),
+                 "holy_dates": [f'{p_["name"]} {p_["event"]} {p_["date"]} = {ven_day(jdn_greg(p_["date"]), s_mid, 0)}'
+                                for p_ in pres if p_["date"] in vp_hits]},
+        "temples": {"n": len(temp_d), "hits": len(vt_hits), "rate": len(vt_hits) / len(temp_d),
+                    "p_value": binom_tail(len(temp_d), len(vt_hits), pv),
+                    "holy_dates": [f'{t_["temple"]} {t_["date"]} = {ven_day(jdn_greg(t_["date"]), s_mid, 0)}'
+                                   for t_ in temples if t_["date"] in vt_hits]},
+        "combined": {"n": nall, "hits": kall, "rate": kall / nall, "p_value": binom_tail(nall, kall, pv)},
+        "hits_range_all_models": {"pres": [min(a for a, _ in spread), max(a for a, _ in spread)],
+                                  "temples": [min(b for _, b in spread), max(b for _, b in spread)]},
+        "slide_test": {"pres": slide(pres_d), "temples": slide(temp_d)},
+        "chance_given_trecena_1_or_13": p_given_sr,
+        "pratt_modern_on_trecena_1_or_13": {"n": len(mod_1_13),
+                                            "venus_hits": sum(1 for r in mod_1_13 if r["Ven"] > 0)},
+    }
+
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res["tests"].items() if k != "T1"}, indent=1))

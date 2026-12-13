@@ -94,7 +94,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="mono">An open investigation · started 9 Dec 2026 · <span id="updated">updated 9 Dec 2026</span></span>
+  <span class="mono">An open investigation · started 9 Dec 2026 · <span id="updated">updated 13 Dec 2026</span></span>
   <h1>The Creator's Clock<small>Tested, one claim at a time</small></h1>
   <p class="lede">Do the sun, moon, planets and stars keep a set of sacred calendars, with key events in scripture and Church history falling on their holy days? It's a striking idea. This page lays out the claims, tests them one at a time, and shows the numbers. Nothing here is settled until the evidence settles it.</p>
 </div></header>
@@ -129,7 +129,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
     <div class="q"><span class="pill no">Not supported</span><h3>Is the "one day in thirty years" alignment evidence?</h3><p>The two dates are 10,919 days apart, one day off a cycle (10,920 days) where those three calendars always realign, and the theory counts either of two neighboring holy days as a match.</p></div>
     <div class="q"><span class="pill part">Mixed</span><h3>Were the dates fixed before the calendars were checked?</h3><p>Some were. But the more freedom there was in picking a date, the more often it hits: independent list 21%, documented dates 52%, chosen dates 70%, ancient 79%, dates set by the theory's own circle 100% (Sacred Round). All three documented dates the chronology moved by a day were moved onto a holy day.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Do Hebrew holy days pick out real events better than chance?</h3><p>Using the Hebrew calendar actually in use since 1800: Church presidents' dates <span data-t4="pres">4 of 53 (8%)</span>, temple dedications 21 of 231 (9%). Chance is <span data-t4="chance">8%</span>.</p></div>
-    <div class="q"><span class="pill open">Not tested</span><h3>Venus calendar: better than chance on an independent list?</h3><p>The exact Venus rules exist only in compiled Java files on the original site, and those files were never saved by the Internet Archive. Set aside for now; every other fair test came out at chance.</p></div>
+    <div class="q"><span class="pill no">Not supported</span><h3>Venus calendar: better than chance on an independent list?</h3><p>Rebuilt from its published rules: Church presidents' dates 1 of 53 (2%), temple dedications 8 of 231 (3.5%). Chance is 3.1%. The theory's own modern dates hit 32%.</p></div>
     <div class="q"><span class="pill ok">Holds up</span><h3>Is the astronomy right?</h3><p>Two key sky claims check out: the full moon rose partly eclipsed over Jerusalem the evening of the Crucifixion, and Venus was a brilliant morning star on Easter Sunday AD 33. (Venus had first reappeared about 8–10 days earlier.)</p></div>
     <div class="q"><span class="pill part">Mixed</span><h3>Were these calendars used in the ancient world?</h3><p>The 260-day count, the Hebrew calendar, the 364-day calendar of Enoch and Jubilees, the priestly courses and the Maya Venus cycle are real. Their holy-day lists, leap rules and several whole calendars (Mercury, Star, the "uniform" set) are modern. The theory's 260-day count even runs one day off the count Maya daykeepers keep today.</p></div>
     <div class="q"><span class="pill no">Not supported</span><h3>Are the planets' periods unusually well matched?</h3><p>Overall, no better than random periods (odds 11% for 13-day units, 74% for weeks). One striking fit: Mars returns every 779.94 days, almost exactly 3 × 260. A fit that close somewhere among 7 planets happens about 1 time in 5 by chance.</p></div>
@@ -226,6 +226,25 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   </table></div>
   <p>Both are within normal chance. Across both independent lists (284 dates), the Sacred Round hit rate is 25% against 23% expected.</p>
 
+  <h3>The Venus calendar, rebuilt from its published rules</h3>
+  <p>The original program that computes the Venus calendar was never saved, but the articles describe how it works, so I rebuilt it in my own code. Each cycle has nine "phases" named for stages of life (Creation, Quickening, Birth, Adult, Prime, Death, Resurrection, Fulness, Lord) adding up to 585 days. Every phase starts on day 1 of the 13-day count, so the Venus calendar runs on the Sacred Round. About once every twelve cycles a 13-day block is dropped, so on average the calendar keeps pace with the real Venus (583.92 days from one appearance to the next). The holy days are the last day of each phase and the first day of the next: 18 per cycle, so a random day has a <strong>3.1%</strong> chance of being one.</p>
+  <p>The articles don't say exactly which cycles drop a block, so I tried every drop pattern that keeps the calendar in step with Venus. Then I kept the 110 versions that reproduce all five modern dates the articles label (25 Jun 1829 = 1 Birth, 25 Mar 1830 = 1 Resurrection, 18 Dec 1833 = 0 Lord, 19 Aug 2014 = 0 Lord, 29 Apr 2021 = 1 Birth).</p>
+  <p><strong>Checks on the rebuild.</strong> It agrees with the theory's own Venus markings on 35 of its 38 modern-era dates. It never marks a date holy that the theory doesn't, and it misses three that the theory marks (each on day 1 or 13 of the 13-day count, but mid-phase, perhaps from a later revision). It also stays locked to the sky: all 140 times Venus passed between Earth and Sun from 1800 to 2025 fall within 11 days before to 6 days after the start of its "Death" phase, with no drift.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>List</th><th class="n">On a Venus holy day</th><th class="n">Chance</th><th class="n">Odds by luck</th></tr></thead>
+    <tbody>
+      <tr><td>Church presidents' 53 dates</td><td class="n">1 of 53 (2%)</td><td class="n">3.1%</td><td class="n">81%</td></tr>
+      <tr><td>Temple dedications (231)</td><td class="n">8 of 231 (3.5%)</td><td class="n">3.1%</td><td class="n">42%</td></tr>
+      <tr><td>Both independent lists (284)</td><td class="n">9 of 284 (3.2%)</td><td class="n">3.1%</td><td class="n">51%</td></tr>
+      <tr><td>The theory's own 38 modern-era dates (its own markings)</td><td class="n">12 of 38 (32%)</td><td class="n">3.1%</td><td class="n">1 in 1 billion</td></tr>
+    </tbody>
+  </table></div>
+  <p>The independent lists are right at chance, under every one of the 110 versions of the rebuild (1 hit for the presidents and 7 or 8 for the temples in all of them). A second method agrees. I slid each whole list forward and back by every day up to three years and counted hits. The real dates do no better than the shifted ones (the shifted presidents' list averages 1.6 hits and the shifted temple list 7.1).</p>
+  <p>Part of the theory's 32% is built in. Venus holy days always fall on day 13 or day 1 of the 13-day count, which are also Sacred Round holy days. A date already picked to be a Sacred Round holy day is about seven times more likely than a random day to be a Venus holy day too, roughly 20% instead of 3%. Even so, 12 of the theory's 22 modern dates that fall on day 1 or 13 are Venus holy (55%), well above that 20%. Its list is chosen with Venus in mind, and dates picked by anyone else aren't.</p>
+  <p>The calendar's rules also changed over time. In the 2010 article Jesus' birth falls on "1 Creation" in a cycle of eight phases. In the 2013 revision, with nine phases, the same date is "1 Lord." The articles say the leap pattern was "still under investigation" and later chose it to fit "over 100 known holy dates." A calendar tuned that way will fit the dates it was tuned on. The independent lists are the fair check, and they come out at chance.</p>
+  <div class="callout">Conclusion: the Venus calendar, rebuilt from its published rules, does no better than chance at picking out important events. That matches every other calendar tested here.</div>
+  <p style="color:var(--muted);font-size:15px">Limits: this is a rebuild from the articles, not the original program, which is lost. It is checked for the years 1800–2025 only, the span of both independent lists. Before then the articles describe a more complex leap pattern that I haven't rebuilt.</p>
+
   <h3>Are the planets' periods a designed clock?</h3>
   <p>The theory says orbital periods were tuned to fit its calendar units, especially the 13-day count. Using the planets' synodic periods (the time between repeat appearances from Earth) from NASA, here's how far each sits from the nearest multiple of 13 days:</p>
   <div class="tbl"><table>
@@ -268,7 +287,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <p>The arithmetic: 10,920 days is exactly 30 × 364, 42 × 260 and 65 × 168, the cycle lengths of those three calendars. Any two dates 10,920 days apart line up on all three. The two dates used are 10,919 days apart, and the theory counts either of two neighboring holy days as a match. So the alignment follows from the gap, and the gap comes from the birth year and ministry year that were chosen.</p>
 
   <details><summary>Method and limits</summary>
-    <p>Only the Sacred Round is tested exactly so far, because its rule is in plain JavaScript on the original site (holy days are days 1, 7 and 13 of each 13-day count). The other calendars run in a Java program; their "chance" figures above use the theory's own published holy-day counts. Mercury, Priest and the "uniform" calendars don't have chance figures yet.</p>
+    <p>The Sacred Round is tested exactly, because its rule is in plain JavaScript on the original site (holy days are days 1, 7 and 13 of each 13-day count). The Venus calendar is rebuilt from the rules described in the articles and checked against the theory's own markings (see above). The other calendars run in a Java program; their "chance" figures above use the theory's own published holy-day counts. Mercury, Priest and the "uniform" calendars don't have chance figures yet.</p>
     <p>Church president dates are from Wikipedia's list of presidents. Time of day is ignored; the theory's sacred day begins at 6 p.m., so a few dates could shift by a day.</p>
     <p>These tests ask whether the calendars are <em>evidence</em> for the published dates. They don't test anyone's faith.</p>
     <p>Everything is reproducible: the data and the test script are in this site's <a href="https://github.com/jumpalpha/alandopp/tree/main/creators-clock">public repository</a>.</p>
@@ -278,14 +297,15 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
 <section id="next"><div class="wrap col">
   <span class="mono">04 · Status</span>
   <h2>Where this stands</h2>
-  <p>Every question that can be tested from public sources has been. The astronomy and the calendar arithmetic hold up. Every fair test of whether the holy days pick out real events came out at chance; the high match rates appear only where dates, events or calendar rules could be chosen.</p>
-  <p>One test is set aside: the Venus calendar, whose exact rules aren't preserved anywhere outside the original site. If they're recovered, it's next.</p>
+  <p>Every question on the scoreboard has now been tested. The astronomy and the calendar arithmetic hold up. Every fair test of whether the holy days pick out real events came out at chance, on the Sacred Round, the Hebrew calendar and the Venus calendar. The high match rates appear only where dates, events or calendar rules could be chosen.</p>
+  <p>Still untested: the Mercury, Priest and "uniform" calendars, whose rules aren't described fully enough outside the lost program to rebuild. If the original program files turn up, the Venus rebuild can also be checked line by line.</p>
 </div></section>
 
 <section id="log"><div class="wrap col">
   <span class="mono">05 · Lab notebook</span>
   <h2>Log</h2>
   <ol class="log">
+    <li><time datetime="2026-12-13">13 Dec 2026</time><div>Venus calendar test (T9): rebuilt the calendar from its published phase table and leap description. The rebuild matches all 5 labeled modern dates and agrees with the theory's own Venus markings on 35 of 38 modern dates. Independent lists: Church presidents 1 of 53, temples 8 of 231, together 3.2% against 3.1% chance (odds 51%). A slide test agrees. Scoreboard: Venus moved from Open to Not supported.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Checked the Internet Archive for the original Java calendar files: only the program's front end was saved, not the calendar rules. Venus calendar test set aside as "not tested." All other questions settled.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Rechecked the two unconfirmed "chosen" dates: both were dated by the theory itself (one from sky symbolism), so they stay "chosen." Only the Venus calendar test remains open, waiting on the archived rules.</div></li>
     <li><time datetime="2026-12-09">9 Dec 2026</time><div>Temple dedications (231): Sacred Round 26% vs 23%, Hebrew 9% vs 8%, both chance. Planet periods vs calendar units: no better than random overall (Mars 780-day match noted). Mapped which calendar parts are ancient vs modern; the theory's 260-day count runs one day off the living Maya count. Traced the constellation readings to 19th-century sources.</div></li>
@@ -303,6 +323,7 @@ footer{padding:28px 0 44px;color:var(--muted);font-size:14px}
   <ul class="src">
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/meridian/2014/ten_calendars.html">"Ten Sacred Calendars Testify of Christ"</a>, Meridian Magazine, 19 Aug 2014.</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/meridian/2014/celebrate_life.html">"Celebrating Life on Twenty Holy Days"</a>, 18 Feb 2014.</li>
+    <li>Venus calendar rules: <a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/meridian/2010/venus.html">"Venus Testifies of Christ"</a> (2010), <a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/meridian/2013/venus_patterns.html">"Venus Calendar Patterns Testify of Scriptures"</a> (2013) and <a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/2021/venus_cal_design.html">"Witness of Venus Calendar Design"</a> (2021).</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/docs/lds/dates.html">"Religious Chronology"</a> (the 240-date table used here).</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/items/calendar/index.html">Calendars and Chronology index</a> and <a href="https://web.archive.org/web/2026/https://johnpratt.com/items/astronomy/index.html">Astronomy index</a>.</li>
     <li><a href="https://web.archive.org/web/2026/https://johnpratt.com/date_conv.js">Sacred Round converter code</a> (the exact holy-day rule).</li>
