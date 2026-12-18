@@ -4,14 +4,14 @@ const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const TODAY=ds(new Date());
 const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
-const fmt=(s,o)=>pd(s).toLocaleDateString('en-US',o||{month:'short',day:'numeric'});
+const fmt=(s,o)=>{const d=pd(String(s??''));return isNaN(d)?'':d.toLocaleDateString('en-US',o||{month:'short',day:'numeric'})};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const $=s=>document.querySelector(s);
 
 const GROUPS={Sprints:'#5577cc','400m':'#b5122f',Hurdles:'#b3c3ef',Distance:'#c9ced6',Jumps:'#8b9098',Throws:'#6b7280','Pole Vault':'#e6e8ec'};
 const LEVELS={V:'Varsity',JV:'JV',FS:'Frosh-Soph'};
-const SEASON={start:'2027-02-26',first:'2027-03-10',district:'2027-05-15',state:'2027-05-21',stateEnd:'2027-05-22'};
+const SEASON={start:'2027-02-26',first:'2027-03-10',district:'2027-05-13',state:'2027-05-21',stateEnd:'2027-05-22'};
 const run=[['100','100 m'],['200','200 m'],['400','400 m'],['800','800 m'],['1600','1600 m'],['3200','3200 m']].map(e=>[...e,'Running']);
 const relay=m=>[['4x100','4x100 relay'],['4x200','4x200 relay'],['4x400','4x400 relay'],['4x800',m]].map(e=>[...e,'Relays']);
 const field=[['SP','Shot put'],['DT','Discus'],['JT','Javelin'],['HJ','High jump'],['LJ','Long jump'],['TJ','Triple jump'],['PV','Pole vault']].map(e=>[...e,'Field']);
@@ -57,7 +57,7 @@ function sample(){
 
 /* ---------- season training plan: Feed the Cats style (S speed, X X-factor, L lactate, M meet, R recovery) ---------- */
 const WK0='2027-02-22',NWK=13;
-const PHASES=[[1,3,'Build','#4b4f57'],[4,7,'Develop','#8b9098'],[8,11,'Compete','#3a5bb5'],[12,13,'Peak','#1a2a5c']];
+const PHASES=[[1,3,'Build','#4b4f57'],[4,7,'Develop','#656b75'],[8,11,'Compete','#3a5bb5'],[12,13,'Peak','#1a2a5c']];
 const phaseOf=n=>PHASES.find(p=>n>=p[0]&&n<=p[1]);
 const wkStart=n=>add(WK0,7*(n-1));
 const UNITS=['m','throws','jumps','reps','min'];
@@ -159,34 +159,62 @@ const RECORDS={M:{},F:{}};
 const KEY='trTrack.v1';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const API=((window.TR_CONFIG||{}).API_URL||'').trim();
+const API=((window.TR_CONFIG||{}).API_URL||'').trim(),LIVE=KEY+'.live',PEND=KEY+'.pending';
+/* this device's copy. Photos and rankings are left out: they are big enough to fill the phone's storage and block saving */
+function keepLive(){const t=JSON.stringify({...S,photos:[],rankings:null,gr:{},anetAt:''}),put=()=>localStorage.setItem(LIVE,t);
+  try{put()}catch(e){try{localStorage.removeItem('trAthnet2');put()}catch(x){}}}
 const COACH_ONLY=['entries','roll','papers','signups'];
 /* athletic.net sends relay names joined with <BR> */
 const clean=o=>o==null?o:JSON.parse(JSON.stringify(o).replace(/\s*<br\s*\/?>\s*/gi,', '));
 const SYNC=['athletes','meets','posts','practices','coaches','spotlight','training','records','entries','roll','papers','signups'];
 let PIN='';try{PIN=localStorage.getItem('trCoachPin')||''}catch(e){}
 let COACH=!API,synced={};
-function blank(){return {athletes:[],meets:[],entries:{},posts:[],practices:[],coaches:[{id:uid(),name:'Head coach (to be named)',role:'Head coach',groups:'Whole team',bio:'Thunder Ridge Titans Track and Field.'}],spotlight:{quote:'Welcome to the season. Show up, work hard, cheer loud.',by:'Titans coaching staff',week:'This week'},training:genTraining([]),records:JSON.parse(JSON.stringify(RECORDS)),roll:{},papers:{},signups:{},photos:[],gr:{},rankings:null,athnet:{}}}
-if(API){const c=(()=>{try{return JSON.parse(localStorage.getItem(KEY+'.live'))}catch(e){return null}})();S=c||blank()}
+function blank(){return {athletes:[],meets:[],entries:{},posts:[],practices:[],coaches:[{id:'c1',name:'Matt Lassen',role:'Head coach',groups:'Whole team',bio:''},{id:'c2',name:'Nathan Williams',role:'Head coach',groups:'Whole team',bio:''},{id:'c3',name:'Alan Dopp',role:'Track coach',groups:'Whole team',bio:''}],spotlight:{quote:'Welcome to the season. Show up, work hard, cheer loud.',by:'Titans coaching staff',week:'This week'},training:genTraining([]),records:JSON.parse(JSON.stringify(RECORDS)),roll:{},papers:{},signups:{},photos:[],gr:{},rankings:null,athnet:{}}}
+if(API){const c=(()=>{try{return JSON.parse(localStorage.getItem(LIVE))}catch(e){return null}})();S=c||blank();
+  /* a signed-in coach can keep working from the saved copy with no signal; unsent edits are merged once the server answers */
+  if(c&&c.coachCopy&&PIN){COACH=true;const p=readPend()||{};SYNC.forEach(k=>{if(k in p)S[k]=p[k].mine;synced[k]=JSON.stringify(k in p?p[k].base:S[k])})}
+  else COACH_ONLY.forEach(k=>{S[k]=blank()[k]})}
 else if(!S||!S.athletes)S=sample();
 const setSync=t=>{const el=$('#sync');if(el){el.textContent=t;if(/✓/.test(t))setTimeout(()=>{if(el.textContent==t)el.textContent=''},2000)}};
-const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json());
+const limit=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; /* a dead connection must not hang saving forever */
+const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:limit(b.action=='photo'?120000:60000)}).then(r=>r.json());
 function applyLive(j){j.records=clean(j.records);if(j.gr)j.gr=clean(j.gr);if(j.rankings)j.rankings=clean(j.rankings);const b=blank();SYNC.forEach(k=>{S[k]=k in j?j[k]:(S[k]||b[k])});if(!j.training&&!S.training.length)S.training=genTraining(S.meets);
-  if(!j.coach)COACH_ONLY.forEach(k=>{S[k]=b[k]}); /* logging out must clear coach-only data from this device */S.photos=j.photos||[];S.athnet=j.athnet||{};if((S.athnet.pulledAt||'')!=(S.anetAt||'')){S.gr=j.gr||{};S.rankings=j.rankings||null;S.anetAt=''}S.teamCode=j.teamCode||'';SYNC.forEach(k=>synced[k]=JSON.stringify(S[k]))}
-async function pull(){if(!API)return;setSync('Loading…');
-  try{const j=PIN?await post({action:'load',pin:PIN}):await fetch(API).then(r=>r.json());
-    if(PIN&&!j.ok){PIN='';try{localStorage.removeItem('trCoachPin')}catch(e){};return pull()}
-    COACH=!!j.coach;const pend=COACH?readPend():null;applyLive(j);
-    if(pend){Object.entries(pend).forEach(([k,p])=>{if(SYNC.includes(k))S[k]=merge3(p.base,p.mine,j[k])});push()}try{localStorage.setItem(KEY+'.live',JSON.stringify(S))}catch(e){}setSync('');roleUI();render();drawTrack()}
+  if(!j.coach)COACH_ONLY.forEach(k=>{S[k]=b[k]}); /* logging out must clear coach-only data from this device */S.photos=j.photos||[];S.athnet=j.athnet||{};if((S.athnet.pulledAt||'')!=(S.anetAt||'')){S.gr=j.gr||{};S.rankings=j.rankings||null;S.anetAt=''}S.teamCode=j.teamCode||'';SYNC.forEach(k=>synced[k]=JSON.stringify(S[k]));S.coachCopy=!!j.coach}
+let pulledAt=0;
+async function pull(){if(!API)return;setSync('Loading…');const pin=PIN,was=COACH;
+  try{const j=pin?await post({action:'load',pin}):await fetch(API,{signal:limit(60000)}).then(r=>r.json());
+    if(PIN!==pin)return; /* signed in or out while this was loading: that pull has the right data */
+    if(pin&&!j.ok){const c=await post({action:'check',pin});if(PIN!==pin)return;if(c.ok||!('ok' in c))throw Error(j.error||'server busy');
+      if(COACH)keepPend();const left=!!readPend();PIN='';COACH=false;try{localStorage.removeItem('trCoachPin')}catch(e){}hideCoachData();roleUI();render();await pull();
+      setSync('Coach PIN is no longer right. Sign in again.'+(left?' Your unsent changes are kept.':''));return}
+    if(COACH&&j.coach){j.records=clean(j.records);reconcile(j)}watch={};if(COACH)keepPend();COACH=!!j.coach;const pend=COACH?readPend():null;applyLive(j);pulledAt=Date.now();
+    if(pend){Object.entries(pend).forEach(([k,p])=>{if(SYNC.includes(k))S[k]=merge3(p.base,p.mine,j[k])});keepPend();push()}keepLive();setSync('');roleUI();was==COACH?softRender():render();drawTrack()}
   catch(e){setSync('Offline: showing the last saved copy')}}
+/* signing out must leave nothing coach-only on this device */
+function hideCoachData(){const b=blank();COACH_ONLY.forEach(k=>{S[k]=b[k];synced[k]=JSON.stringify(b[k])});S.teamCode='';S.coachCopy=false;S.photos=(S.photos||[]).filter(p=>p.st=='ok');keepLive()}
+/* new data arrived by itself: redraw, but never under someone's fingers, and keep anything typed but not sent */
+let softT;
+const busy=()=>{const a=document.activeElement;return !!(a&&view.contains(a)&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||a.tagName=='INPUT'&&!/^(checkbox|radio|button|submit|file)$/.test(a.type)))};
+function softRender(){clearTimeout(softT);if(busy()){softT=setTimeout(softRender,400);return}
+  readDraft();const f=document.activeElement,fid=f&&view.contains(f)&&f.id,sum=d=>(d.querySelector('summary')||{}).textContent,open=[...view.querySelectorAll('details[open]')].map(sum);
+  const kept=[...view.querySelectorAll('input[id],textarea[id],select[id]')].filter(e=>e.type=='file'?e.files.length:/^(checkbox|radio)$/.test(e.type)?e.checked!=e.defaultChecked:e.tagName=='SELECT'?[...e.options].some(o=>o.selected!=o.defaultSelected)&&e.form:e.value!=e.defaultValue);
+  render();
+  view.querySelectorAll('details').forEach(d=>{if(open.includes(sum(d)))d.open=true});
+  kept.forEach(o=>{const n=document.getElementById(o.id);if(!n||!view.contains(n)||n.tagName!=o.tagName)return;if(o.type=='file')n.files=o.files;else if(/^(checkbox|radio)$/.test(o.type))n.checked=o.checked;else if(!n.readOnly)n.value=o.value});
+  if(fid&&document.activeElement==document.body){const n=document.getElementById(fid);if(n)n.focus({preventScroll:true})}}
 /* ---------- saving: merge with what other coaches saved, and keep unsent edits through bad signal ---------- */
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const isObj=v=>v&&typeof v=='object'&&!Array.isArray(v);
+const EVK=new Set([...EVENTS.M,...EVENTS.F].map(e=>e[0])),evList=v=>Array.isArray(v)&&v.length>0&&v.every(x=>EVK.has(x));
 const idList=v=>Array.isArray(v)&&v.every(x=>isObj(x)&&'id' in x);
 /* three-way merge: base = last copy both sides agreed on, mine = this device, theirs = the Sheet now */
 function merge3(base,mine,theirs){
   if(theirs===undefined||same(theirs,base)||same(mine,theirs))return mine;
   if(same(mine,base))return theirs;
+  /* an athlete sent a sign-up again while a coach was reviewing the old one: the newer one wins whole, so it gets reviewed */
+  if(isObj(mine)&&isObj(theirs)&&mine.at&&theirs.at&&'ev' in mine&&'ev' in theirs&&mine.at!=theirs.at)return mine.at>theirs.at?mine:theirs;
+  /* two coaches changed one athlete's events: keep both sets of adds and removes */
+  if(evList(mine)&&evList(theirs)&&(base==null||evList(base))){const b=base||[];return [...theirs.filter(k=>!b.includes(k)||mine.includes(k)),...mine.filter(k=>!b.includes(k)&&!theirs.includes(k))]}
   if(idList(mine)&&idList(theirs)&&(idList(base)||base==null)){
     const m=l=>new Map((l||[]).map(x=>[String(x.id),x])),B=m(base),M=m(mine),T=m(theirs),out=[];
     mine.forEach(x=>{const k=String(x.id);if(T.has(k))out.push(merge3(B.get(k),x,T.get(k)));else if(!B.has(k)||!same(B.get(k),x))out.push(x)});
@@ -197,33 +225,43 @@ function merge3(base,mine,theirs){
       if(im&&it)v=merge3(b[k],mine[k],theirs[k]);else if(im)v=ib&&same(b[k],mine[k])?undefined:mine[k];else v=ib&&same(b[k],theirs[k])?undefined:theirs[k];
       if(v!==undefined)o[k]=v});return o}
   return mine}
-const PEND=KEY+'.pending';
 const changed=()=>SYNC.filter(k=>JSON.stringify(S[k])!==synced[k]);
-const readPend=()=>{try{return JSON.parse(localStorage.getItem(PEND)||'null')}catch(e){return null}};
+function readPend(){try{return JSON.parse(localStorage.getItem(PEND)||'null')}catch(e){return null}}
 function keepPend(){if(!API||!COACH)return;const p={};changed().forEach(k=>p[k]={base:synced[k]?JSON.parse(synced[k]):null,mine:S[k]});
-  try{Object.keys(p).length?localStorage.setItem(PEND,JSON.stringify(p)):localStorage.removeItem(PEND)}catch(e){}}
+  const t=JSON.stringify(p),put=()=>Object.keys(p).length?localStorage.setItem(PEND,t):localStorage.removeItem(PEND);
+  try{put()}catch(e){try{localStorage.removeItem('trAthnet2');localStorage.removeItem(LIVE);put()}catch(x){setSync('This device is out of storage. Keep this page open until it says Saved.')}}}
+/* two coaches saving in the same few seconds can overwrite each other, because the server keeps whichever arrives last.
+   So every save is looked at again a moment later, and anything of ours that went missing is put back (on a true conflict, theirs stays). */
+let watch={},checkT,tries=0;
+function reconcile(now){Object.entries(watch).forEach(([k,w])=>{if(!(k in now)||tries>2)return;const want=merge3(w.base,now[k],w.mine);if(same(want,now[k]))return;
+    S[k]=merge3(JSON.parse(synced[k]),S[k],want);synced[k]=JSON.stringify(now[k])});watch={}}
+async function verify(){if(!COACH||pushing||!Object.keys(watch).length||changed().length)return;const pin=PIN;
+  try{const now=await post({action:'load',pin});if(!now.ok||PIN!==pin||pushing||changed().length)return;now.records=clean(now.records);reconcile(now);if(changed().length){tries++;keepPend();keepLive();softRender();push()}}catch(e){}}
 let pushT,pushing=null;
 const typing=()=>{const a=document.activeElement;return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
 function push(){if(!API||!COACH)return;clearTimeout(pushT);pushT=setTimeout(flush,700)}
 async function flush(){if(!API||!COACH)return;if(pushing){await pushing;return flush()}clearTimeout(pushT);
-  if(!changed().length){keepPend();return}setSync('Saving…');let merged=false,ok=false;
+  if(!changed().length){keepPend();return}setSync('Saving…');let merged=false,ok=false;const pin=PIN;
   pushing=(async()=>{try{
-    const now=await post({action:'load',pin:PIN});if(!now.ok)throw Error(now.error||'Coach login expired');now.records=clean(now.records);
+    const now=await post({action:'load',pin});if(PIN!==pin)return;if(!now.ok)throw Error(now.error||'Coach login expired');now.records=clean(now.records);reconcile(now);
     const data={};changed().forEach(k=>{const m=merge3(synced[k]?JSON.parse(synced[k]):null,S[k],now[k]);if(!same(m,S[k])){S[k]=m;merged=true}data[k]=m});
     const sent={};Object.keys(data).forEach(k=>sent[k]=JSON.stringify(data[k]));
-    const r=await post({action:'save',pin:PIN,data:JSON.parse(JSON.stringify(data))});if(!r.ok)throw Error(r.error);Object.assign(synced,sent);ok=true;keepPend();
-    try{localStorage.setItem(KEY+'.live',JSON.stringify(S))}catch(e){}setSync('Saved ✓')}
-  catch(e){keepPend();setSync(navigator.onLine===false?'No signal: saved on this device, will send later':'Not saved yet: '+e.message+'. Kept on this device.')}})();
-  await pushing;pushing=null;if(merged&&!typing())render();if(ok&&changed().length)push()}
-addEventListener('online',()=>{if(COACH)push()});
-addEventListener('beforeunload',e=>{if(API&&COACH&&changed().length&&navigator.onLine!==false){keepPend();e.preventDefault()}});
-const save=()=>{try{localStorage.setItem(API?KEY+'.live':KEY,JSON.stringify(S))}catch(e){}keepPend();push()};
+    const r=await post({action:'save',pin,data:JSON.parse(JSON.stringify(data))});if(!r.ok)throw Error(r.error);if(PIN!==pin)return;Object.assign(synced,sent);Object.keys(data).forEach(k=>{watch[k]={base:now[k]??null,mine:JSON.parse(sent[k])}});clearTimeout(checkT);checkT=setTimeout(verify,3000+Math.random()*2000);ok=true;keepPend();keepLive();setSync('Saved ✓')}
+  catch(e){if(PIN!==pin)return;keepPend();if(/pin|login/i.test(e.message)){pushing=null;return pull()}
+    clearTimeout(pushT);pushT=setTimeout(flush,20000);setSync(navigator.onLine===false?'No signal: saved on this device, will send later':'Not saved yet: '+e.message+'. Kept on this device.')}})();
+  await pushing;pushing=null;if(merged&&COACH)softRender();if(ok&&changed().length)push()}
+addEventListener('online',()=>{if(COACH)pulledAt?push():pull()});
+/* an app left open overnight still thinks it is yesterday, so start fresh; after a long break, get the latest */
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!API||busy())return;const typed=[...view.querySelectorAll('form input,form textarea')].some(e=>!/^(checkbox|radio|file)$/.test(e.type)&&e.value!=e.defaultValue);if(ds(new Date())!=TODAY&&!typed&&!document.querySelector('dialog[open]')){if(COACH)keepPend();leaving=true;location.reload()}else if(pulledAt&&Date.now()-pulledAt>6e5&&!pushing)pull()});
+let leaving=false;
+addEventListener('beforeunload',e=>{if(!leaving&&API&&COACH&&changed().length&&navigator.onLine!==false){keepPend();e.preventDefault()}});
+const save=()=>{if(API)keepLive();else try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}tries=0;keepPend();push()};
 /* rankings + grade lists are large, so they load separately, only when a page needs them, and are cached by pull time */
 let anetBusy=false;
 async function loadAthnet(){const at=(S.athnet||{}).pulledAt;if(!API||!at||S.anetAt==at||anetBusy)return;
-  try{const c=JSON.parse(localStorage.getItem('trAthnet2')||'null');if(c&&c.pulledAt==at){S.rankings=c.rankings;S.gr=c.gr;S.anetAt=at;render();return}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('trAthnet2')||'null');if(c&&c.pulledAt==at){S.rankings=c.rankings;S.gr=c.gr;S.anetAt=at;softRender();return}}catch(e){}
   anetBusy=true;setSync('Loading rankings…');
-  try{const j=await fetch(API+'?part=athnet').then(r=>r.json());S.rankings=clean(j.rankings);S.gr=clean(j.gr)||{};S.anetAt=j.pulledAt||at;try{localStorage.setItem('trAthnet2',JSON.stringify({pulledAt:S.anetAt,rankings:S.rankings,gr:S.gr}))}catch(e){}setSync('');render()}
+  try{const j=await fetch(API+'?part=athnet').then(r=>r.json());if(!j.rankings)throw Error();S.rankings=clean(j.rankings);S.gr=clean(j.gr)||{};S.anetAt=j.pulledAt||at;S.athnet.pulledAt=S.anetAt; /* keep both dates equal or this would load forever */try{localStorage.setItem('trAthnet2',JSON.stringify({pulledAt:S.anetAt,rankings:S.rankings,gr:S.gr}))}catch(e){}setSync('');softRender()}
   catch(e){setSync('Rankings did not load. Try again.')}finally{anetBusy=false}}
 function roleUI(){document.body.classList.toggle('coach',COACH);const d=$('#demoNote'),r=$('#reset');if(d)d.hidden=!!API;if(r)r.hidden=!!API;
   const box=$('#coachBox');if(!box||!API)return;
@@ -465,16 +503,19 @@ V.practice=()=>{
 };
 
 V.coaches=()=>{
-  const s=S.spotlight;
+  const s=S.spotlight,ed=COACH&&ui.ce?(S.coaches.find(c=>c.id==ui.ce)||{id:'new',name:'',role:'',groups:'',bio:''}):null;
   return `<section class="band"><div class="wrap">${head('Coaches')}
-    <div class="quote"><span class="tag" style="background:var(--red);color:#fff">Coach highlight · ${esc(s.week)}</span><p style="margin-top:12px">“${esc(s.quote)}”</p><span style="color:#cfcfcf">${esc(s.by)}</span></div>
+    <div class="quote"><span class="tag" style="background:var(--red);color:#fff">Coach highlight · ${esc(s.week)}</span><p style="margin-top:12px">“${esc(s.quote)}”</p><span class="by">${esc(s.by)}</span></div>
     <div style="height:22px"></div>
-    <div class="grid3">${S.coaches.map(c=>`<article class="card coach"><header><div class="pic">${esc(c.name.split(' ').map(w=>w[0]).join(''))}</div><div><h3>${esc(c.name)}</h3><span class="meta">${esc(c.role)} · ${esc(c.groups)}</span></div></header><p style="margin:0">${esc(c.bio)}</p></article>`).join('')}</div>
+    <div class="grid3">${S.coaches.map(c=>`<article class="card coach"><header><div class="pic">${esc(c.name.split(' ').map(w=>w[0]).join('').slice(0,3))}</div><div><h3>${esc(c.name)}</h3><span class="meta">${esc([c.role,c.groups].filter(Boolean).join(' · '))}</span></div></header>${c.bio?`<p style="margin:0">${esc(c.bio)}</p>`:''}${COACH?`<button class="mini" data-ce="${esc(c.id)}" style="margin-top:10px">Edit</button>`:''}</article>`).join('')}</div>
+    ${COACH?(ed?`<div class="card" style="margin-top:16px"><h3>${ed.id=='new'?'Add a coach':'Edit '+esc(ed.name)}</h3><form class="form" id="coForm" style="margin-top:10px">
+      <div><label for="cN">Name</label><input id="cN" required value="${esc(ed.name)}"></div><div><label for="cR">Role</label><input id="cR" value="${esc(ed.role)}" placeholder="Throws coach"></div><div><label for="cG">Works with</label><input id="cG" value="${esc(ed.groups)}" placeholder="Shot, discus, javelin"></div>
+      <div class="full"><label for="cB">About (everyone can see this)</label><textarea id="cB">${esc(ed.bio)}</textarea></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Save</button><button type="button" class="btn ghost" data-ce="">Cancel</button>${ed.id!='new'?`<button type="button" class="btn ghost" data-cdel="${esc(ed.id)}">Remove</button>`:''}</div></form></div>`:'<button class="btn" data-ce="new" style="margin-top:16px">Add a coach</button>'):''}
     <details class="add"><summary>Change the coach highlight</summary><div class="card"><form class="form" id="spForm">
       <div class="full"><label for="sQ">Highlight or message</label><textarea id="sQ" required>${esc(s.quote)}</textarea></div>
       <div><label for="sB">From</label><input id="sB" value="${esc(s.by)}"></div><div><label for="sW">Label</label><input id="sW" value="${esc(s.week)}"></div>
       <div><button class="btn">Save highlight</button></div></form></div></details>
-    <p class="note">Coach names and bios are samples. A private coaches-only planning area comes with coach logins in the next build.</p>
   </div></section>`;
 };
 
@@ -515,7 +556,7 @@ V.training=()=>{
       ${g=='All'?`<span class="tag">${esc(o.g)}</span>`:''}
       <table class="drills">${o.drills.map(d=>`<tr><td>${esc(d.name)}${d.note?`<small>${esc(d.note)}</small>`:''}</td><td>${esc(dtxt(d))}</td><td>${d.unit=='reps'||!dtxt(d).includes('×')?'':esc('= '+dtot(d).toLocaleString()+' '+d.unit)}</td></tr>`).join('')}</table>
       ${o.note?`<p class="meta" style="margin:6px 0 0">${esc(o.note)}</p>`:''}<div class="tot">${esc(totals(o.drills))}</div></article>`};
-  const list=S.training.filter(o=>o.wk==w&&gs.includes(o.g)).sort((a,b)=>dayIx(a.day)-dayIx(b.day)||a.g.localeCompare(b.g));
+  const list=S.training.filter(o=>o.wk==w&&gs.includes(o.g)&&(!o.isNew||o.id==ui.edit)).sort((a,b)=>dayIx(a.day)-dayIx(b.day)||a.g.localeCompare(b.g));
   const chips=[...Object.keys(GROUPS),'All'].map(k=>`<button class="chip" data-tg="${k}" aria-pressed="${g==k}">${k!='All'?ico(GICON[k],'currentColor',16):''}${k}</button>`).join('');
   return `<section class="band"><div class="wrap">
     ${head('Season training plan',`<div class="chips">${chips}</div>`)}
@@ -595,26 +636,27 @@ V.signup=()=>{
 function signupPanel(m){
   const L=(S.signups||{})[m.id]||{},rows=Object.entries(L).map(([aid,x])=>({a:S.athletes.find(a=>a.id==aid),x,aid})).filter(r=>r.a&&r.a.g==ui.g).sort((p,q)=>p.a.last.localeCompare(q.a.last));
   const nNew=Object.values(L).filter(x=>x.st=='new').length,E=S.entries[m.id]||{};
-  const pr=m.push||null,anet=m.anetId?`https://www.athletic.net/TrackAndField/meet/${m.anetId}/register`:'';
+  const pr=m.push||null,anet=m.anetId?`https://www.athletic.net/TrackAndField/meet/${encodeURIComponent(m.anetId)}/register`:'';
   const sheet=EVENTS[ui.g].map(e=>{const who=S.athletes.filter(a=>a.g==ui.g&&(E[a.id]||[]).includes(e[0]));return who.length?`<tr><td><b>${esc(ANET_EV[e[0]]||e[1])}</b></td><td>${who.map(a=>esc(a.first+' '+a.last)+(a.anetId?'':' <small class="meta">(not matched on athletic.net)</small>')).join(', ')}</td></tr>`:''}).join('');
   return `<div class="card" style="margin-top:22px"><div class="sec" style="margin:0"><h3 style="margin:0">Athlete sign-ups · ${esc(m.name)}</h3>
       <label class="pick"><input type="checkbox" id="suOpen" ${m.signupOpen?'checked':''}> Sign-ups open</label></div>
     <p class="meta" style="margin:6px 0 10px">${m.signupOpen?'Athletes can sign up on the Sign up page now.':'Closed: athletes can\'t sign up for this meet.'} Team code: <b>${esc(S.teamCode||(API?'see Apps Script settings':'demo'))}</b>. ${nNew?`<b>${nNew} new</b> to review.`:''}</p>
     ${rows.length?`<div class="scroll"><table class="lb"><thead><tr><th>Athlete</th><th>Wants</th><th>Relay pool</th><th>Note</th><th></th></tr></thead><tbody>
-      ${rows.map(({a,x,aid})=>`<tr><td><b>${esc(a.first)} ${esc(a.last)}</b> <small class="meta">${esc(a.grade||'')}</small></td><td>${x.ev.map(k=>esc(evName(a.g,k))).join(', ')||'—'}</td><td>${x.relay?'Yes':''}</td><td class="meta">${esc(x.note||'')}</td>
+      ${rows.map(({a,x,aid})=>`<tr><td><b>${esc(a.first)} ${esc(a.last)}</b> <small class="meta">${esc(a.grade||'')}</small></td><td>${evOf(x).map(k=>esc(evName(a.g,k))).join(', ')||'—'}</td><td>${x.relay?'Yes':''}</td><td class="meta">${esc(x.note||'')}</td>
       <td>${x.st=='new'?`<button class="mini" data-suok="${esc(aid)}">Approve</button> <button class="mini" data-suno="${esc(aid)}">Decline</button>`:`<span class="meta">${x.st=='ok'?'Approved':'Declined'}</span>`}</td></tr>`).join('')}</tbody></table></div>
       ${nNew?`<button class="btn" data-suall="1" style="margin-top:10px">Approve all new (${ui.g=='M'?'boys':'girls'})</button>`:''}`:'<p class="meta">No sign-ups for this meet yet.</p>'}
-    <p class="meta" style="margin:8px 0 0">Approving copies their events into the grid above, up to 4. You can still change anything in the grid.</p>
+    <p class="meta" style="margin:8px 0 0">Approving adds their events to the lineup, up to 4. You can still change anything there.</p>
     <h3 style="margin:22px 0 6px">Send entries to athletic.net</h3>
     ${pr?`<p style="margin:0 0 8px"><b>${esc(PUSH[pr.status]||pr.status)}</b> · ${esc(pr.by||'')} · ${esc(new Date(pr.at).toLocaleString())}</p>`:''}
-    <p class="meta" style="margin:0 0 10px">Sends this meet's grid (boys and girls) to the meet's <b>Manage Athlete Entries</b> page${m.regEnd?`, deadline <b>${esc(new Date(m.regEnd).toLocaleString())}</b>`:''}. Claude fills it in from a Chrome signed in to athletic.net, then a coach checks it and gives the OK before anything is saved, since meets can charge entry fees.</p>
+    <p class="meta" style="margin:0 0 10px">Sends this meet's lineup (boys and girls) to the meet's <b>Manage Athlete Entries</b> page${m.regEnd?`, deadline <b>${esc(new Date(m.regEnd).toLocaleString())}</b>`:''}. Coach Dopp's browser, signed in to athletic.net, fills them in. A coach then checks them and gives the OK before anything is saved, since meets can charge entry fees.</p>
     <form class="form" id="pushForm" style="max-width:560px"><div><label for="pushBy">Your name</label><input id="pushBy" required placeholder="Coach name"></div><div><button class="btn" ${m.anetId?'':'disabled'}>${pr&&pr.status!='sent'?'Send again':'Send to athletic.net'}</button></div></form>
     <p class="meta" id="pushMsg" style="margin:8px 0 0">${m.anetId?`Linked to <a href="${anet}" target="_blank" rel="noopener">this meet on athletic.net</a>.`:'This meet isn\'t linked to athletic.net yet. Meets come in with each athletic.net refresh (Rankings page).'}</p>
     <details style="margin-top:12px"><summary>Entry sheet (${ui.g=='M'?'boys':'girls'}), as it will go to athletic.net</summary>
       ${sheet?`<table class="lb" style="margin-top:8px"><tbody>${sheet}</tbody></table>`:'<p class="meta">Nothing entered yet.</p>'}</details>
   </div>`;
 }
-function approveSignup(mid,aid){const x=((S.signups||{})[mid]||{})[aid];if(!x)return;x.st='ok';const E=S.entries[mid]||(S.entries[mid]={}),l=E[aid]||(E[aid]=[]);x.ev.forEach(k=>{if(!l.includes(k)&&l.length<LIMIT)l.push(k)})}
+function approveSignup(mid,aid){const x=((S.signups||{})[mid]||{})[aid];if(!x)return;x.st='ok';const a=S.athletes.find(a=>a.id==aid),E=S.entries[mid]||(S.entries[mid]={}),l=E[aid]||(E[aid]=[]);evOf(x).forEach(k=>{if(a&&EVENTS[a.g].some(e=>e[0]==k)&&!l.includes(k)&&l.length<LIMIT)l.push(k)});if(!l.length)delete E[aid]}
+function evOf(x){return Array.isArray(x.ev)?x.ev:[]}
 
 /* ---------- rankings: athletic.net state, 6A and district top 25 ---------- */
 const TEAM_ID=75762,PTS=[10,8,6,5,4,3,2,1];
@@ -767,17 +809,19 @@ function parse(txt){
   const h=split(lines[0]).map(s=>s.toLowerCase());
   const ix=re=>h.findIndex(s=>re.test(s));
   const fi=ix(/first/),li=ix(/last/),gi=ix(/gender|sex/),gr=ix(/grade|yr|year/);
-  if(fi<0||li<0)return null;
-  return lines.slice(1).map(split).map(r=>{const g=(r[gi]||'').toUpperCase().startsWith('F')?'F':'M',grade=parseInt(r[gr])||9;
-    return {id:uid(),first:r[fi],last:r[li],g,grade,level:grade>=11?'V':grade==10?'JV':'FS',group:'Sprints'}}).filter(a=>a.first&&a.last);
+  if(fi<0||li<0||gi<0)return null;
+  const GR={f:9,so:10,j:11,s:12},Y=+SEASON.start.slice(0,4),toGrade=t=>{t=String(t||'').trim().toLowerCase();let n=parseInt(t);if(n>2000)n=12-(n-Y);return n>=9&&n<=12?n:GR[t.slice(0,2)=='so'?'so':t[0]]||9},seen=new Set();
+  return lines.slice(1).map(split).map(r=>{const g=/^[fgw]/i.test(r[gi]||'')?'F':'M',grade=toGrade(r[gr]);
+    return {id:uid(),first:r[fi],last:r[li],g,grade,level:grade>=11?'V':grade==10?'JV':'FS',group:'Sprints'}}).filter(a=>{const k=(a.first+'|'+a.last).toLowerCase();return a.first&&a.last&&!seen.has(k)&&seen.add(k)});
 }
 
 /* ---------- router & events ---------- */
 const view=$('#view');
+let lastPage=null;
 const COACH_VIEWS=new Set(['roll','entries','data']),NEEDS_ANET=new Set(['rankings','records']),AFTER=[],BOOT=[];
 function render(){
   const [r,...rest]=(location.hash||'#news').slice(1).split('/'),k0=V[r]?r:'news',k=(!COACH&&COACH_VIEWS.has(k0))?'news':k0;
-  TT.route=k;TT.param=rest.map(x=>{try{return decodeURIComponent(x)}catch(e){return x}}).join('/');document.body.dataset.view=k;
+  const same0=lastPage==location.hash;lastPage=location.hash;view.classList.toggle('still',same0);TT.route=k;TT.param=rest.map(x=>{try{return decodeURIComponent(x)}catch(e){return x}}).join('/');document.body.dataset.view=k;
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')=='#'+k));
   view.innerHTML=V[k]();drawNext();if(NEEDS_ANET.has(k))loadAthnet();
   const hero=$('.hero'),was=hero.hidden;hero.hidden=k!='news';if(was&&!hero.hidden)requestAnimationFrame(drawTrack);
@@ -791,6 +835,8 @@ view.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.ent){const[a,k]=d.ent.split('|'),E=S.entries[ui.meet]||(S.entries[ui.meet]={}),l=E[a]||(E[a]=[]);const i=l.indexOf(k);i<0?l.push(k):l.splice(i,1);redraw()}
   else if(d.eg){ui.g=d.eg;render()}
+  else if(d.ce!==undefined){ui.ce=d.ce;render();const f=$('#cN');if(f)f.focus()}
+  else if(d.cdel){S.coaches=S.coaches.filter(c=>c.id!=d.cdel);ui.ce='';redraw()}
   else if(d.rg){ui.rg=d.rg;render()}
   else if(d.pg){ui.pg=d.pg;render()}
   else if(d.rmode){ui.rmode=d.rmode;render()}
@@ -799,7 +845,7 @@ view.addEventListener('click',e=>{
   else if(d.allhere!==undefined){const day=S.roll[ui.rd]||(S.roll[ui.rd]={});S.athletes.filter(a=>ui.rf=='All'||(ui.rf=='M'||ui.rf=='F'?a.g==ui.rf:a.group==ui.rf)).forEach(a=>{if(!day[a.id])day[a.id]='P'});redraw()}
   else if(d.paper){const[a,k]=d.paper.split('|'),p=S.papers[a]||(S.papers[a]={});p[k]=!p[k];redraw()}
   else if(d.pf){ui.pf=d.pf;render()}
-  else if(d.phok||d.phno){const id=d.phok||d.phno;if(API){setSync('Saving…');post({action:'photoStatus',pin:PIN,id,status:d.phok?'ok':'no'}).then(()=>pull());return}
+  else if(d.phok||d.phno){const id=d.phok||d.phno;if(API){setSync('Saving…');post({action:'photoStatus',pin:PIN,id,status:d.phok?'ok':'no'}).then(r=>{if(!r.ok)throw Error();return pull()}).catch(()=>setSync('That did not go through. Check your connection and try again.'));return}
     if(d.phok){const p=S.photos.find(x=>x.id==id);if(p)p.st='ok'}else S.photos=S.photos.filter(x=>x.id!=id);redraw()}
   else if(d.wk){ui.wk=+d.wk;ui.edit=null;ui.undo=null;render()}
   else if(d.tg){ui.tg=d.tg;ui.edit=null;render()}
@@ -825,7 +871,7 @@ view.addEventListener('click',e=>{
   else if(d.copy){const ta=$('#'+d.copy),msg=$(d.copy=='outR'?'#cpR':'#cpE');ta.select();
     (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>msg.textContent='Copied',()=>msg.textContent='Selected. Press Ctrl+C or Cmd+C to copy.')}
   else if(t.id=='doImport'){const r=parse($('#inText').value),m=$('#impMsg');
-    if(r===null){m.textContent='Could not find first and last name columns. Check the header row.';return}
+    if(r===null){m.textContent='Could not find the first name, last name and gender columns. Check the header row.';return}
     const have=new Set(S.athletes.map(a=>(a.first+'|'+a.last).toLowerCase())),n=r.filter(a=>!have.has((a.first+'|'+a.last).toLowerCase()));
     S.athletes.push(...n);save();m.className='ok-msg';m.textContent=`Added ${n.length} athlete${n.length==1?'':'s'}${r.length-n.length?`, skipped ${r.length-n.length} already listed`:''}. Divisions were set from grade; change them on the Roster page.`}
 });
@@ -840,11 +886,13 @@ view.addEventListener('change',e=>{
   if(e.target.id=='inFile'){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#inText').value=r.result};r.readAsText(f)}
 });
 view.addEventListener('submit',e=>{
-  e.preventDefault();const id=e.target.id,v=s=>$(s).value.trim();
-  if(id=='phForm'){const f=$('#phFile').files[0];if(!f)return;const by=v('#phBy'),cap=v('#phCap'),img=new Image(),url=URL.createObjectURL(f);
+  const id=e.target.id,v=s=>$(s).value.trim();
+  if(!['phForm','recForm','postForm','athForm','prForm','meetForm','coForm','spForm','woForm'].includes(id))return; /* other forms have their own handlers below */
+  e.preventDefault();
+  if(id=='phForm'){const say=t=>{const m=$('#phMsg');if(m)m.textContent=t},f=$('#phFile').files[0];if(!f)return;const by=v('#phBy'),cap=v('#phCap'),img=new Image(),url=URL.createObjectURL(f);
     img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
       const src=c.toDataURL('image/jpeg',.8);
-      if(API){$('#phMsg').textContent='Sending…';post({action:'photo',data:src,by,cap,date:TODAY}).then(r=>{render();$('#phMsg').textContent=r.ok?'Sent! A coach will review it.':'Not sent: '+r.error;if(COACH)pull()}).catch(()=>{$('#phMsg').textContent='Not sent. Check your connection.'});return}
+      if(API){$('#phMsg').textContent='Sending…';post({action:'photo',data:src,by,cap,date:TODAY}).then(r=>{const here=TT.route=='photos';if(r.ok&&here)render();say(r.ok?'Sent! A coach will review it.':'Not sent: '+(r.error||'try again'));if(r.ok&&COACH)pull()}).catch(()=>say('Not sent. Check your connection.'));return}
       S.photos.push({id:uid(),src,by,cap,date:TODAY,st:'pending'});save();render();$('#phMsg').textContent='Sent! A coach will review it.'};
     img.onerror=()=>{$('#phMsg').textContent='That file could not be read as a photo.'};img.src=url;return}
   if(id=='recForm')setTimeout(confetti,50);
@@ -852,9 +900,10 @@ view.addEventListener('submit',e=>{
   if(id=='athForm')S.athletes.push({id:uid(),first:v('#aF'),last:v('#aL'),g:v('#aG'),grade:+v('#aGr'),level:v('#aLv'),group:v('#aGp')});
   if(id=='prForm'){const b={};e.target.querySelectorAll('[data-g]').forEach(i=>{if(i.value.trim())b[i.dataset.g]=i.value.trim()});S.practices.push({id:uid(),date:v('#rD'),time:v('#rT'),place:v('#rP'),team:v('#rTeam'),b})}
   if(id=='meetForm'){const m={id:uid(),name:v('#mN'),date:v('#mD'),loc:v('#mL')};S.meets.push(m);ui.meet=m.id}
+  if(id=='coForm'){const c={name:v('#cN'),role:v('#cR'),groups:v('#cG'),bio:v('#cB')},x=S.coaches.find(x=>x.id==ui.ce);x?Object.assign(x,c):S.coaches.push({id:uid(),...c});ui.ce=''}
   if(id=='spForm')S.spotlight={quote:v('#sQ'),by:v('#sB'),week:v('#sW')};
-  if(id=='woForm'){readDraft();const i=S.training.findIndex(x=>x.id==ui.edit),o={...ui.draft,drills:ui.draft.drills.filter(r=>r.name.trim())};delete o.isNew;if(i>=0)S.training[i]=o;ui.edit=null;ui.draft=null}
-  if(id=='recForm'){const k=v('#nrE'),l=S.records[ui.rec][k]||(S.records[ui.rec][k]=[]);l.unshift({mark:v('#nrM'),name:v('#nrN'),year:v('#nrY'),meet:v('#nrMt'),manual:true})}
+  if(id=='woForm'){readDraft();const i=S.training.findIndex(x=>x.id==ui.edit),o={...ui.draft,drills:ui.draft.drills.filter(r=>r.name.trim())};delete o.isNew;i>=0?S.training[i]=o:S.training.push(o);ui.edit=null;ui.draft=null}
+  if(id=='recForm'){const k=v('#nrE'),G=S.records[ui.rec]||(S.records[ui.rec]={}),l=G[k]||(G[k]=[]);l.unshift({mark:v('#nrM'),name:v('#nrN'),year:v('#nrY'),meet:v('#nrMt'),manual:true})}
   redraw();
 });
 {const paw='<svg width="26" height="26" viewBox="0 0 24 24" fill="#c9ced6"><path d="M13 2 4 14h7l-2 8 9-12h-7z"/></svg>';$('.paws').innerHTML=paw.repeat(4)+'<b style="align-self:center;font:800 20px Bricolage Grotesque,sans-serif;color:#8aa3e6">Go Titans!</b>'}
@@ -869,13 +918,14 @@ document.addEventListener('submit',async e=>{if(e.target.id!='pushForm')return;e
   const p={status:'queued',by,at:new Date().toISOString()};
   if(!API){m.push=p;redraw();return}
   if(!COACH){msg.textContent='Log in as a coach first.';return}
-  push();msg.textContent='Sending…';try{const r=await post({action:'pushEntries',pin:PIN,meet:m.id,by});if(!r.ok)throw Error(r.error||'failed');m.push=r.push||p;render();$('#pushMsg').textContent='Queued ✓ Claude fills it in on athletic.net, then a coach gives the OK before it is saved.'}catch(err){msg.textContent='Not sent: '+err.message}});
+  msg.textContent='Sending…';try{await flush();if(changed().length)throw Error('the latest lineup is not saved yet. Check your connection and try again.');
+    const r=await post({action:'pushEntries',pin:PIN,meet:m.id,by});if(!r.ok)throw Error(r.error||'failed');const now=S.meets.find(x=>x.id==m.id);if(now)now.push=r.push||p;if(!$('#pushMsg'))return;render();$('#pushMsg').textContent='Queued ✓ Entries get filled in on athletic.net, then a coach gives the OK before they are saved.'}catch(err){const x=$('#pushMsg');if(x)x.textContent='Not sent: '+err.message}});
 document.addEventListener('submit',async e=>{if(e.target.id!='rkReq')return;e.preventDefault();const m=$('#rkMsg'),by=$('#rkBy').value.trim();
   if(!API||!COACH){m.textContent='Log in as a coach first.';return}
-  m.textContent='Sending…';try{const r=await post({action:'requestRefresh',pin:PIN,by});if(!r.ok)throw Error(r.error||'failed');S.athnet=r.athnet||S.athnet;render();$('#rkMsg').textContent='Requested ✓ It runs in the next Chrome that is open and signed in to athletic.net.'}catch(err){m.textContent='Not sent: '+err.message}});
+  m.textContent='Sending…';try{const r=await post({action:'requestRefresh',pin:PIN,by});if(!r.ok)throw Error(r.error||'failed');S.athnet=r.athnet||S.athnet;if(!$('#rkMsg'))return;render();$('#rkMsg').textContent='Requested ✓ It runs in the next Chrome that is open and signed in to athletic.net.'}catch(err){m.textContent='Not sent: '+err.message}});
 document.addEventListener('submit',async e=>{if(e.target.id!='coachForm')return;e.preventDefault();const p=$('#coachPin').value.trim(),m=$('#coachMsg');if(!p)return;m.textContent='Checking…';
   try{const r=await post({action:'check',pin:p});if(!r.ok){m.textContent='Wrong PIN';return}PIN=p;try{localStorage.setItem('trCoachPin',p)}catch(e){}pull()}catch(err){m.textContent='Could not reach the server'}});
-document.addEventListener('click',e=>{if(e.target.id=='coachOut'){if(API&&changed().length&&!confirm('Some changes have not been sent yet. Log out anyway?'))return;try{localStorage.removeItem(PEND)}catch(e){}PIN='';COACH=false;try{localStorage.removeItem('trCoachPin')}catch(e){}roleUI();pull()}});
+document.addEventListener('click',e=>{if(e.target.id=='coachOut'){if(API&&changed().length&&!confirm('Some changes have not been sent yet. Log out anyway?'))return;try{localStorage.removeItem(PEND)}catch(e){}PIN='';COACH=false;clearTimeout(pushT);try{localStorage.removeItem('trCoachPin')}catch(e){}ui.edit=ui.draft=ui.undo=null;ui.ce='';hideCoachData();roleUI();render();pull()}});
 /* ---------- themes: config only; the look lives in the CSS blocks keyed by data-skin ---------- */
 const THEMES=[
   {id:'classic',name:'Titans Classic',blurb:'The original: black, Titan blue and silver, with a soft glow.',pv:{bg:'#0b0b0c',panel:'#17181c',ink:'#f3f4f6',a:'#3a5bb5',b:'#c9ced6',font:'"Bricolage Grotesque",sans-serif'}},
@@ -905,6 +955,8 @@ function openSkins(){if($('#skinPanel'))return;const d=document.createElement('d
 function closeSkins(){const d=$('#skinPanel');if(d){d.remove();$('#skinBtn').focus()}}
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#skinPanel'))closeSkins()});
 $('#skinBtn').addEventListener('click',openSkins);
+/* browsers leave dark backgrounds off paper, which would print pale text on white: print every page in the white look */
+{let was=null;addEventListener('beforeprint',()=>{if(was===null){was=curSkin();document.documentElement.dataset.skin='modern'}});addEventListener('afterprint',()=>{if(was!==null){document.documentElement.dataset.skin=was;was=null}})}
 {let tk=0;addEventListener('scroll',()=>{if(tk||curSkin()!='legend'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;tk=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--sy',scrollY);tk=0})},{passive:true})}
 
 /* ---------- athlete marks: best mark per grade year for the current roster, from athletic.net (data/marks.json) ---------- */
@@ -913,7 +965,7 @@ let MARKS={},MARKS_INFO=null;
 const marksOf=a=>MARKS[(a||{}).anetId]||{};
 /* a = athlete, k = event key like '100' or 'SP'. Returns {mark,val,grade} (val: seconds, or inches for field) or null */
 const pr=(a,k,grade)=>{const l=(marksOf(a)[k]||[]).filter(r=>!grade||r[0]==grade);if(!l.length)return null;const r=l.reduce((b,x)=>(FIELD.has(k)?x[2]>b[2]:x[2]<b[2])?x:b);return {mark:r[1],val:r[2],grade:r[0]}};
-async function loadMarks(){try{const j=await fetch('data/marks.json').then(r=>r.json());MARKS=j.marks||{};MARKS_INFO={pulledAt:j.pulledAt,season:j.season};if(TT.route!='news'&&!typing())render()}catch(e){}}
+async function loadMarks(){try{const j=await fetch('data/marks.json').then(r=>r.json());MARKS=j.marks||{};MARKS_INFO={pulledAt:j.pulledAt,season:j.season};if(TT.route!='news')softRender()}catch(e){}}
 
 /* ---------- module API: mod_*.js files add or replace pages through window.TT (see README.md) ---------- */
 window.TT={
@@ -925,6 +977,7 @@ window.TT={
   route:'news',param:'',
   addView(name,fn,o={}){V[name]=fn;if(o.coach)COACH_VIEWS.add(name);if(o.anet)NEEDS_ANET.add(name)},
   needsAnet(n){NEEDS_ANET.add(n)},after(f){AFTER.push(f)},onBoot(f){BOOT.push(f)},go(h){location.hash=h},
-  boot(){BOOT.forEach(f=>{try{f()}catch(e){console.error(e)}});roleUI();render();pull();loadMarks()}
+  async seed(){const u=(window.TR_CONFIG||{}).DEMO_DATA;if(API||!u||localStorage.getItem(KEY))return;try{const j=window.TT_DATA||await fetch(u).then(r=>r.json()),b=blank();S={...b,...clean(j)};S.training=genTraining(S.meets);S.anetAt=(S.athnet||{}).pulledAt}catch(e){console.error(e)}},
+  async boot(){await TT.seed();BOOT.forEach(f=>{try{f()}catch(e){console.error(e)}});roleUI();render();drawTrack();pull();loadMarks()}
 };
 }
