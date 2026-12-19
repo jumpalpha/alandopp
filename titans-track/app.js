@@ -162,10 +162,12 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const API=((window.TR_CONFIG||{}).API_URL||'').trim(),LIVE=KEY+'.live',PEND=KEY+'.pending';
 /* this device's copy. Photos and rankings are left out: they are big enough to fill the phone's storage and block saving */
 function keepLive(){const t=JSON.stringify({...S,photos:[],rankings:null,gr:{},anetAt:''}),put=()=>localStorage.setItem(LIVE,t);
-  try{put()}catch(e){try{localStorage.removeItem('trAthnet2');put()}catch(x){}}}
+  try{put()}catch(e){try{localStorage.removeItem('trAthnet3');put()}catch(x){}}}
 const COACH_ONLY=['entries','roll','papers','signups'];
 /* athletic.net sends relay names joined with <BR> */
-const clean=o=>o==null?o:JSON.parse(JSON.stringify(o).replace(/\s*<br\s*\/?>\s*/gi,', '));
+/* ranking lists send jumps and throws in meters; Idaho uses feet and inches, to the quarter inch, rounded down */
+const feet=m=>{const q=Math.floor(+m/.0254*4+.02)/4,f=Math.floor(q/12);return f+"' "+(q-f*12)+'\\"'};
+const clean=o=>o==null?o:JSON.parse(JSON.stringify(o).replace(/\s*<br\s*\/?>\s*/gi,', ').replace(/"(\d{1,2}\.\d\d)m"/g,(x,m)=>'"'+feet(m)+'"'));
 const SYNC=['athletes','meets','posts','practices','coaches','spotlight','training','records','entries','roll','papers','signups'];
 let PIN='';try{PIN=localStorage.getItem('trCoachPin')||''}catch(e){}
 let COACH=!API,synced={};
@@ -229,7 +231,7 @@ const changed=()=>SYNC.filter(k=>JSON.stringify(S[k])!==synced[k]);
 function readPend(){try{return JSON.parse(localStorage.getItem(PEND)||'null')}catch(e){return null}}
 function keepPend(){if(!API||!COACH)return;const p={};changed().forEach(k=>p[k]={base:synced[k]?JSON.parse(synced[k]):null,mine:S[k]});
   const t=JSON.stringify(p),put=()=>Object.keys(p).length?localStorage.setItem(PEND,t):localStorage.removeItem(PEND);
-  try{put()}catch(e){try{localStorage.removeItem('trAthnet2');localStorage.removeItem(LIVE);put()}catch(x){setSync('This device is out of storage. Keep this page open until it says Saved.')}}}
+  try{put()}catch(e){try{localStorage.removeItem('trAthnet3');localStorage.removeItem(LIVE);put()}catch(x){setSync('This device is out of storage. Keep this page open until it says Saved.')}}}
 /* two coaches saving in the same few seconds can overwrite each other, because the server keeps whichever arrives last.
    So every save is looked at again a moment later, and anything of ours that went missing is put back (on a true conflict, theirs stays). */
 let watch={},checkT,tries=0;
@@ -259,9 +261,9 @@ const save=()=>{if(API)keepLive();else try{localStorage.setItem(KEY,JSON.stringi
 /* rankings + grade lists are large, so they load separately, only when a page needs them, and are cached by pull time */
 let anetBusy=false;
 async function loadAthnet(){const at=(S.athnet||{}).pulledAt;if(!API||!at||S.anetAt==at||anetBusy)return;
-  try{const c=JSON.parse(localStorage.getItem('trAthnet2')||'null');if(c&&c.pulledAt==at){S.rankings=c.rankings;S.gr=c.gr;S.anetAt=at;softRender();return}}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('trAthnet3')||'null');if(c&&c.pulledAt==at){S.rankings=c.rankings;S.gr=c.gr;S.anetAt=at;softRender();return}}catch(e){}
   anetBusy=true;setSync('Loading rankings…');
-  try{const j=await fetch(API+'?part=athnet').then(r=>r.json());if(!j.rankings)throw Error();S.rankings=clean(j.rankings);S.gr=clean(j.gr)||{};S.anetAt=j.pulledAt||at;S.athnet.pulledAt=S.anetAt; /* keep both dates equal or this would load forever */try{localStorage.setItem('trAthnet2',JSON.stringify({pulledAt:S.anetAt,rankings:S.rankings,gr:S.gr}))}catch(e){}setSync('');softRender()}
+  try{const j=await fetch(API+'?part=athnet').then(r=>r.json());if(!j.rankings)throw Error();S.rankings=clean(j.rankings);S.gr=clean(j.gr)||{};S.anetAt=j.pulledAt||at;S.athnet.pulledAt=S.anetAt; /* keep both dates equal or this would load forever */try{localStorage.setItem('trAthnet3',JSON.stringify({pulledAt:S.anetAt,rankings:S.rankings,gr:S.gr}))}catch(e){}setSync('');softRender()}
   catch(e){setSync('Rankings did not load. Try again.')}finally{anetBusy=false}}
 function roleUI(){document.body.classList.toggle('coach',COACH);const d=$('#demoNote'),r=$('#reset');if(d)d.hidden=!!API;if(r)r.hidden=!!API;
   const box=$('#coachBox');if(!box||!API)return;
