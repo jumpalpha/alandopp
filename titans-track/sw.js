@@ -2,10 +2,10 @@
    The saved copy is used only with no signal, or when the network takes longer than WAIT.
    Only this folder's own files are handled. Team data (script.google.com) is never touched or saved here.
    To throw away every saved copy, change VERSION. */
-const PREFIX='titantrack-',VERSION=PREFIX+'1',WAIT=6000;
+const PREFIX='titantrack-',VERSION=PREFIX+'2',WAIT=6000;
 const SCOPE=new URL(self.registration.scope);
 const CORE=['./','app.css','app.js','config.js','manifest.webmanifest','data/marks.json','icons/icon-192.png',
-  ...['athletes','meets','lineup','rankings','coach','shell'].flatMap(m=>['mod_'+m+'.js','mod_'+m+'.css'])];
+  ...['athletes','meets','lineup','rankings','coach','games','shell'].flatMap(m=>['mod_'+m+'.js','mod_'+m+'.css'])];
 self.addEventListener('install',e=>{self.skipWaiting();
   e.waitUntil(caches.open(VERSION).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(new URL(u,SCOPE),{cache:'no-cache'}))))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys()
@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!='GET'||u.origin!=SCOPE.origin||!u.pathname.startsWith(SCOPE.pathname))return;
   const page=r.mode=='navigate';
-  if(!page&&!/\.(html|js|css|json|webmanifest|png)$/.test(u.pathname))return;
+  if(!page&&!/\.(html|js|css|json|webmanifest|png|webp)$/.test(u.pathname))return;
   const key=u.origin+u.pathname;
   const net=fetch(key+u.search,{cache:'no-cache',credentials:'same-origin'}).then(async res=>{
     if(page&&res.redirected)res=new Response(res.body,{status:res.status,headers:res.headers});

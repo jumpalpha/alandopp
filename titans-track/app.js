@@ -967,7 +967,7 @@ let MARKS={},MARKS_INFO=null;
 const marksOf=a=>MARKS[(a||{}).anetId]||{};
 /* a = athlete, k = event key like '100' or 'SP'. Returns {mark,val,grade} (val: seconds, or inches for field) or null */
 const pr=(a,k,grade)=>{const l=(marksOf(a)[k]||[]).filter(r=>!grade||r[0]==grade);if(!l.length)return null;const r=l.reduce((b,x)=>(FIELD.has(k)?x[2]>b[2]:x[2]<b[2])?x:b);return {mark:r[1],val:r[2],grade:r[0]}};
-async function loadMarks(){try{const j=await fetch('data/marks.json').then(r=>r.json());MARKS=j.marks||{};MARKS_INFO={pulledAt:j.pulledAt,season:j.season};if(TT.route!='news')softRender()}catch(e){}}
+async function loadMarks(){try{const j=window.TT_MARKS||await fetch('data/marks.json').then(r=>r.json());MARKS=j.marks||{};MARKS_INFO={pulledAt:j.pulledAt,season:j.season};if(TT.route!='news')softRender()}catch(e){}}
 
 /* ---------- module API: mod_*.js files add or replace pages through window.TT (see README.md) ---------- */
 window.TT={
