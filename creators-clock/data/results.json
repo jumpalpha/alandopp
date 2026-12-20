@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-20",
  "tests": {
   "T0": {
    "agree": 237,
@@ -503,6 +503,233 @@
    "pratt_modern_on_trecena_1_or_13": {
     "n": 22,
     "venus_hits": 12
+   }
+  },
+  "T10": {
+   "rules_source": "Rebuilt from the published leap cycle, start date and holy-day list; not the original program.",
+   "anchors_ok": 18,
+   "anchors_n": 18,
+   "ancient_dates_ok": 13,
+   "ancient_dates_n": 17,
+   "holy_days_in_list": 36,
+   "chance": 0.09855230480344054,
+   "weekday_chance_mon_to_sun": [
+    0.019165535956580732,
+    0.1724898236092266,
+    0.03832782158907826,
+    0.1149932157394844,
+    0.019165535956580732,
+    0.210736092265943,
+    0.1149932157394844
+   ],
+   "validation_all": {
+    "n": 239,
+    "agree": 187,
+    "agree_if_unrelated": 122.9,
+    "ours_holy": 71,
+    "ours_holy_and_his": 65,
+    "his_holy": 111
+   },
+   "validation_modern": {
+    "n": 38,
+    "agree": 25,
+    "agree_if_unrelated": 18.1,
+    "ours_holy": 13,
+    "ours_holy_and_his": 11,
+    "his_holy": 22
+   },
+   "pratt_modern": {
+    "n": 38,
+    "hits": 22,
+    "rate": 0.5789473684210527,
+    "p_value": 3.318282251416326e-13
+   },
+   "pres": {
+    "n": 53,
+    "hits": 5,
+    "rate": 0.09433962264150944,
+    "p_value": 0.6084415985417121,
+    "weekday_adjusted": {
+     "expected_hits": 5.116930689341384,
+     "p_value": 0.5940238106031723
+    },
+    "slide_weeks": {
+     "real": 5,
+     "mean_shifted": 5.121794871794871,
+     "share_shifted_ge_real": 0.5769230769230769
+    }
+   },
+   "temples": {
+    "n": 231,
+    "hits": 21,
+    "rate": 0.09090909090909091,
+    "p_value": 0.6834849924620718,
+    "weekday_adjusted": {
+     "expected_hits": 26.753131219840263,
+     "p_value": 0.906443387696986
+    },
+    "slide_weeks": {
+     "real": 21,
+     "mean_shifted": 26.78846153846154,
+     "share_shifted_ge_real": 0.8205128205128205
+    }
+   },
+   "combined": {
+    "n": 284,
+    "hits": 26,
+    "rate": 0.09154929577464789,
+    "p_value": 0.6826072929300899,
+    "weekday_adjusted": {
+     "expected_hits": 31.870061909181615,
+     "p_value": 0.8897879027295221
+    },
+    "slide_weeks": {
+     "real": 26,
+     "mean_shifted": 31.91025641025641,
+     "share_shifted_ge_real": 0.8141025641025641
+    }
+   },
+   "holy_dates": [
+    "Joseph Smith ordination 1830-04-06 = day 10",
+    "Wilford Woodruff ordination 1889-04-07 = day 15",
+    "Lorenzo Snow birth 1814-04-03 = day 15",
+    "Harold B. Lee birth 1899-03-28 = day 10",
+    "Russell M. Nelson death 2025-09-27 = day 182",
+    "St. George Utah 1877-04-06 = day 13",
+    "Idaho Falls Idaho 1945-09-23 = day 183",
+    "Seoul Korea 1985-12-14 = day 266",
+    "Las Vegas Nevada 1989-12-16 = day 273",
+    "Hong Kong China 1996-05-26 = day 64",
+    "St. Louis Missouri 1997-06-01 = day 64",
+    "Anchorage Alaska 1999-01-09 = day 287",
+    "Columbia South Carolina 1999-10-16 = day 203",
+    "Raleigh North Carolina 1999-12-18 = day 266",
+    "Fresno California 2000-04-09 = day 15",
+    "M\u00e9rida Mexico 2000-07-08 = day 105",
+    "Copenhagen Denmark 2004-05-23 = day 64",
+    "San Antonio Texas 2005-05-22 = day 64",
+    "Curitiba Brazil 2008-06-01 = day 64",
+    "Brigham City Utah 2012-09-23 = day 183",
+    "Trujillo Peru 2015-06-21 = day 92",
+    "Provo City Center 2016-03-20 = day 1",
+    "Philadelphia Pennsylvania 2016-09-18 = day 183",
+    "Taylorsville Utah 2024-06-02 = day 64",
+    "Auckland New Zealand 2025-04-13 = day 15",
+    "Bacolod Philippines 2026-05-31 = day 64"
+   ],
+   "robustness": {
+    "2020_leap_revision": {
+     "chance": 0.09855230480344054,
+     "pres": 5,
+     "temples": 21,
+     "combined_rate": 0.09154929577464789,
+     "p_value": 0.6826072929300899,
+     "weekday_adjusted": {
+      "expected_hits": 31.870061909181615,
+      "p_value": 0.8897879027295221
+     },
+     "slide_weeks": {
+      "real": 26,
+      "mean_shifted": 31.903846153846153,
+      "share_shifted_ge_real": 0.7980769230769231
+     }
+    },
+    "major_only": {
+     "chance": 0.04380640862559816,
+     "pres": 5,
+     "temples": 16,
+     "combined_rate": 0.07394366197183098,
+     "p_value": 0.014446893357723516,
+     "weekday_adjusted": {
+      "expected_hits": 25.643487109905053,
+      "p_value": 0.8617935108122562
+     },
+     "slide_weeks": {
+      "real": 21,
+      "mean_shifted": 25.666666666666668,
+      "share_shifted_ge_real": 0.7756410256410257
+     }
+    },
+    "major_only_2020_revision": {
+     "chance": 0.04380640862559816,
+     "pres": 5,
+     "temples": 16,
+     "combined_rate": 0.07394366197183098,
+     "p_value": 0.014446893357723516,
+     "weekday_adjusted": {
+      "expected_hits": 25.643487109905053,
+      "p_value": 0.8617935108122562
+     },
+     "slide_weeks": {
+      "real": 21,
+      "mean_shifted": 25.66346153846154,
+      "share_shifted_ge_real": 0.7596153846153846
+     }
+    },
+    "week_early": {
+     "chance": 0.09855230480344054,
+     "pres": 1,
+     "temples": 36,
+     "combined_rate": 0.13028169014084506,
+     "p_value": 0.0492881420151572,
+     "weekday_adjusted": {
+      "expected_hits": 31.870061909181615,
+      "p_value": 0.1875952053037931
+     },
+     "slide_weeks": {
+      "real": 37,
+      "mean_shifted": 31.865384615384617,
+      "share_shifted_ge_real": 0.2692307692307692
+     }
+    },
+    "week_late": {
+     "chance": 0.09854019019928524,
+     "pres": 4,
+     "temples": 18,
+     "combined_rate": 0.07746478873239436,
+     "p_value": 0.9053250148461359,
+     "weekday_adjusted": {
+      "expected_hits": 31.85454291325252,
+      "p_value": 0.9799276983044902
+     },
+     "slide_weeks": {
+      "real": 22,
+      "mean_shifted": 31.91346153846154,
+      "share_shifted_ge_real": 0.9006410256410257
+     }
+    },
+    "plus_days_his_table_marks": {
+     "chance": 0.1970924950027258,
+     "pres": 14,
+     "temples": 69,
+     "combined_rate": 0.29225352112676056,
+     "p_value": 7.934348743922936e-05,
+     "weekday_adjusted": {
+      "expected_hits": 81.00794225318906,
+      "p_value": 0.4158227499026844
+     },
+     "slide_weeks": {
+      "real": 83,
+      "mean_shifted": 81.05128205128206,
+      "share_shifted_ge_real": 0.4198717948717949
+     }
+    },
+    "equinox_method": {
+     "chance": 0.09856441940759586,
+     "pres": 2,
+     "temples": 17,
+     "combined_rate": 0.06690140845070422,
+     "p_value": 0.975753610771487,
+     "weekday_adjusted": {
+      "expected_hits": 31.872266793849246,
+      "p_value": 0.9966031030438541
+     },
+     "slide_weeks": {
+      "real": 19,
+      "mean_shifted": 31.91025641025641,
+      "share_shifted_ge_real": 0.9487179487179487
+     }
+    }
    }
   }
  },

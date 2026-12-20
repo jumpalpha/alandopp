@@ -309,6 +309,116 @@ def main():
                                             "venus_hits": sum(1 for r in mod_1_13 if r["Ven"] > 0)},
     }
 
+    # T10: Enoch calendar, rebuilt from the theory's published description (our own code).
+    # Rules, from the original articles (2002, 2019, 2020; see the page's sources):
+    #  - 364-day year of four 91-day quarters (30+30+31); day 0 of a quarter is the last day of the
+    #    one before. 1 Spring is always a Sunday. The day begins at 6 p.m. the evening before.
+    #  - a leap week ends years 5, 7, 16, 21, 23 of a 27-year cycle (a 2020 revision moves the last
+    #    one to year 24). Cycles are cut to 68 = 27+27+14 and 84 = 3x27+3 years, in the order
+    #    68, 84, 68, 84, 68 (372 years); four of those plus 315 years make 1,803 years.
+    #    The articles don't split the 315; 68+84+68+95 is our reading. It ends after AD 1355 and a
+    #    new 1,803-year season starts there, so it only matters for AD 1041-1355 (no test dates).
+    #  - start: Sat 23 Mar 4055 BC (Gregorian), Julian Day 240448, is 0 Spring of year 1.
+    #  - holy days: the 16 major and 21 minor days listed in the 2020 article (36 distinct days).
+    # Nothing here was tuned: the 4055 BC start and the leap cycle fix every later date.
+    E_ANCHORS = [  # modern dates labelled in the articles; value = day of the Enoch year
+        ("1820-03-26", 1), ("1827-09-22", 182), ("1829-04-07", 10), ("1830-04-06", 10), ("1832-09-22", 182),
+        ("1833-04-06", 14), ("1834-04-06", 15), ("1836-04-03", 15), ("1840-04-11", 21), ("1883-05-20", 64),
+        ("1910-06-18", 91), ("1911-06-25", 92), ("2001-09-22", 182), ("2002-09-22", 183), ("2010-10-04", 191), ("2015-10-03", 196),
+        ("2019-03-24", 1), ("2022-10-15", 203)]
+    # One further table entry (Sat 26 Mar 1819) is left out: that day was a Friday.
+    # Ancient dates labelled in the 2001 and 2018 articles (Gregorian; year 0 = 1 BC).
+    E_ANCIENT = [((-2001, 4, 4), 14), ((-1952, 3, 28), 0), ((-1911, 3, 26), 0), ((-1876, 6, 18), 92), ((-1873, 9, 20), 182),
+        ((-1828, 4, 12), 15), ((-1814, 3, 25), 0), ((-1814, 4, 9), 15), ((-1807, 4, 6), 14), ((-1807, 4, 13), 21),
+        ((-1794, 4, 12), 21), ((-1788, 10, 10), 203), ((-1461, 10, 3), 196), ((29, 10, 6), 196), ((32, 10, 2), 196),
+        ((33, 4, 3), 15), ((33, 5, 22), 64)]
+    def jdn_any(y, m, d_):
+        a = (14 - m)//12; Y = y + 4800 - a; M = m + 12*a - 3
+        return d_ + (153*M + 2)//5 + 365*Y + Y//4 - Y//100 + Y//400 - 32045
+    import bisect
+    SPR, SUM, AUT, WIN = 0, 91, 182, 273
+    def eday(q, m, x): return q + 30*m + x          # m = 0 first, 1 "Mid", 2 "Late" month of the quarter
+    E_MAJOR = {0, 1, 10, 14, 15, 21, eday(SPR, 2, 4), SUM, SUM+1, AUT, AUT+1, AUT+10, AUT+14, AUT+21, WIN, WIN+1}
+    E_MINOR = {eday(q, m, 1) for q in (SPR, SUM, AUT, WIN) for m in (1, 2)} | {
+        13, SUM+14, SUM+17, SUM+24, eday(SUM, 1, 9), eday(AUT, 1, 17), eday(AUT, 2, 24), WIN+14,
+        eday(WIN, 1, 14), eday(WIN, 1, 15), eday(WIN, 2, 14), eday(WIN, 2, 15)}
+    E_HOLY = E_MAJOR | E_MINOR
+    SEASON = [68, 84, 68, 84, 68] * 4 + [68, 84, 68, 95]
+    def e_starts(leaps):
+        s, out = 240449, []
+        for b in SEASON * 4:
+            for i in range(b):
+                out.append(s); s += 371 if i % 27 + 1 in leaps else 364
+        return out
+    def e_day(x, st):
+        i = bisect.bisect_right(st, x) - 1
+        return 0 if x + 1 == st[i+1] else x - st[i] + 1
+    E_LEAP = (5, 7, 16, 21, 23)
+    est = e_starts(E_LEAP)
+    eholy = lambda x, st=est, H=E_HOLY: e_day(x, st) in H
+    days = range(lo, hi)
+    pe = sum(eholy(x) for x in days) / len(days)
+    # Enoch holy days are tied to weekdays (every year starts on Sunday) and temples are mostly
+    # dedicated on weekends, so chance is also worked out per weekday.
+    def weekday_rates(st, H):
+        wd = [[0, 0] for _ in range(7)]
+        for x in days: wd[x % 7][0] += 1; wd[x % 7][1] += eholy(x, st, H)
+        return [b / a for a, b in wd]                # index 0 = Monday
+    wrate = weekday_rates(est, E_HOLY)
+    def weekday_adjusted(js, k, wrate=wrate):
+        dist = [1.0]                                 # exact distribution of the hit count
+        for x in js:
+            p_ = wrate[x % 7]
+            dist = [(dist[i] if i < len(dist) else 0)*(1-p_) + (dist[i-1]*p_ if i else 0) for i in range(len(dist)+1)]
+        return {"expected_hits": sum(i*v for i, v in enumerate(dist)), "p_value": sum(dist[k:])}
+    def slide_weeks(js, st=est, H=E_HOLY):           # move the whole list by whole weeks, up to 3 years
+        real = sum(eholy(x, st, H) for x in js)
+        c_ = [sum(eholy(x + 7*o, st, H) for x in js) for o in range(-156, 157) if o]
+        return {"real": real, "mean_shifted": sum(c_)/len(c_), "share_shifted_ge_real": sum(v >= real for v in c_)/len(c_)}
+    pj, tj = [jdn_greg(d_) for d_ in pres_d], [jdn_greg(d_) for d_ in temp_d]
+    def e_list(js):
+        k_ = sum(eholy(x) for x in js)
+        return {"n": len(js), "hits": k_, "rate": k_/len(js), "p_value": binom_tail(len(js), k_, pe),
+                "weekday_adjusted": weekday_adjusted(js, k_), "slide_weeks": slide_weeks(js)}
+    # Validation against the theory's own Enoch column (6 p.m. day start: add 0.75 to the Julian Day).
+    def e_valid(rs):
+        o = [(eholy(math.floor(r["jd"] + .75)), r["Enoch"] > 0) for r in rs]
+        pa = sum(a for a, _ in o)/len(o); pb = sum(b for _, b in o)/len(o)
+        return {"n": len(o), "agree": sum(a == b for a, b in o), "agree_if_unrelated": round(len(o)*(pa*pb + (1-pa)*(1-pb)), 1),
+                "ours_holy": sum(a for a, _ in o), "ours_holy_and_his": sum(a and b for a, b in o), "his_holy": sum(b for _, b in o)}
+    # Robustness. (a) the 2020 leap revision; (b) major days only; (c) one week early or late every
+    # year; (d) adding every extra day-of-year the theory's own table marks; (e) a separate method with
+    # no leap cycle at all: 1 Spring = first Sunday after the computed spring equinox (PyEphem).
+    on_cal = [r for r in chron if r["jd"] >= 240449]
+    extra = {e_day(math.floor(r["jd"] + .75), est) for r in on_cal if r["Enoch"] > 0}
+    sky = []
+    for y_ in range(1790, 2040):
+        q_ = ephem.next_vernal_equinox(str(y_)).datetime().date()
+        x = q_.toordinal() + 1721425 + 1
+        sky.append(next(x + i for i in range(7) if (x + i) % 7 == 240449 % 7))
+    variants = {"2020_leap_revision": (e_starts((5, 7, 16, 21, 24)), E_HOLY), "major_only": (est, E_MAJOR), "major_only_2020_revision": (e_starts((5, 7, 16, 21, 24)), E_MAJOR),
+                "week_early": ([x-7 for x in est], E_HOLY), "week_late": ([x+7 for x in est], E_HOLY),
+                "plus_days_his_table_marks": (est, E_HOLY | extra), "equinox_method": (sky, E_HOLY)}
+    rob = {}
+    for name, (st_, H_) in variants.items():
+        pc = sum(eholy(x, st_, H_) for x in days) / len(days)
+        a_, b_ = sum(eholy(x, st_, H_) for x in pj), sum(eholy(x, st_, H_) for x in tj)
+        rob[name] = {"chance": pc, "pres": a_, "temples": b_, "combined_rate": (a_+b_)/nall, "p_value": binom_tail(nall, a_+b_, pc),
+                     "weekday_adjusted": weekday_adjusted(pj + tj, a_+b_, weekday_rates(st_, H_)),
+                     "slide_weeks": slide_weeks(pj + tj, st_, H_)}
+    ke = t1["modern"]["Enoch"]["hits"]
+    res["tests"]["T10"] = {
+        "rules_source": "Rebuilt from the published leap cycle, start date and holy-day list; not the original program.",
+        "anchors_ok": sum(e_day(jdn_greg(a), est) == v for a, v in E_ANCHORS), "anchors_n": len(E_ANCHORS),
+        "ancient_dates_ok": sum(e_day(jdn_any(*a), est) == v for a, v in E_ANCIENT), "ancient_dates_n": len(E_ANCIENT),
+        "holy_days_in_list": len(E_HOLY), "chance": pe, "weekday_chance_mon_to_sun": wrate,
+        "validation_all": e_valid(on_cal), "validation_modern": e_valid(modern),
+        "pratt_modern": {"n": len(modern), "hits": ke, "rate": ke/len(modern), "p_value": binom_tail(len(modern), ke, pe)},
+        "pres": e_list(pj), "temples": e_list(tj), "combined": e_list(pj + tj),
+        "holy_dates": [f'{p_["name"]} {p_["event"]} {p_["date"]} = day {e_day(jdn_greg(p_["date"]), est)}' for p_ in pres if eholy(jdn_greg(p_["date"]))]
+                    + [f'{t_["temple"]} {t_["date"]} = day {e_day(jdn_greg(t_["date"]), est)}' for t_ in temples if eholy(jdn_greg(t_["date"]))],
+        "robustness": rob}
+
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)
     print(json.dumps({k: v for k, v in res["tests"].items() if k != "T1"}, indent=1))
