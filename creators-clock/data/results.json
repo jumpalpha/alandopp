@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20",
+ "generated": "2026-12-27",
  "tests": {
   "T0": {
    "agree": 237,
@@ -53,7 +53,9 @@
     },
     "Priest": {
      "hits": 126,
-     "rate": 0.525
+     "rate": 0.525,
+     "chance": 0.14285714285714285,
+     "p_value": 6.090506381090154e-44
     }
    },
    "ancient": {
@@ -98,7 +100,9 @@
     },
     "Priest": {
      "hits": 104,
-     "rate": 0.5252525252525253
+     "rate": 0.5252525252525253,
+     "chance": 0.14285714285714285,
+     "p_value": 1.3631751792516435e-36
     }
    },
    "modern": {
@@ -143,7 +147,9 @@
     },
     "Priest": {
      "hits": 20,
-     "rate": 0.5263157894736842
+     "rate": 0.5263157894736842,
+     "chance": 0.14285714285714285,
+     "p_value": 3.053992585991872e-08
     }
    }
   },
@@ -731,6 +737,384 @@
      }
     }
    }
+  },
+  "T11": {
+   "rules_source": "Rebuilt from the 2017 Priest Calendar article (168-day cycle, Saturday-noon courses, AD 70 anchor); major courses read off the theory's own table.",
+   "anchors_ok": 7,
+   "anchors_n": 7,
+   "ancient_ok": 2,
+   "ancient_n": 2,
+   "table_day1": {
+    "n": 111,
+    "flagged_holy": 111
+   },
+   "table_other_days_flagged": {
+    "n": 15,
+    "events": [
+     "Abel d",
+     "Seth b",
+     "Seth o",
+     "Enoch blessed",
+     "Methuselah b",
+     "Abraham d.",
+     "4. Moses Transfigured",
+     "Manna Stops",
+     "Temple finished",
+     "King Benjamin",
+     "Last Supper",
+     "Jesus Crucified",
+     "Jerusalem Siege",
+     "James 1:5",
+     "Seventieth Jubilee"
+    ],
+    "of_all_flagged": 126
+   },
+   "course_flags_day1": {
+    "Jehoiarib": {
+     "minor": 0,
+     "major": 9
+    },
+    "Jedaiah": {
+     "minor": 0,
+     "major": 0
+    },
+    "Harim": {
+     "minor": 4,
+     "major": 1
+    },
+    "Seorim": {
+     "minor": 0,
+     "major": 7
+    },
+    "Malchijah": {
+     "minor": 0,
+     "major": 6
+    },
+    "Mijamin": {
+     "minor": 4,
+     "major": 0
+    },
+    "Hakkoz": {
+     "minor": 2,
+     "major": 1
+    },
+    "Abijah": {
+     "minor": 3,
+     "major": 0
+    },
+    "Jeshua": {
+     "minor": 0,
+     "major": 4
+    },
+    "Shecaniah": {
+     "minor": 2,
+     "major": 0
+    },
+    "Eliashib": {
+     "minor": 4,
+     "major": 0
+    },
+    "Jakim": {
+     "minor": 2,
+     "major": 0
+    },
+    "Huppah": {
+     "minor": 0,
+     "major": 3
+    },
+    "Jeshebeab": {
+     "minor": 2,
+     "major": 0
+    },
+    "Bilgah": {
+     "minor": 4,
+     "major": 0
+    },
+    "Immer": {
+     "minor": 7,
+     "major": 0
+    },
+    "Hezir": {
+     "minor": 3,
+     "major": 3
+    },
+    "Aphses": {
+     "minor": 4,
+     "major": 0
+    },
+    "Pethahiah": {
+     "minor": 6,
+     "major": 0
+    },
+    "Jehezekel": {
+     "minor": 6,
+     "major": 1
+    },
+    "Jachin": {
+     "minor": 0,
+     "major": 10
+    },
+    "Gamul": {
+     "minor": 2,
+     "major": 0
+    },
+    "Delaiah": {
+     "minor": 7,
+     "major": 0
+    },
+    "Maaziah": {
+     "minor": 4,
+     "major": 0
+    }
+   },
+   "major_core": [
+    "Jehoiarib",
+    "Seorim",
+    "Malchijah",
+    "Jeshua",
+    "Huppah",
+    "Jachin"
+   ],
+   "major_wide": [
+    "Jehoiarib",
+    "Seorim",
+    "Malchijah",
+    "Jeshua",
+    "Huppah",
+    "Hezir",
+    "Jachin"
+   ],
+   "major_any": [
+    "Jehoiarib",
+    "Harim",
+    "Seorim",
+    "Malchijah",
+    "Hakkoz",
+    "Jeshua",
+    "Huppah",
+    "Hezir",
+    "Jehezekel",
+    "Jachin"
+   ],
+   "chance_day1": 0.1428554121994064,
+   "chance_major_day": 0.03572596765400691,
+   "pres": {
+    "n": 53,
+    "sundays": 14,
+    "saturdays": 3,
+    "day1": 14,
+    "day1_rate": 0.2641509433962264,
+    "major": {
+     "core": {
+      "courses": 6,
+      "hits": 3,
+      "of_day1": 14,
+      "rate_of_day1": 0.21428571428571427,
+      "chance_of_day1": 0.25,
+      "expected": 3.5,
+      "p_value": 0.7188723757863045,
+      "slide_mean": 3.496794871794872,
+      "slide_share_ge_real": 0.6634615384615384
+     },
+     "wide": {
+      "courses": 7,
+      "hits": 3,
+      "of_day1": 14,
+      "rate_of_day1": 0.21428571428571427,
+      "chance_of_day1": 0.2916666666666667,
+      "expected": 4.083333333333334,
+      "p_value": 0.8223526930520499,
+      "slide_mean": 4.080128205128205,
+      "slide_share_ge_real": 0.7051282051282052
+     },
+     "any": {
+      "courses": 10,
+      "hits": 4,
+      "of_day1": 14,
+      "rate_of_day1": 0.2857142857142857,
+      "chance_of_day1": 0.4166666666666667,
+      "expected": 5.833333333333334,
+      "p_value": 0.8995903925757364,
+      "slide_mean": 5.826923076923077,
+      "slide_share_ge_real": 0.9551282051282052
+     }
+    }
+   },
+   "temples": {
+    "n": 231,
+    "sundays": 169,
+    "saturdays": 23,
+    "day1": 169,
+    "day1_rate": 0.7316017316017316,
+    "major": {
+     "core": {
+      "courses": 6,
+      "hits": 51,
+      "of_day1": 169,
+      "rate_of_day1": 0.30177514792899407,
+      "chance_of_day1": 0.25,
+      "expected": 42.25,
+      "p_value": 0.07344213132639926,
+      "slide_mean": 42.256410256410255,
+      "slide_share_ge_real": 0.125
+     },
+     "wide": {
+      "courses": 7,
+      "hits": 61,
+      "of_day1": 169,
+      "rate_of_day1": 0.3609467455621302,
+      "chance_of_day1": 0.2916666666666667,
+      "expected": 49.29166666666667,
+      "p_value": 0.030714625961762172,
+      "slide_mean": 49.27884615384615,
+      "slide_share_ge_real": 0.08012820512820513
+     },
+     "any": {
+      "courses": 10,
+      "hits": 74,
+      "of_day1": 169,
+      "rate_of_day1": 0.4378698224852071,
+      "chance_of_day1": 0.4166666666666667,
+      "expected": 70.41666666666667,
+      "p_value": 0.31410665258289266,
+      "slide_mean": 70.4198717948718,
+      "slide_share_ge_real": 0.375
+     }
+    }
+   },
+   "combined": {
+    "n": 284,
+    "sundays": 183,
+    "saturdays": 26,
+    "day1": 183,
+    "day1_rate": 0.6443661971830986,
+    "major": {
+     "core": {
+      "courses": 6,
+      "hits": 54,
+      "of_day1": 183,
+      "rate_of_day1": 0.29508196721311475,
+      "chance_of_day1": 0.25,
+      "expected": 45.75,
+      "p_value": 0.09448510869873779,
+      "slide_mean": 45.75320512820513,
+      "slide_share_ge_real": 0.125
+     },
+     "wide": {
+      "courses": 7,
+      "hits": 64,
+      "of_day1": 183,
+      "rate_of_day1": 0.34972677595628415,
+      "chance_of_day1": 0.2916666666666667,
+      "expected": 53.375,
+      "p_value": 0.05159025695238621,
+      "slide_mean": 53.35897435897436,
+      "slide_share_ge_real": 0.038461538461538464
+     },
+     "any": {
+      "courses": 10,
+      "hits": 78,
+      "of_day1": 183,
+      "rate_of_day1": 0.4262295081967213,
+      "chance_of_day1": 0.4166666666666667,
+      "expected": 76.25,
+      "p_value": 0.4241177895732303,
+      "slide_mean": 76.24679487179488,
+      "slide_share_ge_real": 0.4967948717948718
+     }
+    }
+   },
+   "combined_saturday_pm": {
+    "n": 284,
+    "sundays": 183,
+    "saturdays": 26,
+    "day1": 209,
+    "day1_rate": 0.7359154929577465,
+    "major": {
+     "core": {
+      "courses": 6,
+      "hits": 63,
+      "of_day1": 209,
+      "rate_of_day1": 0.3014354066985646,
+      "chance_of_day1": 0.25,
+      "expected": 52.25,
+      "p_value": 0.05288458972336722,
+      "slide_mean": 52.243589743589745,
+      "slide_share_ge_real": 0.038461538461538464
+     },
+     "wide": {
+      "courses": 7,
+      "hits": 73,
+      "of_day1": 209,
+      "rate_of_day1": 0.3492822966507177,
+      "chance_of_day1": 0.2916666666666667,
+      "expected": 60.958333333333336,
+      "p_value": 0.04119866048416061,
+      "slide_mean": 60.93589743589744,
+      "slide_share_ge_real": 0.038461538461538464
+     },
+     "any": {
+      "courses": 10,
+      "hits": 92,
+      "of_day1": 209,
+      "rate_of_day1": 0.44019138755980863,
+      "chance_of_day1": 0.4166666666666667,
+      "expected": 87.08333333333334,
+      "p_value": 0.26699160403457833,
+      "slide_mean": 87.06410256410257,
+      "slide_share_ge_real": 0.28846153846153844
+     }
+    }
+   },
+   "pratt_modern": {
+    "n": 38,
+    "flagged": 20,
+    "civil_sundays": 11,
+    "day1": 18,
+    "major_of_day1": 4,
+    "major_p_value": 0.6943108293926343
+   },
+   "pratt_ancient": {
+    "day1": 91,
+    "major_of_day1": 34
+   },
+   "second_method_same_courses": true,
+   "temples_unique_sundays": {
+    "n": 153,
+    "major": 44,
+    "rate": 0.2875816993464052,
+    "p_value": 0.1632645794719608
+   },
+   "temple_sundays_by_course": {
+    "counts": {
+     "Jehoiarib": 8,
+     "Jedaiah": 4,
+     "Harim": 3,
+     "Seorim": 9,
+     "Malchijah": 4,
+     "Mijamin": 6,
+     "Hakkoz": 6,
+     "Abijah": 7,
+     "Jeshua": 10,
+     "Shecaniah": 12,
+     "Eliashib": 9,
+     "Jakim": 4,
+     "Huppah": 7,
+     "Jeshebeab": 9,
+     "Bilgah": 5,
+     "Immer": 5,
+     "Hezir": 10,
+     "Aphses": 7,
+     "Pethahiah": 6,
+     "Jehezekel": 4,
+     "Jachin": 13,
+     "Gamul": 5,
+     "Delaiah": 7,
+     "Maaziah": 9
+    },
+    "chi_square": 23.142011834319526,
+    "p_value_uniform": 0.4557
+   }
   }
  },
  "base": {
@@ -757,6 +1141,11 @@
   "Star": {
    "p": 0.2554945054945055,
    "source": "Original stars.js: 93 fixed holy days in a 364-day star year",
+   "exact": false
+  },
+  "Priest": {
+   "p": 0.14285714285714285,
+   "source": "Rebuilt from the 2017 Priest Calendar article: day 1 of every weekly course (T11)",
    "exact": false
   }
  }

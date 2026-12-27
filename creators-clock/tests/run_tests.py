@@ -13,13 +13,14 @@ CALS = ["SR", "Ven", "Merc", "PH", "Enoch", "Star", "Other", "Priest"]
 
 # Chance that a random day is holy on each calendar.
 # SR is exact (Pratt's own code, johnpratt.com/date_conv.js: trecena days 1, 7, 13).
-# The rest are Pratt's own published counts; Merc, Other and Priest are not yet known.
+# The rest are Pratt's own published counts (Priest: our rebuild, T11); Merc and Other are not yet known.
 BASE = {
     "SR":    {"p": 3/13,     "source": "Original code (date_conv.js): days 1, 7, 13 of every 13", "exact": True},
     "Ven":   {"p": 18/584,   "source": "Ten Sacred Calendars (2014): 18 holy days per 584-day cycle", "exact": False},
     "PH":    {"p": 32/365,   "source": "Ten Sacred Calendars (2014): 32 holy days per year", "exact": False},
     "Enoch": {"p": 30/364,   "source": "Celebrating Life (2014): about 30 holy days per 364-day year", "exact": False},
     "Star":  {"p": 93/364,   "source": "Original stars.js: 93 fixed holy days in a 364-day star year", "exact": False},
+    "Priest": {"p": 1/7,     "source": "Rebuilt from the 2017 Priest Calendar article: day 1 of every weekly course (T11)", "exact": False},
 }
 
 def sr_holy(jdn):
@@ -418,6 +419,115 @@ def main():
         "holy_dates": [f'{p_["name"]} {p_["event"]} {p_["date"]} = day {e_day(jdn_greg(p_["date"]), est)}' for p_ in pres if eholy(jdn_greg(p_["date"]))]
                     + [f'{t_["temple"]} {t_["date"]} = day {e_day(jdn_greg(t_["date"]), est)}' for t_ in temples if eholy(jdn_greg(t_["date"]))],
         "robustness": rob}
+
+    # T11: Priest calendar, rebuilt from the theory's published description (our own code).
+    # Rules, from the 2017 article "The Priest Calendar Witness of History" (see the page's sources):
+    #  - a plain repeating cycle of the 24 priestly courses of 1 Chronicles 24, one week each
+    #    (24 x 7 = 168 days), never interrupted, no leap days.
+    #  - each course takes over at Saturday noon; its day 1 (Saturday noon to Sunday noon) is holy.
+    #    Major holy days are the day 1s of the courses printed in red, minor ones in blue (the
+    #    colors are only in a figure, so the major set is read off the theory's own table below).
+    #  - anchor: Sunday morning 3 Aug AD 70 (Gregorian), the day the temple fell, is 1 Jehoiarib.
+    PCOURSES = ("Jehoiarib Jedaiah Harim Seorim Malchijah Mijamin Hakkoz Abijah Jeshua Shecaniah Eliashib "
+                "Jakim Huppah Jeshebeab Bilgah Immer Hezir Aphses Pethahiah Jehezekel Jachin Gamul Delaiah Maaziah").split()
+    P0 = jdn_any(70, 8, 3)                          # JDN of Sun 3 Aug 70 (Gregorian)
+    def p_off(x):                                   # x = JDN of the civil day holding the Priest day's morning
+        return (x - P0) % 168
+    p_jd = lambda jd: p_off(math.floor(jd) + 1)     # table Julian Days: .0 = noon starts the Priest day
+    p_label = lambda o: f"{o % 7 + 1} {PCOURSES[o // 7]}"
+    P_ANCHORS = [("1829-05-31", "1 Jehezekel"), ("1830-04-11", "1 Hezir"), ("1831-06-05", "1 Malchijah"),
+                 ("1833-04-07", "1 Malchijah"), ("1836-04-03", "1 Hezir"), ("1836-11-06", "1 Maaziah"),
+                 ("1855-02-18", "1 Aphses")]        # Sat-afternoon dates are written as the Sunday they run into
+    P_ANCIENT = [((33, 4, 3), "1 Jachin"), ((32, 10, 3), "1 Pethahiah")]
+    # Which courses are major? Read off the theory's own Priest column: for each course, how its
+    # day-1 dates are flagged (2 = major, 1 = minor).
+    pflags = {c: [0, 0, 0] for c in PCOURSES}
+    p_other = []
+    for r in chron:
+        o = p_jd(r["jd"])
+        if o % 7 == 0: pflags[PCOURSES[o // 7]][r["Priest"]] += 1
+        elif r["Priest"] > 0: p_other.append(r["event"])
+    P_MAJOR = [c for c in PCOURSES if pflags[c][2] > pflags[c][1]]            # majority flagged major
+    P_MAJOR_WIDE = [c for c in PCOURSES if pflags[c][2] >= max(1, pflags[c][1])] # adds ties
+    P_MAJOR_ANY = [c for c in PCOURSES if pflags[c][2] > 0]                    # any major flag
+    day1 = [r for r in chron if p_jd(r["jd"]) % 7 == 0]
+    # Independent lists. Dates have no time of day, so a Sunday is day 1 if the event was in the
+    # morning (we assume so, which favors the theory); a Saturday is day 1 only after noon.
+    # Either way the course is fixed by the date, so the major-course test doesn't depend on it.
+    def p_list(isos, saturday_pm=False):
+        out = {"n": len(isos), "sundays": 0, "saturdays": 0, "day1": 0}
+        major = {k: 0 for k in ("core", "wide", "any")}
+        eligible = []
+        for d_ in isos:
+            x = jdn_greg(d_); wd = date.fromisoformat(d_).weekday()   # 6 = Sunday
+            out["sundays"] += wd == 6; out["saturdays"] += wd == 5
+            if wd == 6 or (saturday_pm and wd == 5):
+                o = p_off(x + (1 if wd == 5 else 0))
+                out["day1"] += 1; eligible.append(x + (1 if wd == 5 else 0))
+                for k, S in (("core", P_MAJOR), ("wide", P_MAJOR_WIDE), ("any", P_MAJOR_ANY)):
+                    major[k] += PCOURSES[o // 7] in S
+        out["day1_rate"] = out["day1"] / len(isos)
+        m = out["day1"]
+        out["major"] = {}
+        for k, S in (("core", P_MAJOR), ("wide", P_MAJOR_WIDE), ("any", P_MAJOR_ANY)):
+            q = len(S) / 24                              # share of day 1s that are major
+            # slide test: move every eligible date by whole weeks, up to 3 years each way
+            c_ = [sum(PCOURSES[p_off(x + 7*w) // 7] in S for x in eligible) for w in range(-156, 157) if w]
+            out["major"][k] = {"courses": len(S), "hits": major[k], "of_day1": m, "rate_of_day1": major[k] / m if m else None,
+                               "chance_of_day1": q, "expected": m * q, "p_value": binom_tail(m, major[k], q),
+                               "slide_mean": sum(c_) / len(c_), "slide_share_ge_real": sum(v >= major[k] for v in c_) / len(c_)}
+        return out
+    # Chance: share of all days 1800-2025 that are Priest day 1s, and share of those that are major.
+    p_day1_share = sum(1 for x in range(lo, hi) if p_off(x) % 7 == 0) / (hi - lo)
+    p_major_share = sum(1 for x in range(lo, hi) if p_off(x) % 7 == 0 and PCOURSES[p_off(x) // 7] in P_MAJOR) / (hi - lo)
+    # The theory's own modern dates: day-1 share and major share among its day-1 dates.
+    mod_d1 = [r for r in modern if p_jd(r["jd"]) % 7 == 0]
+    mod_maj = [r for r in mod_d1 if PCOURSES[p_jd(r["jd"]) // 7] in P_MAJOR]
+    anc_d1 = [r for r in chron if r["jd"] < 1757585 and p_jd(r["jd"]) % 7 == 0]
+    mod_sun = [r for r in modern if (math.floor(r["jd"] + .5)) % 7 == 6]          # civil Sunday
+    # Second method for the cycle: re-anchor on a different published date (Sun 11 Apr 1830 =
+    # 1 Hezir) and count with Python's own calendar; it must give the same course for every date.
+    alt0 = date(1830, 4, 11).toordinal() - 16 * 7
+    def p_off_alt(d_):
+        return (date.fromisoformat(d_).toordinal() - alt0) % 168
+    same = all(p_off_alt(d_) == p_off(jdn_greg(d_)) for d_ in pres_d + temp_d)
+    res["tests"]["T11"] = {
+        "rules_source": "Rebuilt from the 2017 Priest Calendar article (168-day cycle, Saturday-noon courses, AD 70 anchor); major courses read off the theory's own table.",
+        "anchors_ok": sum(p_label(p_off(jdn_greg(a))) == v for a, v in P_ANCHORS), "anchors_n": len(P_ANCHORS),
+        "ancient_ok": sum(p_label(p_off(jdn_any(*a))) == v for a, v in P_ANCIENT), "ancient_n": len(P_ANCIENT),
+        "table_day1": {"n": len(day1), "flagged_holy": sum(1 for r in day1 if r["Priest"] > 0)},
+        "table_other_days_flagged": {"n": len(p_other), "events": p_other,
+                                     "of_all_flagged": sum(1 for r in chron if r["Priest"] > 0)},
+        "course_flags_day1": {c: {"minor": v[1], "major": v[2]} for c, v in pflags.items()},
+        "major_core": P_MAJOR, "major_wide": P_MAJOR_WIDE, "major_any": P_MAJOR_ANY,
+        "chance_day1": p_day1_share, "chance_major_day": p_major_share,
+        "pres": p_list(pres_d), "temples": p_list(temp_d), "combined": p_list(pres_d + temp_d),
+        "combined_saturday_pm": p_list(pres_d + temp_d, saturday_pm=True),
+        "pratt_modern": {"n": len(modern), "flagged": t1["modern"]["Priest"]["hits"], "civil_sundays": len(mod_sun),
+                         "day1": len(mod_d1), "major_of_day1": len(mod_maj),
+                         "major_p_value": binom_tail(len(mod_d1), len(mod_maj), len(P_MAJOR) / 24)},
+        "pratt_ancient": {"day1": len(anc_d1), "major_of_day1": sum(1 for r in anc_d1 if PCOURSES[p_jd(r["jd"]) // 7] in P_MAJOR)},
+        "second_method_same_courses": same,
+    }
+    # Two more checks on the temples, whose Sunday dedications dominate: (a) count each Sunday once
+    # (several temples were often dedicated the same day); (b) are Sunday dedications spread evenly
+    # over the 24 courses? Chi-square statistic, with odds from 20,000 random spreads of the same size.
+    t_sun = [d_ for d_ in temp_d if date.fromisoformat(d_).weekday() == 6]
+    u_sun = sorted(set(t_sun))
+    u_major = sum(PCOURSES[p_off(jdn_greg(d_)) // 7] in P_MAJOR for d_ in u_sun)
+    cnt = [0] * 24
+    for d_ in t_sun: cnt[p_off(jdn_greg(d_)) // 7] += 1
+    ex = len(t_sun) / 24
+    chi = sum((c_ - ex) ** 2 / ex for c_ in cnt)
+    rng2 = random.Random(11); ge = 0
+    for _ in range(20000):
+        sim = [0] * 24
+        for _ in t_sun: sim[rng2.randrange(24)] += 1
+        ge += sum((c_ - ex) ** 2 / ex for c_ in sim) >= chi
+    res["tests"]["T11"]["temples_unique_sundays"] = {"n": len(u_sun), "major": u_major, "rate": u_major / len(u_sun),
+                                                     "p_value": binom_tail(len(u_sun), u_major, len(P_MAJOR) / 24)}
+    res["tests"]["T11"]["temple_sundays_by_course"] = {"counts": dict(zip(PCOURSES, cnt)), "chi_square": chi,
+                                                       "p_value_uniform": ge / 20000}
 
     with open(os.path.join(DATA, "results.json"), "w") as f:
         json.dump(res, f, indent=1)

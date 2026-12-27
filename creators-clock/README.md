@@ -17,9 +17,10 @@ and constellation claims. Goal: keep testing until each question is settled
 3. Summarize his work in our own words and link to Internet Archive copies; don't republish his articles.
 
 ## Still needed from johnpratt.com
-- Calendar rules for Mercury, Priest and the uniform calendars. (Venus is rebuilt from the articles' published description in T9 and Enoch in T10; the original program would let us check both exactly.)
+- Calendar rules for Mercury and the uniform calendars. (Venus is rebuilt from the articles' published description in T9, Enoch in T10 and Priest in T11; the original program would let us check them exactly.)
+- Star needs its star table (stars.js / star_cal.csv); Perpetual Hebrew needs its full leap pattern and holy-day list. Neither is in the articles (checked 27 Dec 2026).
 - Next candidates: Star and Perpetual Hebrew. Try the published articles first (WebSearch, then WebFetch the result links).
-- Enoch and Star holy days are tied to weekdays and most temples are dedicated on Sundays: always use the weekday-adjusted odds, as in T10.
+- Enoch, Star and Priest holy days are tied to weekdays (Priest day 1 is always Sat noon to Sun noon, so test only its major courses, as in T11) and most temples are dedicated on Sundays: always use the weekday-adjusted odds, as in T10.
   They live in Java class files at johnpratt.com/items/calendar/calcalc/ (DateList.class and ~40 others).
 - Constellation data: items/astronomy/*.csv and the constellation articles.
 
