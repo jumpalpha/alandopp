@@ -3,7 +3,8 @@ Thunder Ridge Titans Track & Field site, live at alandopp.com/titans-track (GitH
 
 - `index.html` shell, `app.css` base look + three themes, `app.js` core (data, saving, router, base pages).
 - `mod_*.js` / `mod_*.css` each own a feature and talk to the core only through `window.TT` (bottom of `app.js`).
-  Load order: athletes, meets, lineup, rankings, coach, games, checkin, shell.
+  Load order: athletes, meets, lineup, rankings, coach, games, checkin, guide, shell.
+- `mod_guide.js` is the coach guide. When a button's name or a feature changes, update it.
 - `config.js` backend URL (Google Apps Script on the school account). `data/marks.json` athlete marks from athletic.net.
 
 ## Practice check-in
