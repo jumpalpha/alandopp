@@ -181,7 +181,7 @@ const setSync=t=>{const el=$('#sync');if(el){el.textContent=t;if(/✓/.test(t))s
 const limit=ms=>window.AbortSignal&&AbortSignal.timeout?AbortSignal.timeout(ms):undefined; /* a dead connection must not hang saving forever */
 const post=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:limit(b.action=='photo'?120000:60000)}).then(r=>r.json());
 function applyLive(j){j.records=clean(j.records);if(j.gr)j.gr=clean(j.gr);if(j.rankings)j.rankings=clean(j.rankings);const b=blank();SYNC.forEach(k=>{S[k]=k in j?j[k]:(S[k]||b[k])});if(!j.training&&!S.training.length)S.training=genTraining(S.meets);
-  if(!j.coach)COACH_ONLY.forEach(k=>{S[k]=b[k]}); /* logging out must clear coach-only data from this device */S.photos=j.photos||[];S.athnet=j.athnet||{};if((S.athnet.pulledAt||'')!=(S.anetAt||'')){S.gr=j.gr||{};S.rankings=j.rankings||null;S.anetAt=''}S.teamCode=j.teamCode||'';SYNC.forEach(k=>synced[k]=JSON.stringify(S[k]));S.coachCopy=!!j.coach}
+  if(!j.coach)COACH_ONLY.forEach(k=>{S[k]=b[k]}); /* logging out must clear coach-only data from this device */S.practice=j.coach?j.practice||S.practice||null:null;S.photos=j.photos||[];S.athnet=j.athnet||{};if((S.athnet.pulledAt||'')!=(S.anetAt||'')){S.gr=j.gr||{};S.rankings=j.rankings||null;S.anetAt=''}S.teamCode=j.teamCode||'';SYNC.forEach(k=>synced[k]=JSON.stringify(S[k]));S.coachCopy=!!j.coach}
 let pulledAt=0;
 async function pull(){if(!API)return;setSync('Loading…');const pin=PIN,was=COACH;
   try{const j=pin?await post({action:'load',pin}):await fetch(API,{signal:limit(60000)}).then(r=>r.json());
@@ -193,7 +193,7 @@ async function pull(){if(!API)return;setSync('Loading…');const pin=PIN,was=COA
     if(pend){Object.entries(pend).forEach(([k,p])=>{if(SYNC.includes(k))S[k]=merge3(p.base,p.mine,j[k])});keepPend();push()}keepLive();setSync('');roleUI();was==COACH?softRender():render();drawTrack()}
   catch(e){setSync('Offline: showing the last saved copy')}}
 /* signing out must leave nothing coach-only on this device */
-function hideCoachData(){const b=blank();COACH_ONLY.forEach(k=>{S[k]=b[k];synced[k]=JSON.stringify(b[k])});S.teamCode='';S.coachCopy=false;S.photos=(S.photos||[]).filter(p=>p.st=='ok');keepLive()}
+function hideCoachData(){const b=blank();COACH_ONLY.forEach(k=>{S[k]=b[k];synced[k]=JSON.stringify(b[k])});S.teamCode='';S.practice=null;S.coachCopy=false;S.photos=(S.photos||[]).filter(p=>p.st=='ok');keepLive()}
 /* new data arrived by itself: redraw, but never under someone's fingers, and keep anything typed but not sent */
 let softT;
 const busy=()=>{const a=document.activeElement;return !!(a&&view.contains(a)&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||a.tagName=='INPUT'&&!/^(checkbox|radio|button|submit|file)$/.test(a.type)))};
