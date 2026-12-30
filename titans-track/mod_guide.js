@@ -34,6 +34,11 @@ const G=[
    `Tap ${b('Edit')} on a workout to change its day, name, drills, sets, reps, distance, effort or rest. Tap ${b('Save')}.`,
    `${b('+ New workout')} adds one. ${b('Copy to week')} puts this week's workouts into next week.`],
    'Copying replaces what that group already had in the next week. Undo copy shows until you move on. Any coach can change any group, so talk before you change someone else\'s.'],
+ ['Reuse a workout','Any time','training',[
+   `On the ${b('Training plan')}, tap ${b('Save for reuse')} on a workout you like.`,
+   `To use it, tap ${b('Saved workouts')}, find it and tap ${b('Use')}.`,
+   `Pick the event group, the day and as many weeks as you want. Tap ${b('Add')}.`],
+   'It goes in as a copy, so you can edit it in one week without changing the others. It never replaces a workout that is already there. All coaches share the list, and athletes cannot see it.'],
  ['Open a meet for sign-ups','Before each meet','meets',[
    `Open ${b('Meets')} and turn ${b('Sign-ups')} on for the meet.`,
    'Give athletes the team code. They pick their name and up to 4 events, relays included.',
